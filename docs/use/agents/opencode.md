@@ -60,7 +60,7 @@ Start OpenCode and check that Elementeer tools are available:
 List all available MCP tools.
 ```
 
-You should see Elementeer's 128+ tools in the tool list. Verify connectivity:
+You should see Elementeer's **153 Free tools** in the tool list (`@elementeer/mcp` `2.4.3`). Verify connectivity:
 
 ```
 Run elementeer_mcp_health to check my WordPress site connection.

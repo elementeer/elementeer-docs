@@ -23,14 +23,14 @@ Capacium handles:
 
 | Package | Description |
 |---------|-------------|
-| `elementeer-mcp` | The MCP server CLI |
-| `elementeer-mcp-pro` | MCP server with Advanced tier integrations |
+| `elementeer-mcp` | The Free MCP server CLI (`2.4.3`, Elementeer 2.5 baseline) |
+| `elementeer-mcp-pro` | Advanced private paid-beta package (waitlist only; not live/purchasable yet) |
 
 ## Version Management
 
 ```bash
-# Install a specific version
-cap install elementeer-mcp@2.2.0
+# Install the pinned Elementeer 2.5 MCP server version
+cap install elementeer-mcp@2.4.3
 
 # List available versions
 cap list elementeer-mcp
@@ -76,7 +76,7 @@ Capacium is designed for reproducible CI/CD environments:
 - name: Install Elementeer
   uses: capacium/setup@v1
   with:
-    packages: elementeer-mcp@2.2.0
+    packages: elementeer-mcp@2.4.3
 
 - name: Health Check
   run: elementeer-mcp health

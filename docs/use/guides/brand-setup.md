@@ -110,7 +110,7 @@ The wizard can handle logo setup in several ways:
 
 - **Upload from URL** — the agent sideloads an image from a URL into the WordPress media library
 - **Use existing media** — reference an existing attachment ID
-- **Generate with AI** — (Advanced tier) prompt-based logo generation via AI image tools
+- **Generate with AI** — (Advanced tier, upcoming private paid beta — waitlist only) prompt-based logo generation via AI image tools
 
 ## Batch Brand Application
 
