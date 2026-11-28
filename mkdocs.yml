@@ -69,6 +69,7 @@ nav:
 
   - Install:
     - Install Elementeer: install/index.md
+    - Free Soft-Launch Quickstart: install/quickstart-free.md
     - WordPress Plugin: install/plugin.md
     - MCP Server: install/mcp.md
     - CLI Setup: install/cli.md
@@ -80,6 +81,7 @@ nav:
   - Use Elementeer:
     - Overview: use/index.md
     - Quickstart: use/quickstart.md
+    - Advanced Waitlist: use/advanced-waitlist.md
     - Core Concepts:
       - Architecture Overview: use/concepts-architecture.md
       - API Keys & Capabilities: use/concepts-api-keys.md
@@ -114,6 +116,8 @@ nav:
 
   - Publish & Extend:
     - Overview: publish/index.md
+    - Free Soft-Launch Operations: publish/free-soft-launch.md
+    - Soft-Launch Evidence: publish/free-soft-launch-evidence.md
     - Build an Addon: publish/addon-development.md
     - Register Capabilities: publish/capabilities.md
     - Addon Catalog: publish/addon-catalog.md
