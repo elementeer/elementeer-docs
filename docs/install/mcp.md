@@ -52,7 +52,7 @@ Create or edit `~/.elementeer/config.json`:
 }
 ```
 
-The MCP server reads this file on startup. Set `"activationMode": "standalone-free"` to expose the **146 Free-tier tools** only. You can also configure single-site credentials with environment variables:
+The MCP server reads this file on startup. Set `"activationMode": "standalone-free"` to expose the **153 Free-tier tools** only. You can also configure single-site credentials with environment variables:
 
 | Variable | Description |
 |----------|-------------|

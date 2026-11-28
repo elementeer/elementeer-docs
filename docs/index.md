@@ -17,7 +17,7 @@ Elementeer connects AI agents to Elementor through the Model Context Protocol (M
 
     [:octicons-arrow-right-24: Quickstart](use/quickstart.md)
 
--   :material-puzzle:{ .lg .middle } __146 Free Tools__
+-   :material-puzzle:{ .lg .middle } __153 Free Tools__
 
     ---
 
@@ -65,8 +65,8 @@ Elementeer connects AI agents to Elementor through the Model Context Protocol (M
 
 | Tier | Status | Scope |
 |------|--------|-------|
-| **Free** | **Live (Soft Launch)** | **146 MCP tools** — native page/section/widget delivery (`native-elementor`), local Elementor Library, brand setup, site assessment, and site-local API keys |
-| **Advanced** | **Upcoming Private Paid Beta (Waitlist Only — Not Purchasable)** | **+132 MCP tools** (`278` combined) — Theme Builder automation, Change Queue, WooCommerce CRUD, AI translation, snapshots & critique workflows |
+| **Free** | **Live (Soft Launch)** | **153 MCP tools** — native page/section/widget delivery (`native-elementor`), local Elementor Library, brand setup, site assessment, and site-local API keys |
+| **Advanced** | **Upcoming Private Paid Beta (Waitlist Only — Not Purchasable)** | **+132 MCP tools** (`285` combined) — Theme Builder automation, Change Queue, WooCommerce CRUD, AI translation, snapshots & critique workflows |
 | **Studio** | **Deferred (Not Available)** | Future cross-site orchestration, cloud library, and policy control plane (`1` future seed tool; out of scope for 2.5) |
 
 ---

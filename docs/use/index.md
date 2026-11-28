@@ -7,7 +7,7 @@ Elementeer 2.5 connects AI agents to Elementor through the Model Context Protoco
 - **[Architecture](concepts-architecture.md)** — Layered system from AI agent to Elementor 3.28+, with Zod validation, site-local API keys, and Bridge render verification
 - **[API Keys & Capabilities](concepts-api-keys.md)** — **66** WordPress plugin capabilities across **23** groups (**22** MCP capability domains; **27** shared domain key capabilities)
 - **[Governance Model](concepts-governance.md)** — L0–L3 tiers from instant reads to consent-required operations, with local snapshots
-- **[Product Tiers](concepts-tiers.md)** — **Free** (**146** tools, live soft launch), **Advanced** (**+132** tools, upcoming private paid beta — waitlist only), and **Studio** (deferred, not available)
+- **[Product Tiers](concepts-tiers.md)** — **Free** (**153** tools, live soft launch), **Advanced** (**+132** tools, `285` combined, upcoming private paid beta — waitlist only), and **Studio** (deferred, not available)
 
 ## Quickstart
 

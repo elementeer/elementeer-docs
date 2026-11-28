@@ -6,9 +6,9 @@ Elementeer's development roadmap from the **Elementeer 2.5** Free soft-launch ba
 
 Elementeer 2.5 establishes native, reusable, editor-friendly Elementor delivery as a unified contract across Core (`2.4.1`), MCP (`2.4.3`), Bridge (`0.3.2`), and Voxel (`1.1.3`):
 
-- **146 Free MCP tools** registered in `@elementeer/mcp` `2.4.3` (out of **279 total** registered tools across Free, Advanced, and Studio-future seed)
+- **153 Free MCP tools** (`42` Free registrars) in `@elementeer/mcp` `2.4.3` (**285** Free+Advanced; **286 total** registered tools including 1 Studio-future seed)
 - **22 MCP capability domains** (`capability.yaml`), **27 shared MCP domain key capabilities**, and **66 WordPress plugin capabilities across 23 groups**
-- **Native-first delivery (`native-elementor`):** Rejects full-page monolithic HTML/shortcode production writes; enforces library-first composition, delta patching (`patch_widget`, `apply_content_map`), and Bridge Playwright visual/editor verification
+- **Native-first delivery (`native-elementor`):** Editability and publish gates (`evaluate_page_editability`, `publish_page`, `set_homepage`), library-first composition & granular delta patching (`compose_library_page`, `patch_composed_page`), typed responsive/widget control validation (`validate_widget_controls`, `convert_responsive_controls`), and Bridge Playwright visual/editor verification (`0.3.2`)
 - **Site-local API keys & L0–L3 governance:** Keys generated and scoped directly in WordPress (**Settings → Elementeer → API Keys**)
 - **5 supported MCP clients:** Claude Desktop, Cursor, OpenCode, Antigravity, and Codex CLI
 - **Soft-launch operational readiness:** Compatibility matrix, [Known Issues & Limitations](../install/known-issues.md), [Restore & Rollback Guide](../install/restore-rollback.md), and [Support Intake](../install/support.md)

@@ -41,7 +41,12 @@ EOF
 fi
 
 echo "==> Checking derived MCP surface counts artifact"
-if python3 "$REPO_ROOT/scripts/derive-mcp-surface-counts.py" --check --out "$TARGET_ROOT/docs/reference/derived-surface-counts.json"; then
+MCP_ROOT_ARGS=()
+REVIEWED_MCP_ROOT="/Users/andrelange/Documents/repositories/forgejo/elementeer/.worktrees/elementeer-mcp/elm25-mcp-review"
+if [ -d "$REVIEWED_MCP_ROOT" ]; then
+  MCP_ROOT_ARGS=(--mcp-root "$REVIEWED_MCP_ROOT")
+fi
+if python3 "$REPO_ROOT/scripts/derive-mcp-surface-counts.py" "${MCP_ROOT_ARGS[@]}" --check --out "$TARGET_ROOT/docs/reference/derived-surface-counts.json"; then
   :
 else
   echo "ERROR: derived-surface-counts.json check failed" >&2
@@ -64,14 +69,25 @@ counts = json.loads(counts_path.read_text(encoding="utf-8"))
 
 free_count = counts["tools"]["free"]
 adv_count = counts["tools"]["advanced_private_beta"]
+free_plus_adv_count = counts["tools"]["free_plus_advanced"]
 studio_count = counts["tools"]["studio_future_seed"]
 total_count = counts["tools"]["total_registered"]
+free_registrars = counts["tools"]["registrar_counts"]["free"]
+mcp_pkg_ver = counts["source_repos"]["elementeer_mcp"]["package_version"]
 cap_domains = counts["capabilities"]["mcp_capability_domains_count"]
 shared_caps = counts["capabilities"]["shared_domain_key_capabilities_count"]
 core_caps = counts["capabilities"]["core_plugin"]["canonical_capabilities_count"]
 core_groups = counts["capabilities"]["core_plugin"]["capability_groups_count"]
 
 errors: list[str] = []
+
+if mcp_pkg_ver != "2.4.3":
+    errors.append(f"derived-surface-counts.json package_version={mcp_pkg_ver}, expected 2.4.3")
+if (free_count, free_plus_adv_count, total_count, free_registrars) != (153, 285, 286, 42):
+    errors.append(
+        f"Unexpected derived tool counts: free={free_count}, free+adv={free_plus_adv_count}, "
+        f"total={total_count}, free_registrars={free_registrars}"
+    )
 
 def check_file(rel: str) -> str:
     p = root / rel
@@ -126,6 +142,11 @@ for md in all_md_files:
     if re.search(r"sold as a perpetual license|Active \(v2\.|Download from \[?elementeer\.xyz/pro", text, re.I):
         errors.append(f"{rel}: Forbidden active/purchasable claim for Advanced/@elementeer/pro")
 
+    # Forbid stale 2.4.2 tool counts / registrar count
+    for line_no, line in enumerate(text.splitlines(), 1):
+        if re.search(r"\b(?:146|278|279)\b", line) or re.search(r"\b40\s+(?:Free\s+)?registrars\b", line, re.I):
+            errors.append(f"{rel}:{line_no}: Stale pre-2.4.3 tool/registrar count: {line.strip()}")
+
 # 3. Verify Elementeer 2.5 baseline & Free / Advanced / Studio truth in core docs
 tiers_text = check_file("docs/use/concepts-tiers.md")
 for needle in [
@@ -143,13 +164,27 @@ for needle in [
     if needle.lower() not in tiers_text.lower():
         errors.append(f"docs/use/concepts-tiers.md missing required truth phrase: {needle}")
 
-# 4. Verify derived counts across key reference/concept/roadmap docs
+# 4. Verify derived counts & new 2.4.3 tools across key reference/concept/roadmap docs
 count_checks = {
-    "docs/reference/mcp-tools.md": [str(free_count), str(adv_count), str(studio_count), str(total_count)],
+    "docs/reference/mcp-tools.md": [
+        str(free_count),
+        str(adv_count),
+        str(free_plus_adv_count),
+        str(studio_count),
+        str(total_count),
+        str(free_registrars),
+        "evaluate_page_editability",
+        "publish_page",
+        "set_homepage",
+        "compose_library_page",
+        "patch_composed_page",
+        "validate_widget_controls",
+        "convert_responsive_controls",
+    ],
     "docs/reference/capabilities.md": [str(cap_domains), str(shared_caps), str(core_caps), str(core_groups)],
     "docs/use/concepts-api-keys.md": [str(cap_domains), str(shared_caps), str(core_caps), str(core_groups)],
-    "docs/use/concepts-architecture.md": [str(free_count), str(adv_count), str(studio_count), str(total_count), str(core_caps), str(core_groups)],
-    "docs/publish/roadmap.md": ["Elementeer 2.5", str(free_count), str(adv_count), str(total_count), str(cap_domains), str(core_caps), str(core_groups)],
+    "docs/use/concepts-architecture.md": [str(free_count), str(adv_count), str(free_plus_adv_count), str(studio_count), str(total_count), str(free_registrars), str(core_caps), str(core_groups)],
+    "docs/publish/roadmap.md": ["Elementeer 2.5", str(free_count), str(adv_count), str(free_plus_adv_count), str(total_count), str(free_registrars), str(cap_domains), str(core_caps), str(core_groups)],
 }
 for rel, needles in count_checks.items():
     content = check_file(rel)

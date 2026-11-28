@@ -31,7 +31,7 @@ Elementeer 2.5 is the current soft-launch baseline for Free native page, section
 
 !!! info "Elementor Pro not required for Free core"
     Elementeer 2.5 Free works with both Elementor Free and Elementor Pro. The Free tier
-    includes **146 registered MCP tools** covering native page/section/widget delivery,
+    includes **153 registered MCP tools** covering native page/section/widget delivery,
     local Elementor Library CRUD, site assessment, global styles, SEO, navigation, and media.
 
 !!! note "Canonical Forgejo vs. Read-Only GitHub Mirrors"

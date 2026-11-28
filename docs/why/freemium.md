@@ -4,7 +4,7 @@ Elementeer 2.5's freemium model is built on one principle: the **Free** tier del
 
 ## What "Free" Means in Elementeer 2.5
 
-- **146 registered MCP tools.** Full local Elementor Library CRUD, native page/section/widget delivery (`native-elementor`), delta widget patching, site assessment, global styles, SEO, navigation, media, performance, brand setup, Creator Light (`creator_mode`), and 10 module diagnostic wizards.
+- **153 registered MCP tools.** Full local Elementor Library CRUD, native page/section/widget delivery (`native-elementor`), editability/publish gates (`evaluate_page_editability`, `publish_page`, `set_homepage`), library-first composition & responsive validation (`compose_library_page`, `patch_composed_page`, `validate_widget_controls`, `convert_responsive_controls`), delta widget patching, site assessment, global styles, SEO, navigation, media, performance, brand setup, Creator Light (`creator_mode`), and 10 module diagnostic wizards.
 - **Unlimited sites.** Install on one site or a hundred—no site limits, no trial periods, no central billing gate.
 - **Site-local API keys.** Keys are generated inside each WordPress site under **Settings → Elementeer → API Keys**.
 - **Ecosystem adapters.** Free inspection and integration support across Elementor addons, Voxel, booking detection, LMS, charity, accessibility, and translation coverage.

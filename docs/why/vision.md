@@ -33,7 +33,7 @@ We believe the best site management happens quietly, in the background, without 
 
 ### Phase 1: Native Delivery & Free Soft Launch (Elementeer 2.5 — Now)
 
-**146 Free MCP tools** covering native Elementor page/section/widget delivery, local Elementor Library CRUD, delta patching, site assessment, brand setup, Creator Light, SEO, performance, navigation, media, and ecosystem adapters. Works with any MCP-compatible agent using site-local API keys.
+**153 Free MCP tools** covering native Elementor page/section/widget delivery, editability/publish gates, library-first composition, local Elementor Library CRUD, delta patching, site assessment, brand setup, Creator Light, SEO, performance, navigation, media, and ecosystem adapters. Works with any MCP-compatible agent using site-local API keys.
 
 ### Phase 2: Operational Power — Advanced Tier (Upcoming Private Paid Beta — Waitlist Only)
 

@@ -4,20 +4,22 @@ Elementeer 2.5 uses a three-tier product model: **Free**, **Advanced**, and **St
 
 | Tier | Current Status in Elementeer 2.5 | Registered MCP Tools | Availability |
 |------|----------------------------------|---------------------|--------------|
-| **Free** | **Live (Soft Launch)** | **146** | Public open-core release — unlimited sites, no expiration, site-local API keys |
-| **Advanced** | **Upcoming Private Paid Beta (Waitlist Only)** | **132** (`278` combined) | Private workflow layer — **not live or purchasable yet** |
-| **Studio** | **Deferred (Future)** | **1** future seed tool (`279` total) | Future cross-site/cloud orchestration — **not currently available** |
+| **Free** | **Live (Soft Launch)** | **153** (`42` registrars) | Public open-core release — unlimited sites, no expiration, site-local API keys |
+| **Advanced** | **Upcoming Private Paid Beta (Waitlist Only)** | **132** (`285` combined) | Private workflow layer — **not live or purchasable yet** |
+| **Studio** | **Deferred (Future)** | **1** future seed tool (`286` total) | Future cross-site/cloud orchestration — **not currently available** |
 
 ---
 
 ## Free Tier (Live Soft Launch)
 
-**146 MCP tools. Unlimited sites. Site-local API keys. No billing required.**
+**153 MCP tools. Unlimited sites. Site-local API keys. No billing required.**
 
 Free is a complete, production-capable toolkit for native Elementor delivery on your WordPress sites. It uses your **local Elementor Library** as its primary template target and site-local API keys generated under **Settings → Elementeer → API Keys**.
 
-### Native Delivery & Local Library Operations
+### Native Delivery, Editability Gates & Local Library Operations
 - Native page, section, and widget delivery (`native-elementor` default mode)
+- Hash-bound editability and publish gates (`evaluate_page_editability`, `publish_page`, `set_homepage`)
+- Library-first idempotent composition and responsive/widget control validation (`compose_library_page`, `patch_composed_page`, `validate_widget_controls`, `convert_responsive_controls`)
 - Granular widget patching, content maps, and transactional delta sessions (`patch_widget`, `apply_content_map`, `session_begin`, rollback)
 - Page diffing (`diff_pages`) and pre-write structural validation (`validate_elementor_write`)
 - Local Elementor Library full CRUD (`list_templates`, `get_template`, `create_template`, `update_template`, `delete_template`, `rename_template`, `duplicate_template`, `bulk_rename`, `extract_sections`, `audit_library`)
@@ -43,7 +45,7 @@ Free is a complete, production-capable toolkit for native Elementor delivery on 
     **Advanced** (`elementeer-pro` `2.1.10`) is an **upcoming private paid-beta workflow layer (waitlist only)**.
     Commercial licensing, checkout, billing, and entitlement gates are not open for public purchase during the Elementeer 2.5 Free soft launch. Join the waitlist via [Support Intake](../install/support.md).
 
-When launched into private paid beta, Advanced adds **132 additional MCP tools** (`278` combined with Free):
+When launched into private paid beta, Advanced adds **132 additional MCP tools** (`285` combined with Free):
 
 - **Deeper Scenario & Creator Workflows:** `route_advanced_scenario`, `advanced_creator_mode`, `wizard_theme_builder`, `get_advanced_recommendations`, `plan_advanced_upgrade_path`
 - **Brand Adaptation, Tokens & Output Critique:** `extract_design_tokens`, `plan_brand_adaptation`, `plan_rebuild_strategy`, `critique_rebuild_strategy`, `critique_elementor_output`
@@ -67,7 +69,7 @@ Studio is the deferred future cross-site, cloud-library, and delivery orchestrat
 | Feature | Free (Live Soft Launch) | Advanced (Private Beta — Waitlist Only) | Studio (Deferred — Not Available) |
 |---------|-------------------------|----------------------------------------|-----------------------------------|
 | **Availability** | **Live now** | **Waitlist only (not purchasable)** | **Deferred (not available)** |
-| **Registered MCP Tools** | **146** | **+132 (278 combined)** | **+1 seed (279 total)** |
+| **Registered MCP Tools** | **153** | **+132 (285 combined)** | **+1 seed (286 total)** |
 | **Sites & API Keys** | Unlimited sites; site-local keys | Unlimited sites; gated beta entitlement | Cross-site control plane (future) |
 | **Native Page/Widget Delivery** | Full (`native-elementor` + delta sessions) | Full + critique/adaptation | Planned |
 | **Local Elementor Library CRUD** | Full | Full + curated asset import | Planned cloud library |

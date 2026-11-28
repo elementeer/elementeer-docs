@@ -1,6 +1,6 @@
 # MCP Tools
 
-Elementeer 2.5 exposes its operational surface through MCP tools (`@elementeer/mcp` `2.4.3`) — typed, validated, documented operations that AI agents can invoke. This page summarizes core tools available in the **Free** soft-launch tier (**146** registered tools; see [`derived-surface-counts.json`](../reference/derived-surface-counts.json)).
+Elementeer 2.5 exposes its operational surface through MCP tools (`@elementeer/mcp` `2.4.3`) — typed, validated, documented operations that AI agents can invoke. This page summarizes core tools available in the **Free** soft-launch tier (**153** registered tools across **42** Free registrars; see [`derived-surface-counts.json`](../reference/derived-surface-counts.json)).
 
 ## Tool Naming Convention
 
@@ -34,6 +34,18 @@ All Elementeer MCP tools follow the pattern `elementeer_<action>_<target>`:
 | `elementeer_import_template` | `source`, `title` | L1 | Import a template from library or JSON |
 | `elementeer_export_template` | `id` | L0 | Export a template as Elementor JSON |
 | `elementeer_bulk_templates` | `ids`, `operation` | L2 | Bulk operations (delete, categorize, status change) |
+
+### Native Page Delivery, Editability Gates & Library Composition
+
+| Tool | Parameters | Governance | Description |
+|------|-----------|------------|-------------|
+| `evaluate_page_editability` | `page_id`, `mode`, `environment` | L0 | Evaluate `native-elementor` editability, SHA-256 `contentHash`, and `fallback-debt-v1` limits |
+| `publish_page` | `page_id`, `content_hash` | L1 | Publish page only with a fresh `allow` `EditabilityReport` for exact `pageId` + `contentHash` |
+| `set_homepage` | `page_id`, `content_hash` | L1 | Assign `page_on_front` only with a fresh `allow` `EditabilityReport` |
+| `compose_library_page` | `page_id`, `components` | L1 | Idempotent library-first composition emitting `elementeer-composition-manifest/v1` |
+| `patch_composed_page` | `page_id`, `expected_page_content_hash`, `patch` | L1 | Granular widget/container delta patch with optimistic hash lock |
+| `validate_widget_controls` | `elements`, `installed_plugins` | L0 | Pre-write validation of `nav-menu` and `tp_*` widget controls |
+| `convert_responsive_controls` | `direction`, `controls` / `settings` | L0 | Lossless conversion between `ResponsiveLayoutControls` and Elementor settings + `__globals__` |
 
 ### Pages & Content
 

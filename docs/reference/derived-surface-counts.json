@@ -3,19 +3,19 @@
   "product_baseline": "Elementeer 2.5",
   "source_repos": {
     "elementeer_mcp": {
-      "package_version": "2.4.2",
-      "capability_yaml_version": "2.4.2",
+      "package_version": "2.4.3",
+      "capability_yaml_version": "2.4.3",
       "node_runtime_constraint": ">=22"
     }
   },
   "tools": {
-    "free": 146,
+    "free": 153,
     "advanced_private_beta": 132,
     "studio_future_seed": 1,
-    "free_plus_advanced": 278,
-    "total_registered": 279,
+    "free_plus_advanced": 285,
+    "total_registered": 286,
     "registrar_counts": {
-      "free": 40,
+      "free": 42,
       "advanced": 32,
       "studio_future": 1
     },

@@ -108,7 +108,7 @@ An Elementor design saved in the local Elementor Library. Types include `page`, 
 Elementor Pro's templating system for creating site-wide headers, footers, single/archive templates, and 404 pages with display conditions. (`wizard_theme_builder` automation is part of the upcoming **Advanced** private paid beta.)
 
 ### Tool
-A typed, documented, capability-gated operation exposed through the MCP protocol. Elementeer 2.5 registers **146 Free-tier tools**, **132 Advanced-tier tools** (upcoming private paid beta, waitlist only), and **1 Studio-future seed tool** (deferred) — **279 total registered tools**.
+A typed, documented, capability-gated operation exposed through the MCP protocol. Elementeer 2.5 registers **153 Free-tier tools** (`42` Free registrars), **132 Advanced-tier tools** (`285` Free+Advanced; upcoming private paid beta, waitlist only), and **1 Studio-future seed tool** (deferred) — **286 total registered tools**.
 
 ## Z
 

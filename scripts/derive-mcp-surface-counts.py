@@ -28,6 +28,16 @@ def resolve_repo_root(arg_value: str | None, env_var: str, sibling_name: str, se
         docs_root.parent.parent / sibling_name,
         docs_root.parent.parent.parent / sibling_name,
     ]
+    if sibling_name == "elementeer-mcp":
+        # Prefer the Elementeer 2.5 reviewed MCP worktree when present alongside canonical worktrees
+        candidates.insert(
+            0,
+            docs_root.parent.parent / "elementeer-mcp" / "elm25-mcp-review",
+        )
+        candidates.insert(
+            1,
+            docs_root.parent.parent.parent / ".worktrees" / "elementeer-mcp" / "elm25-mcp-review",
+        )
     for cand in candidates:
         resolved = cand.resolve()
         if (resolved / sentinel).exists():

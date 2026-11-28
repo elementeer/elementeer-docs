@@ -7,8 +7,8 @@ All notable releases and baseline changes for Elementeer.
 Elementeer 2.5 establishes the unified native Elementor delivery baseline and Free soft-launch surface, pinning compatible component versions across the stack:
 
 - **Pinned Stack:** Core WordPress Plugin `2.4.1`, MCP Server `@elementeer/mcp` `2.4.3`, Pro Addon `2.1.10` (private paid-beta surface, waitlist only), Bridge `0.3.2`, Voxel Addon `1.1.3`.
-- **Native-First Delivery Contract:** `native-elementor` default production mode with editability safeguards, widget control validation, bounded fallback rules, and Bridge Playwright render verification (`0.3.2`).
-- **Exact Derived MCP Surface:** **146 Free tools**, **132 Advanced tools** (upcoming private paid beta, waitlist only), and **1 Studio-future seed tool** (deferred; not available) — **279 total registered MCP tools** across **22 MCP capability domains** (`capability.yaml`), **27 shared MCP domain key capabilities**, and **66 WordPress Core plugin capabilities across 23 groups**.
+- **Native-First Delivery Contract:** `native-elementor` default production mode with editability gates (`evaluate_page_editability`, `publish_page`, `set_homepage`), library-first composition (`compose_library_page`, `patch_composed_page`), typed control validation (`validate_widget_controls`, `convert_responsive_controls`), and Bridge Playwright render verification (`0.3.2`).
+- **Exact Derived MCP Surface:** **153 Free tools** (`42` Free registrars), **132 Advanced tools** (`285` Free+Advanced; upcoming private paid beta, waitlist only), and **1 Studio-future seed tool** (deferred; not available) — **286 total registered MCP tools** across **22 MCP capability domains** (`capability.yaml`), **27 shared MCP domain key capabilities**, and **66 WordPress Core plugin capabilities across 23 groups**.
 - **Tier Alignment (Free / Advanced / Studio):**
   - **Free** is live for soft launch with native page/section/widget delivery, local Elementor Library operations, and site-local API keys.
   - **Advanced** is an upcoming private paid-beta workflow layer (waitlist only; not purchasable yet).

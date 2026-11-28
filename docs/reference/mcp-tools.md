@@ -6,14 +6,14 @@ Summary of the Elementeer 2.5 MCP tool surface (`@elementeer/mcp` `2.4.3`), deri
 
 | Tier | Status in Elementeer 2.5 | Registered MCP Tools | Notes |
 |------|--------------------------|---------------------|-------|
-| **Free** | **Live (Soft Launch)** | **146** | Registered via `FREE_TOOL_REGISTRARS` (`40` registrars) |
-| **Advanced** | **Upcoming Private Paid Beta (Waitlist Only)** | **132** | Registered via `ADVANCED_TOOL_REGISTRARS` (`32` registrars; not live/purchasable yet) |
+| **Free** | **Live (Soft Launch)** | **153** | Registered via `FREE_TOOL_REGISTRARS` (`42` registrars) |
+| **Advanced** | **Upcoming Private Paid Beta (Waitlist Only)** | **132** | Registered via `ADVANCED_TOOL_REGISTRARS` (`32` registrars; `285` Free+Advanced; not live/purchasable yet) |
 | **Studio Future** | **Deferred (Not Available)** | **1** | `suggest_pipeline_path` (`STUDIO_FUTURE_TOOL_REGISTRARS`; out of scope for 2.5) |
-| **Total Registered** | — | **279** | Exact unique runtime tool count in `registerAllTools` |
+| **Total Registered** | — | **286** | Exact unique runtime tool count in `registerAllTools` |
 
 ---
 
-## Core Free Tier Tools (146 Registered)
+## Core Free Tier Tools (153 Registered across 42 Registrars)
 
 ### Front-Door Wizards & Site Intelligence
 - `route_intent_wizard`, `plan_stack_bootstrap`, `wizard_new_site_lite`, `wizard_stack_bootstrap`, `wizard_relaunch_lite`, `wizard_optimization_lite`, `wizard_extension_lite`, `run_free_wizard_preset`, `run_free_guided_transition`
@@ -21,11 +21,20 @@ Summary of the Elementeer 2.5 MCP tool surface (`@elementeer/mcp` `2.4.3`), deri
 - `get_site_info`, `verify_tool_registration`, `list_sites`, `switch_site`, `get_site_fingerprint`, `get_destination_capabilities`, `validate_elementor_write`
 - Module diagnostic wizards (`wizards.ts`): `wizard_acf`, `wizard_comments`, `wizard_multi`, `wizard_plugin`, `wizard_export`, `wizard_health`, `wizard_forms`, `wizard_ally`, `wizard_lms`, `wizard_charity`
 
-### Native Page Delivery, Delta Patching & Render Evidence
-- `list_elementor_pages`, `get_page_data`, `describe_widget_type`, `update_page_data`, `compose_page_from_templates`, `save_page_section_as_template`, `save_full_page_as_template`, `diff_pages`
-- Delta session & surgical editing (`delta.ts`): `patch_widget`, `apply_content_map`, `session_begin`, plus session inspection/commit/rollback tools
-- Bridge render evidence (`render.ts`): `request_screenshot`
-- Content & Creator Light: `creator_mode`, `create_page`, `create_post`, `update_post_meta`, `delete_post`, `list_taxonomies`, `create_term`, `update_term`, `delete_term`, `list_post_types`, `get_template_data`, `update_template_data`, `extract_sections`
+### Native Page Delivery, Editability Gates & Library Composition
+- **Editability & publish gates (`editability.ts`):**
+  - `evaluate_page_editability` — Evaluate a page against `native-elementor` editability, deterministic SHA-256 `contentHash`, and `fallback-debt-v1` limits; records hash-bound `elementeer-editability/v1` report
+  - `publish_page` — Publish an Elementor page (fails closed unless a fresh `allow` `EditabilityReport` exists for the exact `pageId` and current `contentHash`)
+  - `set_homepage` — Assign WordPress `page_on_front` (fails closed when `page_id > 0` unless a fresh `allow` `EditabilityReport` exists for the exact `pageId` and `contentHash`)
+- **Library-first composition & responsive controls (`library-composition.ts`):**
+  - `compose_library_page` — Idempotent page composer that upserts Elementor Library templates by `componentKey` + `componentVersion` + `structureHash`, validates `nav-menu` and `tp_*` controls, and emits `elementeer-composition-manifest/v1`
+  - `patch_composed_page` — Granular delta patch on a single widget/container with `expected_page_content_hash` optimistic locking
+  - `validate_widget_controls` — Pre-write schema validation for `nav-menu` and `tp_*` widget controls against installed plugin versions
+  - `convert_responsive_controls` — Lossless conversion between canonical `ResponsiveLayoutControls` (`desktop`/`tablet`/`mobile`) and Elementor settings + `__globals__` tokens
+- **Page & delta operations:** `list_elementor_pages`, `get_page_data`, `describe_widget_type`, `update_page_data`, `compose_page_from_templates`, `save_page_section_as_template`, `save_full_page_as_template`, `diff_pages`
+- **Delta session & surgical editing (`delta.ts`):** `patch_widget`, `apply_content_map`, `session_begin`, plus session inspection/commit/rollback tools
+- **Bridge render evidence (`render.ts`):** `request_screenshot`
+- **Content & Creator Light:** `creator_mode`, `create_page`, `create_post`, `update_post_meta`, `delete_post`, `list_taxonomies`, `create_term`, `update_term`, `delete_term`, `list_post_types`, `get_template_data`, `update_template_data`, `extract_sections`
 
 ### Local Elementor Library & Brand Setup
 - `list_templates`, `get_template`, `create_template`, `update_template`, `delete_template`, `rename_template`, `duplicate_template`, `bulk_rename`, `list_by_type`, `set_category`, `set_tags`, `audit_library`

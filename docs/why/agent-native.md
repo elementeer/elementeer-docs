@@ -10,7 +10,7 @@ The **Model Context Protocol** (MCP) is an open standard published by Anthropic 
 - **Typed invocation** — tools accept JSON Schema-validated inputs and return structured outputs
 - **Capability negotiation** — servers declare what they can do; agents decide what to call
 
-Elementeer is a native MCP implementation. Every one of its **146 Free tools** (**279** total registered across Free, Advanced private beta, and Studio-future seed) is a typed, documented, validated MCP tool.
+Elementeer is a native MCP implementation. Every one of its **153 Free tools** (**285** Free+Advanced; **286** total registered across Free, Advanced private beta, and Studio-future seed) is a typed, documented, validated MCP tool.
 
 ## Why Not REST Alone?
 

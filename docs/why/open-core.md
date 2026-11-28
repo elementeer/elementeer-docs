@@ -14,7 +14,7 @@ git clone https://git.langevc.com/elementeer/elementeer-mcp.git
 git clone https://github.com/elementeer/elementeer-mcp.git
 ```
 
-It contains the MCP protocol server (`146` Free-tier tools), Zod validation schemas, REST API client, CLI (`init`, `sites`, `version`), and local multi-site configuration.
+It contains the MCP protocol server (`153` Free-tier tools), Zod validation schemas, REST API client, CLI (`init`, `sites`, `version`), and local multi-site configuration.
 
 ### WordPress Core Plugin — GPL-2.0-or-later
 The core `elementeer` WordPress plugin (`2.4.1`) is licensed under the GPL:
@@ -33,7 +33,7 @@ The **Studio** tier (cross-site cloud library, control plane, and policy engine)
 
 ## Why Open-Core?
 
-- **Free delivers real value.** `146` registered MCP tools for unlimited sites is a complete native Elementor delivery toolkit.
+- **Free delivers real value.** `153` registered MCP tools for unlimited sites is a complete native Elementor delivery toolkit.
 - **No lock-in.** Open MCP protocol + GPL WordPress Core plugin.
 - **Inspectable security.** Audit every REST endpoint and capability check directly.
 

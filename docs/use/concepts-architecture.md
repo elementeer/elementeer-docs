@@ -20,7 +20,7 @@ The agent (Claude Desktop, Cursor, OpenCode, Antigravity, Codex CLI) communicate
 ### Layer 2: MCP Server (`@elementeer/mcp` `2.4.3`)
 The `@elementeer/mcp` package (`Node.js >=22`):
 
-- Registers tools by product tier (`146` Free, `132` Advanced [private paid beta, waitlist only], `1` Studio-future seed [deferred])
+- Registers tools by product tier (`153` Free across `42` registrars, `132` Advanced [private paid beta, waitlist only; `285` combined], `1` Studio-future seed [deferred; `286` total])
 - Validates tool inputs with Zod schemas before sending HTTP requests
 - Authenticates requests using site-local API keys from `~/.elementeer/config.json` or `ELEMENTEER_API_KEY`
 - Supports local multi-site switching (`list_sites`, `switch_site`) without cloud coupling
@@ -39,8 +39,8 @@ Elementeer Bridge provides runtime inspection and Playwright viewport screenshot
 
 | Tier | Status in 2.5 | Registered MCP Tools | Scope |
 |------|---------------|---------------------|-------|
-| **Free** | **Live (Soft Launch)** | **146** | Native page/section/widget delivery, local Elementor Library CRUD, delta sessions, site assessment, brand setup, SEO, navigation, media, performance, diagnostics, and module wizards |
-| **Advanced** | **Upcoming Private Paid Beta (Waitlist Only)** | **132** (`278` combined) | Theme Builder automation, Change Queue, WooCommerce CRUD, Amelia CRUD, AI batch translation, design tokens, critique/adaptation, and Critical CSS |
-| **Studio** | **Deferred (Not Available)** | **1** future seed (`279` total) | Cross-site cloud library, control plane, and policy orchestration (`suggest_pipeline_path` seed only; unavailable in 2.5) |
+| **Free** | **Live (Soft Launch)** | **153** | Native page/section/widget delivery, editability/publish gates, library composition, local Elementor Library CRUD, delta sessions, site assessment, brand setup, SEO, navigation, media, performance, diagnostics, and module wizards |
+| **Advanced** | **Upcoming Private Paid Beta (Waitlist Only)** | **132** (`285` combined) | Theme Builder automation, Change Queue, WooCommerce CRUD, Amelia CRUD, AI batch translation, design tokens, critique/adaptation, and Critical CSS |
+| **Studio** | **Deferred (Not Available)** | **1** future seed (`286` total) | Cross-site cloud library, control plane, and policy orchestration (`suggest_pipeline_path` seed only; unavailable in 2.5) |
 
 The exact counts are generated reproducibly by `scripts/derive-mcp-surface-counts.py` into [`derived-surface-counts.json`](../reference/derived-surface-counts.json).
