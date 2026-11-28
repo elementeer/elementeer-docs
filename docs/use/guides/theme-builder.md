@@ -1,5 +1,8 @@
 # Theme Builder Wizard
 
+!!! info "Advanced Tier Feature (Upcoming Private Paid Beta — Waitlist Only)"
+    Guided `wizard_theme_builder` automation is part of the **Advanced** workflow layer (waitlist only — **not live or purchasable yet**), and requires **Elementor Pro** on the WordPress site. On **Free**, standard local template CRUD (`list_templates`, `create_template`, `update_template`) can inspect and manage local templates.
+
 The Theme Builder Wizard automates creation of Elementor Theme Builder templates — headers, footers, single post layouts, and archive pages — with proper display conditions. A single command can create a complete set of theme templates.
 
 ## What the Wizard Creates

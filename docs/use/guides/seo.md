@@ -165,7 +165,7 @@ Set the same focus keyword "acme services" on all service subpages.
 Find all pages with empty meta descriptions and generate appropriate ones.
 ```
 
-The agent lists affected pages, then updates each with the `elementeer_update_page` tool. For generating descriptions at scale (Advanced tier), the agent uses AI-powered description generation.
+The agent lists affected pages, then updates each with the `update_seo_meta` / `elementeer_update_page` tools. Batch AI workflows belong to the upcoming **Advanced** tier (private paid beta — waitlist only).
 
 ## SEO Plugin-Specific Features
 

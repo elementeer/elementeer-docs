@@ -31,17 +31,17 @@ We believe the best site management happens quietly, in the background, without 
 
 ## Where We're Going
 
-### Phase 1: Agent-Native Foundation (Now)
+### Phase 1: Native Delivery & Free Soft Launch (Elementeer 2.5 — Now)
 
-128 free tools covering the full Elementor site management surface. Template management, site assessment, brand setup, Creator Mode, Theme Builder, SEO, performance, navigation, media, and all 8 integration families. Works with any MCP-compatible agent.
+**146 Free MCP tools** covering native Elementor page/section/widget delivery, local Elementor Library CRUD, delta patching, site assessment, brand setup, Creator Light, SEO, performance, navigation, media, and ecosystem adapters. Works with any MCP-compatible agent using site-local API keys.
 
-### Phase 2: Operational Power (Advanced Tier)
+### Phase 2: Operational Power — Advanced Tier (Upcoming Private Paid Beta — Waitlist Only)
 
-Advanced agents that manage e-commerce, bookings, translations, and content at scale. Snapshots for safety. Change queues for control. Design tokens for consistency.
+**+132 Advanced MCP tools** (not live or purchasable yet) for deeper agency workflows: Theme Builder automation, Change Queue, WooCommerce/Amelia CRUD, AI batch translation, design token extraction, output critique, and environment staging.
 
-### Phase 3: Portfolio Intelligence (Studio Tier)
+### Phase 3: Portfolio Intelligence — Studio Tier (Deferred — Not Available)
 
-Multi-site orchestration. Organizational policies. Batch operations across hundreds of sites. A control plane that treats your entire Elementor portfolio as a single operational surface.
+Cross-site orchestration, cloud library, and centralized policy control plane (`1` internal seed tool; deferred and out of scope for Elementeer 2.5).
 
 ## What We're Not
 

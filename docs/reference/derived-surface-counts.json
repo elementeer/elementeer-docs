@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0.0",
+  "product_baseline": "Elementeer 2.5",
+  "source_repos": {
+    "elementeer_mcp": {
+      "package_version": "2.4.2",
+      "capability_yaml_version": "2.4.2",
+      "node_runtime_constraint": ">=22"
+    }
+  },
+  "tools": {
+    "free": 146,
+    "advanced_private_beta": 132,
+    "studio_future_seed": 1,
+    "free_plus_advanced": 278,
+    "total_registered": 279,
+    "registrar_counts": {
+      "free": 40,
+      "advanced": 32,
+      "studio_future": 1
+    },
+    "studio_future_tool_names": [
+      "suggest_pipeline_path"
+    ]
+  },
+  "capabilities": {
+    "mcp_capability_domains_count": 22,
+    "mcp_capability_domains": [
+      "site-audit",
+      "stack-bootstrap",
+      "site-foundation",
+      "design-system",
+      "content-structure",
+      "theme-structure",
+      "library-operations",
+      "media-operations",
+      "plugin-stack-context",
+      "governance",
+      "ally",
+      "translate",
+      "lms",
+      "charity",
+      "booking",
+      "voxel",
+      "diagnostics",
+      "workflow-orchestration",
+      "site-settings",
+      "seo-operations",
+      "performance-operations",
+      "ecommerce-operations"
+    ],
+    "shared_domain_key_capabilities_count": 27,
+    "shared_legacy_key_capabilities_count": 17,
+    "shared_default_key_capabilities_count": 5,
+    "core_plugin": {
+      "source_file": "includes/Auth/Capabilities.php",
+      "canonical_capabilities_count": 66,
+      "capability_groups_count": 23,
+      "legacy_capabilities_count": 29,
+      "capability_groups": [
+        "Site Audit",
+        "Stack Bootstrap",
+        "Site Foundation",
+        "Design System",
+        "Content Structure",
+        "Theme Structure",
+        "Library Operations",
+        "Media Operations",
+        "Plugin Stack Context",
+        "Governance",
+        "Workflow Orchestration",
+        "Site Settings",
+        "SEO Operations",
+        "Performance Operations",
+        "E\u2011commerce Operations",
+        "Ally",
+        "Translation",
+        "LMS",
+        "Charity",
+        "Booking",
+        "Voxel",
+        "Diagnostics",
+        "Addon Analysis"
+      ]
+    }
+  }
+}

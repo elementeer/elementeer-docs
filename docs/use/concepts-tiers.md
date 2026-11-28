@@ -1,116 +1,80 @@
 # Product Tiers
 
-Elementeer ships in three tiers. Every tier includes the full WordPress plugin and MCP server — tiers determine which tools and features are unlocked.
+Elementeer 2.5 uses a three-tier product model: **Free**, **Advanced**, and **Studio**. Every operational capability is anchored to exact source-derived counts in [`derived-surface-counts.json`](../reference/derived-surface-counts.json).
 
-## Free Tier
+| Tier | Current Status in Elementeer 2.5 | Registered MCP Tools | Availability |
+|------|----------------------------------|---------------------|--------------|
+| **Free** | **Live (Soft Launch)** | **146** | Public open-core release — unlimited sites, no expiration, site-local API keys |
+| **Advanced** | **Upcoming Private Paid Beta (Waitlist Only)** | **132** (`278` combined) | Private workflow layer — **not live or purchasable yet** |
+| **Studio** | **Deferred (Future)** | **1** future seed tool (`279` total) | Future cross-site/cloud orchestration — **not currently available** |
 
-**128 tools. Unlimited sites. No expiration.**
+---
 
-The Free tier is a complete agent-native toolkit for Elementor site management. It includes:
+## Free Tier (Live Soft Launch)
 
-### Core Operations
-- Template CRUD (list, create, read, update, delete, import, export, duplicate)
-- Site assessment with 10 data categories
-- Global styles read/write (Elementor Kit colors, typography)
-- Page management (create, read, update, list)
-- Post management
+**146 MCP tools. Unlimited sites. Site-local API keys. No billing required.**
 
-### Media & Content
-- Media library management (upload, list, update alt text, delete)
-- Stock image search and sideload (Openverse CC-licensed images)
-- AI image generation prompt assistance
+Free is a complete, production-capable toolkit for native Elementor delivery on your WordPress sites. It uses your **local Elementor Library** as its primary template target and site-local API keys generated under **Settings → Elementeer → API Keys**.
 
-### Site Builders
-- **Brand Setup Wizard** — configure colors, typography, logo, and homepage in one command
-- **Creator Mode** — compose pages from the template library
-- **Theme Builder Wizard** — create header, footer, single, and archive templates with display conditions
-- Navigation menu CRUD with nested structure and menu location assignment
+### Native Delivery & Local Library Operations
+- Native page, section, and widget delivery (`native-elementor` default mode)
+- Granular widget patching, content maps, and transactional delta sessions (`patch_widget`, `apply_content_map`, `session_begin`, rollback)
+- Page diffing (`diff_pages`) and pre-write structural validation (`validate_elementor_write`)
+- Local Elementor Library full CRUD (`list_templates`, `get_template`, `create_template`, `update_template`, `delete_template`, `rename_template`, `duplicate_template`, `bulk_rename`, `extract_sections`, `audit_library`)
+- Bridge screenshot request support (`request_screenshot`)
 
-### SEO & Performance
-- Multi-plugin SEO support (Yoast, RankMath, SEOPress, AIOSEO)
-- Meta title/description read/write, focus keywords, readability analysis
-- SEO audit and recommendations
-- Elementor CSS cache flush
-- Performance reporting
+### Front-Door Wizards & Brand Setup
+- Guided scenario front-door (`route_intent_wizard`, `plan_stack_bootstrap`, `wizard_new_site_lite`, `wizard_stack_bootstrap`, `wizard_relaunch_lite`, `wizard_optimization_lite`, `wizard_extension_lite`, `run_free_wizard_preset`, `run_free_guided_transition`)
+- Module diagnostic wizards (`wizard_acf`, `wizard_comments`, `wizard_multi`, `wizard_plugin`, `wizard_export`, `wizard_health`, `wizard_forms`, `wizard_ally`, `wizard_lms`, `wizard_charity`)
+- **Brand Setup Wizard** (`wizard_brand_setup`, `set_site_logo`, `set_global_colors`, `set_global_typography`)
+- **Creator Light** (`creator_mode`, `compose_page_from_templates`) — compose pages from your local Elementor Library
 
-### All 8 Integration Families
+### Site Intelligence, Content, SEO & Ecosystem Adapters
+- Site assessment (`assess_site`), context (`set_site_context`, `get_site_context`), and prioritized recommendations (`get_recommendations`)
+- Pages, posts, taxonomies, navigation menus, media library, WordPress settings, and form creation (`create_form`, `create_form_light`)
+- Multi-plugin SEO (`get_seo_meta`, `update_seo_meta`), performance cache flush (`flush_elementor_cache`), database cleanup (`clean_database`), and accessibility scanning (`ally.ts`)
+- Free addon/integration inspection & CRUD: Voxel (`voxel.ts`), Booking detection (`booking.ts`), LMS (`lms.ts`), Charity (`charity.ts`), Translation coverage (`translation.ts`), and 8 Elementor addon adapters (`essential-addons`, `ultimate-addons`, `crocoblock`, `powerpack`, `happy-addons`, `elementskit`, `premium-addons`, `the-plus-addons`)
 
-The Free tier covers all integration families:
+---
 
-1. **Elementor Core** — template, widget, and kit operations
-2. **WordPress CRUD** — pages, posts, custom post types
-3. **Template Management** — library operations, categories, tags
-4. **Media Operations** — upload, sideload, metadata
-5. **SEO Tooling** — multi-plugin, analysis, meta management
-6. **Navigation Management** — menus, items, locations
-7. **Performance** — cache, reports, cleanup
-8. **Accessibility** — WCAG scanning, reporting
+## Advanced Tier (Upcoming Private Paid Beta — Waitlist Only)
 
-Includes community integrations: Voxel Marketplace (listing CRUD), booking detection, LMS detection, charity plugin detection.
+!!! info "Not Live or Purchasable Yet"
+    **Advanced** (`elementeer-pro` `2.1.10`) is an **upcoming private paid-beta workflow layer (waitlist only)**.
+    Commercial licensing, checkout, billing, and entitlement gates are not open for public purchase during the Elementeer 2.5 Free soft launch. Join the waitlist via [Support Intake](../install/support.md).
 
-## Advanced Tier
+When launched into private paid beta, Advanced adds **132 additional MCP tools** (`278` combined with Free):
 
-**Everything in Free, plus operational power tools.**
+- **Deeper Scenario & Creator Workflows:** `route_advanced_scenario`, `advanced_creator_mode`, `wizard_theme_builder`, `get_advanced_recommendations`, `plan_advanced_upgrade_path`
+- **Brand Adaptation, Tokens & Output Critique:** `extract_design_tokens`, `plan_brand_adaptation`, `plan_rebuild_strategy`, `critique_rebuild_strategy`, `critique_elementor_output`
+- **Governed Operations & Environments:** `queue_change`, `list_change_queue`, `review_change`, `apply_change`, environment staging/promotion tools, and template versioning
+- **Curated Elementeer Library & Media Depth:** `list_premium_library_assets`, `inspect_premium_library_asset`, `plan_premium_library_usage`, `import_premium_library_asset`, stock image sideloading, and AI image generation
+- **Deep E-Commerce, Booking & Performance:** WooCommerce full product/order/store CRUD, Amelia booking CRUD, AI batch translation, Critical CSS generation, mass export/import, and addon optimization
 
-The Advanced tier (`@elementeer/pro` addon) adds:
+---
 
-### E-Commerce & Business
-- **WooCommerce** — full product CRUD, order management, category operations, store settings
-- **Voxel Marketplace Pro** — orders, memberships, search, reviews, custom fields, taxonomies
-- **Booking Systems** — Amelia, Simply Schedule Appointments, The Events Calendar integration
+## Studio Tier (Deferred — Not Available)
 
-### Operational Tools
-- **Snapshots** — full page/post snapshot history with diff comparison and rollback
-- **Design Tokens** — export and manage design tokens across sites
-- **Change Queue** — review, approve, or reject agent-queued operations
-- **Batch Operations** — apply changes across multiple pages in one operation
+!!! warning "Deferred Future Layer"
+    **Studio** is **NOT currently available** and is out of scope for Elementeer 2.5.
 
-### Content Intelligence
-- **AI Translation** — batch translation of pages and templates via WPML/Polylang
-- **Critical CSS** — generate and inject Critical CSS for performance optimization
-- **Image AI Generation** — generate images through DALL-E/Stable Diffusion integration
+Studio is the deferred future cross-site, cloud-library, and delivery orchestration layer (`1` internal seed tool `suggest_pipeline_path` in source; no cloud control plane or cross-site template storage exists today).
 
-## Studio Tier (Future)
-
-**Multi-site orchestration and control plane.**
-
-The Studio tier is on the roadmap for future releases and will include:
-
-- **Multi-site management** — orchestrate operations across dozens of Elementor sites from a single dashboard
-- **Control Plane** — centralized governance, capability management, and policy engine
-- **Custom policy engine** — define organizational policies for what agents can and cannot do across your entire site portfolio
-- **Batch orchestration** — apply template updates, global style changes, or security patches across all sites simultaneously
-- **Team collaboration** — shared template libraries, approval workflows, and role-based access control
+---
 
 ## Feature Comparison
 
-| Feature | Free | Advanced | Studio |
-|---------|------|----------|--------|
-| Sites | Unlimited | Unlimited | Unlimited |
-| Tools | 128 | 170+ | 250+ |
-| Template CRUD | Full | Full | Full |
-| Site Assessment | Full | Full | Full |
-| Brand Setup Wizard | Full | Full | Full |
-| Creator Mode | Full | Full | Full |
-| Theme Builder | Full | Full | Full |
-| Navigation Menus | Full | Full | Full |
-| Media Library | Full | Full | Full |
-| SEO Multi-Plugin | Full | Full | Full |
-| Global Styles | Full | Full | Full |
-| Performance Reports | Full | Full | Full |
-| Snapshots | 10/post | Unlimited | Unlimited |
-| WooCommerce | — | Full | Full |
-| AI Translation | — | Full | Full |
-| Booking Systems | — | Full | Full |
-| Design Tokens | — | Full | Full |
-| Change Queue | — | Full | Full |
-| Critical CSS | — | Full | Full |
-| Multi-Site Control | — | — | Full |
-| Policy Engine | — | — | Full |
-| Batch Orchestration | — | — | Full |
+| Feature | Free (Live Soft Launch) | Advanced (Private Beta — Waitlist Only) | Studio (Deferred — Not Available) |
+|---------|-------------------------|----------------------------------------|-----------------------------------|
+| **Availability** | **Live now** | **Waitlist only (not purchasable)** | **Deferred (not available)** |
+| **Registered MCP Tools** | **146** | **+132 (278 combined)** | **+1 seed (279 total)** |
+| **Sites & API Keys** | Unlimited sites; site-local keys | Unlimited sites; gated beta entitlement | Cross-site control plane (future) |
+| **Native Page/Widget Delivery** | Full (`native-elementor` + delta sessions) | Full + critique/adaptation | Planned |
+| **Local Elementor Library CRUD** | Full | Full + curated asset import | Planned cloud library |
+| **Brand Setup & Creator Light** | Full | Full + `advanced_creator_mode` | Planned |
+| **Theme Builder Automation** | Manual local templates | `wizard_theme_builder` | Planned |
+| **WooCommerce / Amelia / AI Batch** | Detection / read coverage | Full CRUD & batch workflows | Planned |
+| **Change Queue & Multi-Env Staging** | Local snapshots (10/post) | Change Queue + environment tools | Planned policy engine |
+| **Cross-Site Cloud Orchestration** | — | — | Future |
 
-## Upgrading
-
-The Advanced tier is activated by installing the `@elementeer/pro` addon plugin on your WordPress site. No changes to your MCP server configuration are needed — the server automatically discovers Pro capabilities when it connects to a site with the Pro addon active.
-
-Studio tier licensing and availability will be announced on the [Elementeer roadmap](../publish/roadmap.md).
+*(Note: Any earlier historical `Free / Basic / Freelancer / Agency` pricing ladder concepts are superseded by the active **Free / Advanced / Studio** model.)*

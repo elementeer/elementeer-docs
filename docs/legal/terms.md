@@ -27,7 +27,11 @@ API keys grant access to your WordPress site through Elementeer. Protect them as
 
 ## Advanced Tier
 
-The Advanced tier (`@elementeer/pro` addon) is sold as a perpetual license per WordPress site. License terms are provided at the time of purchase.
+The **Advanced** tier (`@elementeer/pro`) is an upcoming private paid-beta workflow layer (**waitlist only — NOT live or purchasable yet**). Commercial license terms and pricing will be published prior to paid beta activation.
+
+## Studio Tier
+
+The **Studio** tier is deferred and not currently available.
 
 ## Disclaimer
 

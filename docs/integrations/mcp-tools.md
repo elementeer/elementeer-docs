@@ -1,6 +1,6 @@
 # MCP Tools
 
-Elementeer exposes its operational surface through MCP tools — typed, validated, documented operations that AI agents can invoke. This page catalogs the tools available in the Free tier.
+Elementeer 2.5 exposes its operational surface through MCP tools (`@elementeer/mcp` `2.4.3`) — typed, validated, documented operations that AI agents can invoke. This page summarizes core tools available in the **Free** soft-launch tier (**146** registered tools; see [`derived-surface-counts.json`](../reference/derived-surface-counts.json)).
 
 ## Tool Naming Convention
 
@@ -118,18 +118,18 @@ All Elementeer MCP tools follow the pattern `elementeer_<action>_<target>`:
 | `elementeer_scan_accessibility` | `page_id`, `standard` | L0 | WCAG compliance scan |
 | `elementeer_apply_accessibility_fixes` | `scan_id`, `rules` | L2 | Auto-fix auto-fixable violations |
 
-### Brand & Theme
+### Brand & Creator Light
 
 | Tool | Parameters | Governance | Description |
 |------|-----------|------------|-------------|
 | `elementeer_brand_setup` | `colors`, `typography`, `logo`, `homepage` | L1 | Configure brand in one operation |
-| `elementeer_creator_mode` | `sections`, `content`, `precision` | L1 | Compose page from template sections |
-| `elementeer_theme_builder_setup` | `templates`, `conditions` | L1 | Create Theme Builder templates |
+| `elementeer_creator_mode` | `sections`, `content`, `precision` | L1 | Compose page from local Elementor Library sections |
 
-## Advanced Tier Tools
+## Advanced Tier Tools (Upcoming Private Paid Beta — Waitlist Only)
 
-Additional tools unlocked with `@elementeer/pro`:
+> **Status:** Upcoming private paid-beta workflow layer (**waitlist only**; NOT live or purchasable yet). Adds **132** MCP tools including `wizard_theme_builder`, Change Queue, WooCommerce, AI batch translation, Amelia booking, design tokens, and Critical CSS.
 
+- Theme Builder: `wizard_theme_builder`
 - WooCommerce: `woocommerce_list_products`, `woocommerce_create_product`, `woocommerce_list_orders`, `woocommerce_update_order`
 - AI Translation: `elementeer_translate_page`, `elementeer_batch_translate`
 - Booking: `elementeer_list_amelia_services`, `elementeer_list_amelia_bookings`

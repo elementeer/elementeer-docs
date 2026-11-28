@@ -40,8 +40,9 @@ elementeer-mcp health --json | jq '.api_key.capabilities'
 **Fix:** The key doesn't have the required capability for the operation you're trying to perform. Generate a new key with expanded capabilities, or edit the existing key's scope under **Settings → Elementeer → API Keys** if key editing is enabled.
 
 !!! tip "Start minimal, add as needed"
-    Read-only operations (assessment, listing templates, health checks) need only the
-    `site:read` capability. Writing templates requires `templates:write`. See the
+    Read-only operations (assessment, listing templates, health checks) need only
+    `site-audit:read` / `library-operations:read`. Writing templates or pages requires
+    `library-operations:write` / `content-structure:write`. See the
     [capability reference](../reference/capabilities.md) for all scopes.
 
 ## Connection Refused — Plugin Not Active
@@ -118,4 +119,4 @@ elementeer-mcp --verbose health
 
 This outputs the full request/response cycle, including HTTP headers, auth tokens, and response bodies. Use this to identify network-level issues, TLS errors, or unexpected API responses.
 
-If issues persist after following these steps, check the [GitHub issues](https://github.com/elementeer/elementeer-mcp/issues) or the [Elementeer community](https://elementeer.xyz/community).
+If issues persist after following these steps, check the [Support Intake](support.md) guide, [Known Issues & Limitations](known-issues.md), or open an issue on the [GitHub mirror issues](https://github.com/elementeer/elementeer-mcp/issues).

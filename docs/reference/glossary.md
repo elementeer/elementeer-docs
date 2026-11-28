@@ -24,10 +24,10 @@ An Elementeer feature that configures Elementor Kit colors, typography, logo, an
 ## C
 
 ### Capability
-A named permission (e.g., `templates:write`) that controls whether an API key can invoke specific operations. There are 65 capabilities across 26 groups.
+A named permission (e.g., `content-structure:write`, `library-operations:read`) that controls whether a site-local API key can invoke specific operations. Elementeer defines **66 canonical WordPress plugin capabilities across 23 groups** (`22` MCP capability domains in `capability.yaml`; `27` shared domain key capabilities in `@elementeer/shared`).
 
 ### Change Queue
-An Advanced-tier feature that provides a review panel for L2 and L3 governance operations. Site owners approve or reject queued changes.
+An **Advanced** tier feature (upcoming private paid beta — waitlist only) that provides a review panel for L2 and L3 governance operations. Site owners approve or reject queued changes.
 
 ### Conversion Bridge API
 An API that transforms external formats (HTML, URLs) into Elementor-compatible JSON for import as templates or pages.
@@ -97,18 +97,18 @@ A 10-category analysis of an Elementor-powered WordPress site, producing a score
 A point-in-time record of content state, created automatically before write operations. Snapshots enable rollback and diff comparison.
 
 ### Studio Tier
-The planned multi-site orchestration tier for agencies and enterprises — control plane, policy engine, and batch operations across portfolios.
+The deferred future cross-site, cloud-library, and delivery orchestration layer — **not currently available** in Elementeer 2.5.
 
 ## T
 
 ### Template
-An Elementor design saved in the template library. Types include `page`, `section`, `header`, `footer`, `single`, `archive`, `popup`, `loop-item`, `product`, and `product-archive`.
+An Elementor design saved in the local Elementor Library. Types include `page`, `section`, `header`, `footer`, `single`, `archive`, `popup`, `loop-item`, `product`, and `product-archive`.
 
 ### Theme Builder
-Elementor Pro's templating system for creating site-wide headers, footers, single/archive templates, and 404 pages with display conditions.
+Elementor Pro's templating system for creating site-wide headers, footers, single/archive templates, and 404 pages with display conditions. (`wizard_theme_builder` automation is part of the upcoming **Advanced** private paid beta.)
 
 ### Tool
-A typed, documented, capability-gated operation exposed through the MCP protocol. Elementeer provides 128 Free-tier tools and 250+ total.
+A typed, documented, capability-gated operation exposed through the MCP protocol. Elementeer 2.5 registers **146 Free-tier tools**, **132 Advanced-tier tools** (upcoming private paid beta, waitlist only), and **1 Studio-future seed tool** (deferred) — **279 total registered tools**.
 
 ## Z
 

@@ -1,202 +1,144 @@
 # Capability Registry
 
-The complete Elementeer capability registry. Every capability gates a specific operation or class of operations. API keys are scoped to subsets of these capabilities.
+The complete Elementeer 2.5 capability registry, matching the canonical definitions in `elementeer/includes/Auth/Capabilities.php`, `elementeer-mcp/capability.yaml`, and `elementeer-mcp/shared/src/types/auth.ts` (see [`derived-surface-counts.json`](derived-surface-counts.json)).
 
-## Core Capabilities
+## Derived Capability Counts
 
-### Site (`site`)
+| Surface | Count | Source of Truth |
+|---------|-------|-----------------|
+| **MCP Capability Domains** | **22** | `elementeer-mcp/capability.yaml` |
+| **Shared MCP Domain Key Capabilities** | **27** (+ **17** legacy aliases) | `elementeer-mcp/shared/src/types/auth.ts` |
+| **WordPress Core Plugin Capabilities** | **66** across **23** groups (+ **29** legacy aliases) | `elementeer/includes/Auth/Capabilities.php` |
 
+---
+
+## WordPress Plugin Canonical Capabilities (66 across 23 Groups)
+
+### Site Audit (`Site Audit`)
 | Capability | Description |
 |-----------|-------------|
-| `site:read` | Read site information, WordPress version, Elementor status, plugin inventory |
-| `site:assess` | Run full site assessments across all 10 categories |
+| `site-audit:read` | Read site information, WordPress/Elementor status, and run site assessments |
 
-### Templates (`templates`)
-
+### Stack Bootstrap (`Stack Bootstrap`)
 | Capability | Description |
 |-----------|-------------|
-| `templates:read` | List templates, view template content and metadata |
-| `templates:write` | Create, update, duplicate templates |
-| `templates:delete` | Delete templates (L2 governed) |
-| `templates:import` | Import templates from library or JSON |
+| `stack-bootstrap:read` | Inspect WordPress/Elementor bootstrap readiness |
+| `stack-bootstrap:prepare` | Plan bootstrap prerequisites and dependency steps |
+| `stack-bootstrap:write` | Apply stack bootstrap steps |
 
-### Pages (`pages`)
-
+### Site Foundation (`Site Foundation`)
 | Capability | Description |
 |-----------|-------------|
-| `pages:read` | List and view pages |
-| `pages:write` | Create and update pages |
-| `pages:delete` | Delete pages (L2 governed) |
+| `site-foundation:read` | Read site foundation state |
+| `site-foundation:write` | Apply foundational site setup |
 
-### Posts (`posts`)
-
+### Design System (`Design System`)
 | Capability | Description |
 |-----------|-------------|
-| `posts:read` | List and view posts |
-| `posts:write` | Create and update posts |
-| `posts:delete` | Delete posts (L2 governed) |
+| `design-system:read` | Read Elementor Kit global colors, typography, buttons, forms |
+| `design-system:write` | Update Elementor Kit colors, typography, and global design tokens |
 
-### Media (`media`)
-
+### Content Structure (`Content Structure`)
 | Capability | Description |
 |-----------|-------------|
-| `media:read` | List and view media files, search stock images |
-| `media:upload` | Upload files, sideload stock images, update metadata |
-| `media:delete` | Delete media files (L2 governed) |
+| `content-structure:read` | List and read pages, posts, templates, and widget schemas |
+| `content-structure:write` | Create, update, and patch native Elementor pages, posts, and templates |
 
-### Global Styles (`global_styles`)
-
+### Theme Structure (`Theme Structure`)
 | Capability | Description |
 |-----------|-------------|
-| `global_styles:read` | Read Kit colors, typography, buttons, forms, custom CSS |
-| `global_styles:write` | Update Kit colors, typography, buttons, forms, inject custom CSS |
+| `theme-structure:read` | Read navigation menus, menu locations, and Theme Builder structures |
+| `theme-structure:write` | Manage navigation menus, menu items, and Theme Builder templates |
 
-### Navigation (`navigation`)
-
+### Library Operations (`Library Operations`)
 | Capability | Description |
 |-----------|-------------|
-| `navigation:read` | List menus, view menu items, list locations |
-| `navigation:write` | Create/update menus and items, assign locations |
+| `library-operations:read` | List, inspect, and audit local Elementor Library templates |
+| `library-operations:write` | Create, update, rename, duplicate, and organize local Elementor templates |
+| `library-operations:import` | Import templates into the local Elementor Library |
+| `library-operations:export` | Export templates from the local Elementor Library |
 
-### SEO (`seo`)
-
+### Media Operations (`Media Operations`)
 | Capability | Description |
 |-----------|-------------|
-| `seo:read` | Detect SEO plugin, run analysis, read meta, readability |
-| `seo:write` | Update SEO metadata |
+| `media-operations:read` | List, inspect, and audit WordPress media library items |
+| `media-operations:write` | Upload, update, and manage media library items |
 
-### Performance (`performance`)
-
+### Plugin Stack Context (`Plugin Stack Context`)
 | Capability | Description |
 |-----------|-------------|
-| `performance:flush` | Flush Elementor CSS cache, run database cleanup |
-| `performance:report` | View cache status, performance reports, image audit |
+| `plugin-stack-context:read` | Inspect installed plugins, addons, and wizard diagnostics |
+| `plugin-stack-context:prepare` | Prepare plugin-stack recommendations |
 
-### Accessibility (`accessibility`)
-
+### Governance (`Governance`)
 | Capability | Description |
 |-----------|-------------|
-| `accessibility:scan` | Run WCAG accessibility scans |
-| `accessibility:fix` | Apply auto-fixes to accessibility violations (L2 governed) |
+| `governance:read` | Read governance rules and queued change items |
+| `governance:review` | Approve or reject queued changes (Advanced private paid beta) |
+| `governance:apply` | Apply approved queued changes (Advanced private paid beta) |
+| `governance:write` | Update governance settings |
+| `governance:queue` | Enqueue operations for review |
 
-### Plugins (`plugins`)
-
+### Workflow Orchestration (`Workflow Orchestration`)
 | Capability | Description |
 |-----------|-------------|
-| `plugins:read` | List installed plugins |
-| `plugins:activate` | Activate/deactivate plugins |
-| `plugins:install` | Install new plugins (L3 governed) |
-| `plugins:delete` | Delete plugins (L3 governed) |
+| `workflow-orchestration:read` | Inspect workflow state |
+| `workflow-orchestration:prepare` | Plan multi-step workflow transitions |
+| `workflow-orchestration:write` | Execute staged workflows |
 
-### Users (`users`)
-
+### Site Settings (`Site Settings`)
 | Capability | Description |
 |-----------|-------------|
-| `users:read` | List and view users |
-| `users:write` | Create and update users |
-| `users:delete` | Delete users (L3 governed) |
+| `site-settings:read` | Read WordPress core and Elementor settings |
+| `site-settings:write` | Update WordPress and Elementor settings |
 
-### Settings (`settings`)
-
+### SEO Operations (`SEO Operations`)
 | Capability | Description |
 |-----------|-------------|
-| `settings:read` | Read WordPress and plugin settings |
-| `settings:write` | Update settings (L2 governed) |
+| `seo-operations:read` | Detect SEO plugins (Yoast, RankMath, SEOPress, AIOSEO) and read SEO metadata |
+| `seo-operations:write` | Update SEO metadata and focus keywords |
 
-## Advanced Tier Capabilities
-
-Available with `@elementeer/pro`:
-
-### WooCommerce (`woocommerce`)
-
+### Performance Operations (`Performance Operations`)
 | Capability | Description |
 |-----------|-------------|
-| `woocommerce:read` | List products, orders, categories, view details |
-| `woocommerce:write` | Create/update products, update orders |
-| `woocommerce:settings` | Read and update store settings (settings write is L3 governed) |
+| `performance-operations:read` | Read Elementor CSS cache status and performance reports |
+| `performance-operations:write` | Flush Elementor CSS cache and run database cleanup |
 
-### Translation (`translation`)
-
+### E-commerce Operations (`E-commerce Operations`)
 | Capability | Description |
 |-----------|-------------|
-| `translation:read` | Read translation status and coverage |
-| `translation:write` | Translate individual pages |
-| `translation:batch` | Run batch translations (L2 governed) |
+| `ecommerce-operations:read` | Inspect WooCommerce store status, products, and orders |
+| `ecommerce-operations:write` | Create/update WooCommerce products, orders, and settings (Advanced private paid beta) |
 
-### Bookings (`booking`)
+### Ecosystem & Diagnostics Groups
+| Group | Canonical Capabilities |
+|-------|-----------------------|
+| `Ally` | `ally:read`, `ally:trigger` |
+| `Translation` | `translate:read`, `translate:write` |
+| `LMS` | `lms:read` |
+| `Charity` | `charity:read` |
+| `Booking` | `booking:read`, `booking:write` |
+| `Voxel` | `voxel:read`, `voxel:write`, `voxel:marketplace:read`, `voxel:marketplace:write`, `voxel:post-type:write`, `voxel:taxonomy:read`, `voxel:taxonomy:write`, `voxel:search:read`, `voxel:search:write`, `voxel:field:read`, `voxel:field:write` |
+| `Diagnostics` | `diagnostics:read`, `diagnostics:write` |
+| `Addon Analysis` | `addon-analysis:read`, `addon-analysis:write` |
 
-| Capability | Description |
-|-----------|-------------|
-| `booking:read` | List services, bookings, availability |
-| `booking:write` | Create/update appointments and services |
+Additional specialized capabilities registered in `Capabilities::ALL` (`66` total): `snapshot:read`, `snapshot:write`, `workflow:read`, `workflow:write`, `plugin-stack:write`, `media-stock:search`, and `media-ai:generate`.
 
-### Snapshots (`snapshots`)
+---
 
-| Capability | Description |
-|-----------|-------------|
-| `snapshots:read` | List snapshots, view diffs |
-| `snapshots:restore` | Restore from snapshot (L2 governed) |
-| `snapshots:manage` | Configure retention policies |
+## MCP Capability Domains (22 in `capability.yaml`)
 
-### Design Tokens (`design_tokens`)
+`site-audit`, `stack-bootstrap`, `site-foundation`, `design-system`, `content-structure`, `theme-structure`, `library-operations`, `media-operations`, `plugin-stack-context`, `governance`, `ally`, `translate`, `lms`, `charity`, `booking`, `voxel`, `diagnostics`, `workflow-orchestration`, `site-settings`, `seo-operations`, `performance-operations`, `ecommerce-operations`.
 
-| Capability | Description |
-|-----------|-------------|
-| `design_tokens:read` | View exported design tokens |
-| `design_tokens:export` | Export and import design tokens |
+## Legacy Aliases
 
-### Change Queue (`change_queue`)
+`Capabilities::LEGACY` (`29` entries in Core PHP; `17` in `@elementeer/shared`) maps older capability strings such as `site:read`, `templates:read`, `templates:write`, `pages:write`, `global-styles:write`, and `media:read` to canonical domain capabilities automatically.
 
-| Capability | Description |
-|-----------|-------------|
-| `change_queue:read` | View queued changes |
-| `change_queue:approve` | Approve queued changes |
-| `change_queue:reject` | Reject queued changes |
-
-### Performance Advanced (`critical_css`, `image_gen`)
-
-| Capability | Description |
-|-----------|-------------|
-| `critical_css:generate` | Generate Critical CSS |
-| `critical_css:inject` | Inject Critical CSS into pages |
-| `image_gen:create` | Generate images via AI |
-
-## Capability Presets
-
-Recommended capability groupings for common use cases:
-
-### Read-Only Audit
-
-```
-site:read, site:assess, templates:read, pages:read, posts:read,
-media:read, global_styles:read, navigation:read, seo:read,
-performance:report, accessibility:scan
-```
-
-### Content Manager
-
-```
-site:read, templates:read, templates:write, templates:import,
-pages:read, pages:write, posts:read, posts:write,
-media:read, media:upload, navigation:read, navigation:write,
-seo:read, seo:write, global_styles:read, global_styles:write,
-performance:flush, performance:report, accessibility:scan
-```
-
-### Administrator
-
-```
-site:read, site:assess, templates:*, pages:*, posts:*,
-media:*, global_styles:*, navigation:*, seo:*,
-performance:*, accessibility:*, plugins:read,
-users:read, settings:read
-```
-
-### Wildcard (Development Only)
+## Wildcard Keys (Local Development Only)
 
 ```
 *
 ```
 
 !!! warning
-    Wildcard keys grant unrestricted access. Use only in local development and testing environments. Never deploy wildcard keys to production.
+    Wildcard keys grant unrestricted access. Use only in local development/test containers. Never deploy wildcard keys to production.

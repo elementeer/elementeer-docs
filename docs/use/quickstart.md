@@ -1,14 +1,14 @@
 # Quickstart
 
-Get Elementeer running in five minutes. You'll install the WordPress plugin, generate an API key, set up the MCP server, and run your first command.
+Get Elementeer 2.5 running in five minutes. You'll install the WordPress plugin (`2.4.1`), generate a site-local API key, configure `@elementeer/mcp` (`2.4.3`), and run your first site assessment and native page check.
 
-## 1. Install the WordPress Plugin
+## 1. Install the WordPress Plugin (`2.4.1`)
 
-Download the latest `elementeer-plugin.zip` from [GitHub Releases](https://github.com/elementeer/elementeer-mcp/releases), upload it to your WordPress site via **Plugins → Add New → Upload Plugin**, and activate it.
+Download `elementeer-plugin.zip` (`v2.4.1`) from the [GitHub mirror releases](https://github.com/elementeer/elementeer/releases) (or [Forgejo canonical releases](https://git.langevc.com/elementeer/elementeer/releases)), upload it via **Plugins → Add New → Upload Plugin**, and activate it.
 
 ```bash
-# Or install from source
-git clone https://github.com/elementeer/elementeer.git wp-content/plugins/elementeer
+# Or clone from canonical Forgejo (or read-only GitHub mirror)
+git clone https://git.langevc.com/elementeer/elementeer.git wp-content/plugins/elementeer
 ```
 
 ### Verify Installation
@@ -17,51 +17,51 @@ git clone https://github.com/elementeer/elementeer.git wp-content/plugins/elemen
 curl -s https://your-site.com/wp-json/elementeer/v1/site | jq .
 ```
 
-You should see your WordPress version, Elementor version, and active theme.
+You should see your WordPress version (`6.0+`), Elementor version (`3.28+`), and active theme.
 
 !!! info "Full plugin install guide"
     See [WordPress Plugin Installation](../install/plugin.md) for detailed steps, permissions, and troubleshooting.
 
-## 2. Generate an API Key
+## 2. Generate a Site-Local API Key
 
 1. Go to **Settings → Elementeer** in WordPress admin
 2. Click the **API Keys** tab
 3. Click **Add New Key**
-4. Name it (e.g., "My First Key")
-5. Select the "Standard" preset capability set
+4. Name it (e.g., "Claude Desktop")
+5. Select the capabilities needed for your workflow (for example, read scopes + `content-structure:write`, `library-operations:write`, `design-system:write`)
 6. Click **Generate Key**
 7. **Copy the key immediately** — it won't be shown again
 
-!!! tip "Capability presets"
-    - **Read-Only** — safe for testing, can't modify anything
-    - **Standard** — templates, pages, media, SEO, and navigation
-    - **Admin** — full access including plugins and users
+## 3. Install the MCP Server (`2.4.3`)
 
-## 3. Install the MCP Server
+Requires **Node.js 22+**.
 
 ```bash
-npm install -g @elementeer/mcp
+npm install -g @elementeer/mcp@2.4.3
 ```
 
 Verify the installation:
 
 ```bash
 elementeer-mcp --version
-# v2.2.0
 ```
 
 ## 4. Configure the Connection
 
-Create `~/.elementeer/config.json`:
+Create `~/.elementeer/config.json` (or run `elementeer-mcp init` and edit the generated file):
 
 ```json
 {
-  "sites": {
-    "default": {
+  "sites": [
+    {
+      "id": "default",
+      "name": "My WordPress Site",
       "url": "https://your-site.com",
-      "apiKey": "elem_paste_your_key_here"
+      "apiKey": "elem_paste_your_key_here",
+      "activationMode": "standalone-free",
+      "default": true
     }
-  }
+  ]
 }
 ```
 
@@ -72,22 +72,7 @@ export ELEMENTEER_SITE_URL="https://your-site.com"
 export ELEMENTEER_API_KEY="elem_your_key_here"
 ```
 
-## 5. Test the Connection
-
-```bash
-elementeer-mcp health
-```
-
-A successful response shows:
-
-```
-✓ Connected to https://your-site.com (WordPress 6.7, Elementor 3.28)
-✓ API key valid (capabilities: 12)
-✓ REST endpoints available (elementeer/v1)
-✓ Templates: 47  |  Pages: 24  |  Media: 156
-```
-
-## 6. Connect Your AI Agent
+## 5. Connect Your AI Agent
 
 Choose your agent:
 
@@ -98,7 +83,7 @@ Choose your agent:
       "mcpServers": {
         "elementeer": {
           "command": "npx",
-          "args": ["-y", "@elementeer/mcp"],
+          "args": ["-y", "@elementeer/mcp@2.4.3"],
           "env": {
             "ELEMENTEER_SITE_URL": "https://your-site.com",
             "ELEMENTEER_API_KEY": "elem_your_key_here"
@@ -115,7 +100,7 @@ Choose your agent:
       "mcpServers": {
         "elementeer": {
           "command": "npx",
-          "args": ["-y", "@elementeer/mcp"],
+          "args": ["-y", "@elementeer/mcp@2.4.3"],
           "env": {
             "ELEMENTEER_SITE_URL": "https://your-site.com",
             "ELEMENTEER_API_KEY": "elem_your_key_here"
@@ -132,7 +117,7 @@ Choose your agent:
       "mcpServers": {
         "elementeer": {
           "command": "npx",
-          "args": ["-y", "@elementeer/mcp"],
+          "args": ["-y", "@elementeer/mcp@2.4.3"],
           "env": {
             "ELEMENTEER_SITE_URL": "https://your-site.com",
             "ELEMENTEER_API_KEY": "elem_your_key_here"
@@ -144,19 +129,25 @@ Choose your agent:
 
 Restart your agent after configuration.
 
-## 7. Run Your First Command
+## 6. Run Your First Commands
 
 Ask your AI agent:
 
 ```
-Run a site assessment on my Elementor site.
+Verify my Elementeer site connection with get_site_info and run assess_site.
 ```
 
-The agent discovers your site's WordPress and Elementor versions, counts templates and pages, checks SEO status, analyzes performance, and returns prioritized recommendations with the exact Elementeer tools to fix each issue.
+The agent inspects your WordPress and Elementor versions, lists local Elementor Library templates and pages, checks SEO/performance status, and returns prioritized recommendations.
+
+To build or edit a native Elementor page safely:
+
+```
+List my local Elementor templates, compose a native landing page from sections, and validate the write before saving.
+```
 
 ## What's Next
 
-- **[Architecture Overview](concepts-architecture.md)** — understand how Elementeer works under the hood
-- **[Template Library](guides/templates.md)** — start managing your Elementor templates
-- **[Creator Mode](guides/creator-mode.md)** — build pages from section templates
-- **[Brand Setup Wizard](guides/brand-setup.md)** — configure your site's visual identity in one command
+- **[Known Issues & Native-Page Limitations](../install/known-issues.md)** — `native-elementor` editability rules and verification gates
+- **[Restore & Rollback Guide](../install/restore-rollback.md)** — delta session rollback, snapshots, and version pinning
+- **[Support Intake](../install/support.md)** — bug report checklist and Advanced beta waitlist
+- **[Architecture Overview](concepts-architecture.md)** — understand how Elementeer 2.5 works under the hood

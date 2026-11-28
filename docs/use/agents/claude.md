@@ -1,6 +1,6 @@
 # Claude Desktop Setup
 
-Connect Elementeer to Claude Desktop via the Model Context Protocol. Claude gets full access to Elementeer's 128+ tools through a local MCP server.
+Connect Elementeer 2.5 to Claude Desktop via the Model Context Protocol. Claude gets full access to Elementeer's **146 Free tools** through a local MCP server (`@elementeer/mcp` `2.4.3`).
 
 ## Prerequisites
 
@@ -100,10 +100,9 @@ Once connected, Claude has access to:
 - Global style read/write
 - Performance optimization (cache flush, reports)
 - Brand Setup Wizard
-- Creator Mode page composition
-- Theme Builder Wizard
+- Creator Light (`creator_mode`) native page composition
 
-With the Advanced tier: WooCommerce, AI translation, booking systems, snapshots, change queue, and more.
+When the **Advanced** tier (upcoming private paid beta — waitlist only) launches, it will add `wizard_theme_builder`, WooCommerce CRUD, AI batch translation, Amelia booking CRUD, snapshots, and Change Queue workflows.
 
 ## Troubleshooting
 

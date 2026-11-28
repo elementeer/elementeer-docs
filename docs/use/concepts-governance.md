@@ -38,7 +38,7 @@ Operations that could materially affect site functionality or security. These re
 
 ## Change Queue
 
-The **Change Queue** is an Advanced-tier feature that provides a unified review panel for L2 and L3 operations. Site owners can:
+The **Change Queue** is an **Advanced** tier feature (upcoming private paid beta — waitlist only) that provides a unified review panel for L2 and L3 operations. Site owners can:
 
 - View all queued changes with timestamps and initiating agent
 - Preview diffs of proposed content changes
@@ -65,15 +65,7 @@ Every L1, L2, and L3 write operation creates a **snapshot** — a point-in-time 
 - **Diff comparison:** See exactly what changed between two snapshots
 - **Audit trail:** Track who (or which agent) made what change and when
 
-```bash
-# List snapshots for a page
-elementeer-mcp list-snapshots --post-id 42
-
-# Restore to a previous snapshot
-elementeer-mcp restore-snapshot --uuid snap_abc123def456
-```
-
-Snapshots are stored in the WordPress database as serialized data. The Free tier retains the 10 most recent snapshots per post. Advanced tier supports configurable retention policies and unlimited snapshots.
+Snapshots are stored in the WordPress database as serialized data. The **Free** tier retains up to the **10 most recent snapshots per post**. For step-by-step recovery procedures (including delta session rollback and WordPress revisions), see the [Restore & Rollback Guide](../install/restore-rollback.md). The upcoming **Advanced** tier adds configurable retention policies and unlimited snapshots.
 
 ## Governance Configuration
 

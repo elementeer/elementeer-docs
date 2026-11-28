@@ -33,7 +33,7 @@ The WordPress REST API is a general-purpose data layer. Elementeer is a purpose-
 |---|-----------|-------------------|
 | **Domain** | Elementor + WordPress | General-purpose (file systems, databases, APIs) |
 | **Elementor knowledge** | Deep — widget model, template types, CSS engine, experiments | None |
-| **Tool count** | 128–250 purpose-built tools | Varies by server |
+| **Tool count** | **146** Free tools (`279` total registered across Free/Advanced/Studio-seed) | Varies by server |
 | **Governance** | Built-in L0-L3 with approval workflows | Typically none |
 | **WordPress integration** | Native plugin with Elementor API access | Usually HTTP-only |
 

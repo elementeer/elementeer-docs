@@ -54,9 +54,8 @@ With Antigravity connected to Elementeer, you can:
 
 - Run site assessments with prioritized fixes
 - Manage the Elementor template library (import, export, duplicate, organize)
-- Create pages with Creator Mode from structural descriptions
+- Create native pages with Creator Light (`creator_mode`) from your local Elementor Library
 - Configure brand colors, typography, and logo through the Brand Setup Wizard
-- Build complete theme structures (header, footer, single, archive) with the Theme Builder
 - Manage navigation menus, media library, and page content
 - Optimize SEO across Yoast, RankMath, SEOPress, or AIOSEO
 - Flush Elementor caches and run performance reports
