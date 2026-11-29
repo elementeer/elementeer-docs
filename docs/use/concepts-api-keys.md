@@ -1,125 +1,107 @@
 # API Keys & Capabilities
 
-API keys are the primary authentication mechanism between the Elementeer MCP server and your WordPress site. Every key is scoped to a set of capabilities that define exactly what operations it can perform.
+API keys are the primary authentication mechanism between the Elementeer MCP server (`@elementeer/mcp` `2.5.0`) and your WordPress site (`elementeer` `2.5.1`). Every key is **site-local** (generated inside your WordPress admin) and scoped to a set of capabilities.
 
-## Key Structure
+## Site-Local Key Structure
 
-An Elementeer API key has the format:
+In Elementeer 2.5, there is no central cloud account or key-issuance portal. Keys are generated directly on each WordPress site under **Settings → Elementeer → API Keys**:
 
 ```
 elem_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```
 
-Keys are generated in WordPress admin under **Settings → Elementeer → API Keys** and displayed only once. Store them securely — they provide authenticated access to your site's Elementeer operations.
+Keys are displayed only once upon creation. Store them securely in `~/.elementeer/config.json` or environment variables (`ELEMENTEER_API_KEY`).
 
-## Capability System
+## Capability System (Derived Counts)
 
-Elementeer defines **65 capabilities** organized into **26 groups**. Each capability gates a specific operation or class of operations.
+Elementeer's capability surface is organized cleanly across the MCP manifest and the WordPress Core plugin:
 
-### Capability Groups
+- **22 MCP capability domains** in `elementeer-mcp/capability.yaml`
+- **27 shared MCP domain key capabilities** in `elementeer-mcp/shared/src/types/auth.ts` (plus **17** legacy key aliases)
+- **66 canonical WordPress plugin capabilities across 23 groups** in `elementeer/includes/Auth/Capabilities.php` (plus **29** transitional legacy aliases)
 
-| Group | Scope | Example Capabilities |
-|-------|-------|---------------------|
-| `site` | Site-level operations | `site:read`, `site:assess` |
-| `templates` | Elementor templates | `templates:read`, `templates:write`, `templates:delete`, `templates:import` |
-| `pages` | WordPress pages | `pages:read`, `pages:write`, `pages:delete` |
-| `global_styles` | Elementor kit styles | `global_styles:read`, `global_styles:write` |
-| `media` | Media library | `media:read`, `media:upload`, `media:delete` |
-| `navigation` | Menus | `navigation:read`, `navigation:write` |
-| `seo` | SEO tooling | `seo:read`, `seo:write` |
-| `performance` | Cache & optimization | `performance:flush`, `performance:report` |
-| `plugins` | Plugin management | `plugins:read`, `plugins:activate` |
-| `users` | User operations | `users:read`, `users:write` |
-| `settings` | WordPress settings | `settings:read`, `settings:write` |
-| `woocommerce` | WooCommerce data | `woocommerce:read`, `woocommerce:write` |
-| `voxel` | Voxel marketplace | `voxel:read`, `voxel:write` |
-| `booking` | Booking systems | `booking:read`, `booking:write` |
-| `lms` | Learning management | `lms:read`, `lms:write` |
-| `translation` | AI translation | `translation:read`, `translation:write` |
-| `accessibility` | Accessibility tools | `accessibility:scan`, `accessibility:fix` |
+See the complete [Capability Registry](../reference/capabilities.md) and [`derived-surface-counts.json`](../reference/derived-surface-counts.json).
 
-Each group typically contains `read`, `write`, and sometimes `delete` sub-capabilities. Additional specialized capabilities exist for operations like bulk imports, snapshots, and design token management.
+### Core Capability Groups (23 Plugin Groups)
+
+| Group | Example Capabilities |
+|-------|---------------------|
+| `Site Audit` | `site-audit:read` |
+| `Stack Bootstrap` | `stack-bootstrap:read`, `stack-bootstrap:prepare`, `stack-bootstrap:write` |
+| `Site Foundation` | `site-foundation:read`, `site-foundation:write` |
+| `Design System` | `design-system:read`, `design-system:write` |
+| `Content Structure` | `content-structure:read`, `content-structure:write` |
+| `Theme Structure` | `theme-structure:read`, `theme-structure:write` |
+| `Library Operations` | `library-operations:read`, `library-operations:write`, `library-operations:import`, `library-operations:export` |
+| `Media Operations` | `media-operations:read`, `media-operations:write` |
+| `Plugin Stack Context` | `plugin-stack-context:read`, `plugin-stack-context:prepare` |
+| `Governance` | `governance:read`, `governance:review`, `governance:apply`, `governance:write`, `governance:queue` |
+| `Workflow Orchestration` | `workflow-orchestration:read`, `workflow-orchestration:prepare`, `workflow-orchestration:write` |
+| `Site Settings` | `site-settings:read`, `site-settings:write` |
+| `SEO Operations` | `seo-operations:read`, `seo-operations:write` |
+| `Performance Operations` | `performance-operations:read`, `performance-operations:write` |
+| `E-commerce Operations` | `ecommerce-operations:read`, `ecommerce-operations:write` |
+| `Ally` | `ally:read`, `ally:trigger` |
+| `Translation` | `translate:read`, `translate:write` |
+| `LMS` | `lms:read` |
+| `Charity` | `charity:read` |
+| `Booking` | `booking:read`, `booking:write` |
+| `Voxel` | `voxel:read`, `voxel:write`, `voxel:marketplace:*`, `voxel:taxonomy:*`, `voxel:search:*`, `voxel:field:*` |
+| `Diagnostics` | `diagnostics:read`, `diagnostics:write` |
+| `Addon Analysis` | `addon-analysis:read`, `addon-analysis:write` |
+
+*(Legacy scope strings such as `site:read`, `templates:read`, `templates:write`, `pages:write`, `global-styles:write`, and `media:read` remain accepted as transitional aliases in `Capabilities.php`, mapping automatically to canonical domain scopes.)*
 
 ## Scoping Keys Minimally
 
-Best practice is to create multiple keys, each with the minimum capabilities needed for its use case:
+Create separate site-local keys with the minimum capabilities needed per workflow:
 
 ```json
-// Read-only key for monitoring dashboards
+// Read-only key for site audits
 {
-  "name": "Monitoring",
-  "capabilities": ["site:read", "templates:read", "pages:read", "media:read"]
+  "name": "Read-Only Audit",
+  "capabilities": [
+    "site-audit:read",
+    "content-structure:read",
+    "library-operations:read",
+    "design-system:read",
+    "media-operations:read"
+  ]
 }
+```
 
-// CI/CD key for deployment pipelines
-{
-  "name": "Deploy Pipeline",
-  "capabilities": ["templates:write", "performance:flush", "global_styles:write"]
-}
-
-// Agent key for day-to-day site management
+```json
+// Standard native page-delivery key
 {
   "name": "Claude Desktop",
   "capabilities": [
-    "site:read", "site:assess",
-    "templates:read", "templates:write", "templates:import",
-    "pages:read", "pages:write",
-    "media:read", "media:upload",
-    "navigation:read", "navigation:write",
-    "seo:read", "seo:write",
-    "global_styles:read", "global_styles:write",
-    "performance:flush", "performance:report"
+    "site-audit:read",
+    "design-system:read", "design-system:write",
+    "content-structure:read", "content-structure:write",
+    "library-operations:read", "library-operations:write",
+    "media-operations:read", "media-operations:write",
+    "seo-operations:read", "seo-operations:write",
+    "performance-operations:read", "performance-operations:write"
   ]
 }
 ```
 
 !!! tip "One key per agent"
-    Create a separate API key for each AI agent or pipeline. If one key is compromised,
-    you can revoke it without disrupting other workflows.
+    Create a separate site-local API key for each AI client or CI pipeline so you can revoke one without disrupting others.
 
 ## Wildcard Keys
 
-For development and testing, you can create a wildcard key with access to all capabilities:
+For local development and testing only, you can create a wildcard key:
 
 ```
 capabilities: ["*"]
 ```
 
 !!! warning "Never use wildcard keys in production"
-    A wildcard key bypasses all capability checks. Use it only in local development
-    environments. Production keys should always be scoped to specific capability sets.
+    A wildcard key bypasses all capability checks. Use it only in local test containers.
 
 ## Key Management
 
-### Generation
-
-1. Go to **Settings → Elementeer → API Keys**
-2. Click **Add New Key**
-3. Enter a descriptive name and select capabilities
-4. Click **Generate Key**
-5. Copy the key — it won't be displayed again
-
-### Revocation
-
-Revoke a compromised or unused key from the API Keys screen. Revocation is immediate — all MCP servers using that key will receive 401 responses on their next request.
-
-### Key Rotation
-
-Rotate keys regularly as part of your security practice:
-
-1. Generate a new key with the same capabilities
-2. Update your MCP server configuration with the new key
-3. Verify the new key works (`elementeer-mcp health`)
-4. Revoke the old key
-
-### Expiration
-
-API keys can be set to expire after a configurable period (30, 90, 180, or 365 days). Expired keys are automatically rejected. Set expiration policies based on your security requirements.
-
-## Security Best Practices
-
-- **Never commit API keys** to version control. Use environment variables or secret management.
-- **Use environment variables** for MCP server configuration: `ELEMENTEER_API_KEY` keeps keys out of config files.
-- **Rotate keys** quarterly or after team member departures.
-- **Audit key usage** from the Elementeer admin dashboard — see which keys are active and when they were last used.
-- **Set appropriate expiration** — 90 days is a good default for production keys.
+- **Generation:** **Settings → Elementeer → API Keys → Add New Key**.
+- **Revocation:** Immediate — revoking a key in WordPress admin blocks subsequent requests with HTTP `401`.
+- **Rotation:** Generate a replacement key, update `~/.elementeer/config.json` or `ELEMENTEER_API_KEY`, verify connectivity, then revoke the old key.

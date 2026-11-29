@@ -23,11 +23,11 @@ The testing environment ships with:
 
 | Component | Version | Notes |
 |-----------|---------|-------|
-| WordPress | 6.7 | Latest stable |
-| PHP | 8.2 | Meets Elementeer requirements |
+| WordPress | 6.7 | Reference tested baseline (`6.0+` supported) |
+| PHP | 8.2 | Reference tested baseline (`8.0+` required) |
 | MySQL | 8.0 | Persistent storage via Docker volume |
-| Elementor | 3.28 | Free version pre-installed |
-| Elementeer Plugin | Latest | Auto-downloaded from GitHub releases |
+| Elementor | 3.28+ | Free version pre-installed |
+| Elementeer Plugin | `2.5.1` | Pinned Elementeer 2.5 Core release (canonical Forgejo / GitHub mirror) |
 | WP-CLI | Latest | For scripting and automation |
 
 ## Accessing the Environment
@@ -109,7 +109,13 @@ Connect your agent to the Docker environment for safe experimentation:
   "mcpServers": {
     "elementeer-test": {
       "command": "npx",
-      "args": ["-y", "@elementeer/mcp", "--site", "test"],
+      "args": [
+        "-y",
+        "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz",
+        "elementeer-mcp",
+        "--site",
+        "test"
+      ],
       "env": {
         "ELEMENTEER_SITE_URL": "http://localhost:8080",
         "ELEMENTEER_API_KEY": "elem_test_key_here"
@@ -140,7 +146,7 @@ docker compose down -v && docker compose up -d
 |---------|-------------|
 | `default` | WordPress + Elementor + Elementeer |
 | `dev` | Dev mounts for plugin and MCP server source |
-| `pro` | Includes `@elementeer/pro` addon |
+| `pro` | Includes `@elementeer/pro` (`2.2.0`, private beta dev mount only) |
 | `woocommerce` | Includes WooCommerce with sample products |
 | `voxel` | Includes Voxel with sample listings |
 | `full` | All integrations enabled |

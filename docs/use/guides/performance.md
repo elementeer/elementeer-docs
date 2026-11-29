@@ -1,6 +1,6 @@
 # Performance
 
-Elementeer provides tools to keep Elementor-powered WordPress sites running fast — CSS cache management, database cleanup, performance reporting, and (on Advanced tier) Critical CSS generation.
+Elementeer provides tools to keep Elementor-powered WordPress sites running fast — CSS cache management, database cleanup, performance reporting, and (in the upcoming **Advanced** private paid beta — waitlist only) Critical CSS generation.
 
 ## Elementor CSS Cache
 
@@ -145,7 +145,9 @@ Key experiments:
 Enable the improved CSS loading and optimized DOM output experiments.
 ```
 
-## Critical CSS (Advanced Tier)
+## Critical CSS (Advanced Tier — Waitlist Only)
+
+> **Status:** `generate_critical_css` is part of the upcoming **Advanced** private paid beta (waitlist only — not live or purchasable yet).
 
 Critical CSS extracts the CSS needed for above-the-fold content and inlines it in the `<head>`, while loading the full stylesheet asynchronously. This improves First Contentful Paint (FCP) and Largest Contentful Paint (LCP).
 

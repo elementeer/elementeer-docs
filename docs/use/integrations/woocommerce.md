@@ -1,10 +1,9 @@
 # WooCommerce Integration
 
-The WooCommerce integration (Advanced tier) gives your AI agent full access to store data — products, orders, categories, settings, and reports. The integration uses WooCommerce's native data structures and respects WooCommerce hooks and filters.
+The WooCommerce integration (**Advanced** tier — upcoming private paid beta, waitlist only) gives your AI agent full access to store data — products, orders, categories, settings, and reports. The integration uses WooCommerce's native data structures and respects WooCommerce hooks and filters.
 
-!!! info "Advanced Tier Feature"
-    The WooCommerce integration requires the `@elementeer/pro` addon plugin on your
-    WordPress site. See [Product Tiers](../concepts-tiers.md) for details.
+!!! info "Advanced Tier Feature (Upcoming Private Paid Beta — Waitlist Only)"
+    Full WooCommerce CRUD requires the `@elementeer/pro` (`2.2.0`) addon, which is currently **waitlist only and not live or purchasable yet**. On **Free**, `ecommerce-operations:read` and site assessment detect WooCommerce installation status. See [Product Tiers](../concepts-tiers.md) for details.
 
 ## Detection
 

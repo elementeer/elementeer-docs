@@ -1,137 +1,104 @@
 # MCP Server Installation
 
-The Elementeer MCP Server is a Node.js package that runs locally on your machine or in a CI/CD environment. It implements the Model Context Protocol and translates agent commands into authenticated REST API calls to your WordPress site.
+The Elementeer MCP Server (`@elementeer/mcp` `2.5.0`) is a Node.js (`>=22`) package that runs locally on your machine or in a CI/CD environment. It implements the Model Context Protocol and translates agent commands into authenticated REST API calls to your WordPress site.
+
+!!! note "Distributed via GitHub & Forgejo Releases"
+    `@elementeer/mcp` is published as an installable npm release tarball on [GitHub Releases](https://github.com/elementeer/elementeer-mcp/releases/tag/v2.5.0) and [Forgejo Releases](https://git.langevc.com/elementeer/elementeer-mcp/releases) (not on the public `npmjs.org` registry). Install directly from the release tarball URL below.
 
 ## Global Installation
 
-Install the MCP server globally with npm:
+Install the pinned MCP server tarball globally with `npm`:
 
 ```bash
-npm install -g @elementeer/mcp
+npm install -g https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz
 ```
 
 Verify the installation:
 
 ```bash
 elementeer-mcp --version
-# v2.2.0
 ```
 
-Check connectivity to your WordPress site:
+Create a starter local config and verify configured sites:
 
 ```bash
-elementeer-mcp health
-# ✓ Connected to https://your-site.com (WordPress 6.7, Elementor 3.28)
-# ✓ API key valid (capabilities: 12)
-# ✓ REST endpoints available (elementeer/v1)
+elementeer-mcp init
+elementeer-mcp sites
 ```
 
 ## npx Usage (No Installation)
 
-If you prefer not to install globally, use npx to run the latest version each time:
+If you prefer not to install globally, run via `npx` using the release tarball URL:
 
 ```bash
-npx @elementeer/mcp --version
+npx -y --package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz elementeer-mcp --version
 ```
 
-This is useful for CI/CD pipelines and ephemeral environments where you don't want a persistent installation.
-
-!!! info "npx caching"
-    npx will cache the package after first use. To always get the latest version,
-    use `npx @elementeer/mcp@latest`.
+This is useful for CI/CD pipelines and ephemeral environments where you want a pinned package version without a global install. If `@elementeer/mcp` is already installed globally, you can also run `elementeer-mcp` directly.
 
 ## Configuration
 
-Create the configuration file at `~/.elementeer/config.json`:
+Create or edit `~/.elementeer/config.json`:
 
 ```json
 {
-  "sites": {
-    "default": {
+  "sites": [
+    {
+      "id": "default",
+      "name": "My Elementor Site",
       "url": "https://your-site.com",
-      "apiKey": "elem_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      "apiKey": "elem_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "activationMode": "standalone-free",
+      "default": true
     }
-  },
-  "options": {
-    "timeout": 30000,
-    "retries": 3,
-    "logLevel": "info"
-  }
+  ]
 }
 ```
 
-The MCP server reads this file on startup. You can also configure it with environment variables:
+The MCP server reads this file on startup. Set `"activationMode": "standalone-free"` to expose the **153 Free-tier tools** only. You can also configure single-site credentials with environment variables:
 
 | Variable | Description |
 |----------|-------------|
 | `ELEMENTEER_SITE_URL` | Your WordPress site URL (overrides config) |
-| `ELEMENTEER_API_KEY` | Your Elementeer API key (overrides config) |
+| `ELEMENTEER_API_KEY` | Your site-local Elementeer API key (overrides config) |
 | `ELEMENTEER_LOG_LEVEL` | Logging verbosity: `debug`, `info`, `warn`, `error` |
 
-## Multi-Site Configuration
+## Local Multi-Site Configuration
 
-Manage multiple WordPress sites from a single MCP server:
+Manage multiple locally configured WordPress sites from a single MCP config:
 
 ```json
 {
-  "sites": {
-    "default": {
+  "sites": [
+    {
+      "id": "production",
+      "name": "Production",
       "url": "https://production.example.com",
-      "apiKey": "elem_prod_xxxxxxxxxx"
+      "apiKey": "elem_prod_xxxxxxxxxx",
+      "activationMode": "standalone-free",
+      "default": true
     },
-    "staging": {
+    {
+      "id": "staging",
+      "name": "Staging",
       "url": "https://staging.example.com",
-      "apiKey": "elem_stage_xxxxxxxxxx"
-    },
-    "client-acme": {
-      "url": "https://acme.example.com",
-      "apiKey": "elem_acme_xxxxxxxxxx"
+      "apiKey": "elem_stage_xxxxxxxxxx",
+      "activationMode": "standalone-free"
     }
-  }
+  ]
 }
 ```
 
-Switch sites in your agent session by referencing the site key:
-
-```
-elementeer-mcp --site staging
-```
+Switch sites inside your agent session using the `switch_site` and `list_sites` MCP tools. (Local multi-site switching in `config.json` is an operator convenience, not the deferred Studio cloud control plane.)
 
 ## Testing the Connection
 
-Run a health check against your configured site:
+1. Verify the WordPress REST endpoint directly:
 
 ```bash
-elementeer-mcp health
+curl -s -H "Authorization: Bearer elem_your_key_here" https://your-site.com/wp-json/elementeer/v1/site | jq .
 ```
 
-A successful response includes:
+2. In your connected MCP client (Claude Desktop, Cursor, OpenCode, Antigravity, or Codex CLI), run `get_site_info` or `verify_tool_registration` to confirm WordPress, Elementor (`3.28+`), and API key capabilities are detected.
 
-- REST API reachability
-- WordPress and Elementor version numbers
-- Active plugin list
-- Available templates count
-- API key capability summary
-
-```json
-{
-  "status": "ok",
-  "wordpress": {
-    "version": "6.7",
-    "site_name": "My Elementor Site"
-  },
-  "elementor": {
-    "version": "3.28.0",
-    "pro": false,
-    "active": true
-  },
-  "templates": 47,
-  "api_key": {
-    "valid": true,
-    "capabilities": 12,
-    "expires": "2027-06-01"
-  }
-}
-```
-
-If the health check fails, see [Troubleshooting](troubleshooting.md) for common issues and solutions.
+If the check fails, see [Troubleshooting](troubleshooting.md) and [Known Issues & Limitations](known-issues.md).

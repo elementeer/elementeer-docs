@@ -121,7 +121,7 @@ Integrate assessment into your deployment pipeline to catch regressions:
 ```yaml
 - name: Site Assessment
   run: |
-    npx @elementeer/mcp assess --json > assessment.json
+    npx -y --package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz elementeer-mcp assess --json > assessment.json
     # Fail pipeline if score drops below threshold
     SCORE=$(jq '.score' assessment.json)
     if [ "$SCORE" -lt 70 ]; then

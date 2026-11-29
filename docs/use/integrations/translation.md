@@ -1,6 +1,6 @@
 # Translation Integration
 
-Elementeer integrates with multilingual WordPress setups — WPML and Polylang — to provide translation coverage analysis and AI-powered batch translation. Your AI agent can audit translation completeness, identify gaps, and (on Advanced tier) translate content across languages.
+Elementeer integrates with multilingual WordPress setups — WPML and Polylang — to provide translation coverage analysis (Free) and AI-powered batch translation (**Advanced** tier — upcoming private paid beta, waitlist only). Your AI agent can audit translation completeness and identify gaps today.
 
 ## Supported Plugins
 
@@ -89,9 +89,9 @@ How many Elementor templates have translations in each language?
 }
 ```
 
-## AI Batch Translation (Advanced Tier)
+## AI Batch Translation (Advanced Tier — Waitlist Only)
 
-The Advanced tier adds AI-powered batch translation. Your agent can translate content across languages while preserving Elementor widget structure:
+The upcoming **Advanced** tier (private paid beta — waitlist only; not purchasable yet) adds AI-powered batch translation. Your agent can translate content across languages while preserving Elementor widget structure:
 
 ```
 Translate the homepage and all service pages into German and French.

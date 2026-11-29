@@ -1,6 +1,6 @@
 # Claude Desktop Setup
 
-Connect Elementeer to Claude Desktop via the Model Context Protocol. Claude gets full access to Elementeer's 128+ tools through a local MCP server.
+Connect Elementeer 2.5 to Claude Desktop via the Model Context Protocol. Claude gets full access to Elementeer's **153 Free tools** through a local MCP server (`@elementeer/mcp` `2.5.0`).
 
 ## Prerequisites
 
@@ -34,7 +34,11 @@ Add the Elementeer MCP server configuration:
   "mcpServers": {
     "elementeer": {
       "command": "npx",
-      "args": ["-y", "@elementeer/mcp"],
+      "args": [
+        "-y",
+        "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz",
+        "elementeer-mcp"
+      ],
       "env": {
         "ELEMENTEER_SITE_URL": "https://your-site.com",
         "ELEMENTEER_API_KEY": "elem_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
@@ -51,7 +55,14 @@ If you have multiple sites, reference your config file instead:
   "mcpServers": {
     "elementeer": {
       "command": "npx",
-      "args": ["-y", "@elementeer/mcp", "--config", "/Users/yourname/.elementeer/config.json"]
+      "command": "npx",
+      "args": [
+        "-y",
+        "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz",
+        "elementeer-mcp",
+        "--config",
+        "/Users/yourname/.elementeer/config.json"
+      ]
     }
   }
 }
@@ -100,10 +111,9 @@ Once connected, Claude has access to:
 - Global style read/write
 - Performance optimization (cache flush, reports)
 - Brand Setup Wizard
-- Creator Mode page composition
-- Theme Builder Wizard
+- Creator Light (`creator_mode`) native page composition
 
-With the Advanced tier: WooCommerce, AI translation, booking systems, snapshots, change queue, and more.
+When the **Advanced** tier (upcoming private paid beta — waitlist only) launches, it will add `wizard_theme_builder`, WooCommerce CRUD, AI batch translation, Amelia booking CRUD, snapshots, and Change Queue workflows.
 
 ## Troubleshooting
 

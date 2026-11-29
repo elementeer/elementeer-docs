@@ -22,7 +22,7 @@ API keys are stored in your WordPress database. The MCP server stores configurat
 
 Elementeer's Free tier does not connect to any external services. The MCP server communicates only with your configured WordPress sites.
 
-The Advanced tier (`@elementeer/pro`) may optionally integrate with:
+The **Advanced** tier (`@elementeer/pro`, upcoming private paid beta — waitlist only) may optionally integrate with:
 - AI translation services (for batch translation features)
 - AI image generation services (for image creation features)
 

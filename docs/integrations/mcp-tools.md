@@ -1,6 +1,6 @@
 # MCP Tools
 
-Elementeer exposes its operational surface through MCP tools — typed, validated, documented operations that AI agents can invoke. This page catalogs the tools available in the Free tier.
+Elementeer 2.5 exposes its operational surface through MCP tools (`@elementeer/mcp` `2.5.0`) — typed, validated, documented operations that AI agents can invoke. This page summarizes core tools available in the **Free** soft-launch tier (**153** registered tools across **42** Free registrars; see [`derived-surface-counts.json`](../reference/derived-surface-counts.json)).
 
 ## Tool Naming Convention
 
@@ -34,6 +34,18 @@ All Elementeer MCP tools follow the pattern `elementeer_<action>_<target>`:
 | `elementeer_import_template` | `source`, `title` | L1 | Import a template from library or JSON |
 | `elementeer_export_template` | `id` | L0 | Export a template as Elementor JSON |
 | `elementeer_bulk_templates` | `ids`, `operation` | L2 | Bulk operations (delete, categorize, status change) |
+
+### Native Page Delivery, Editability Gates & Library Composition
+
+| Tool | Parameters | Governance | Description |
+|------|-----------|------------|-------------|
+| `evaluate_page_editability` | `page_id`, `mode`, `environment` | L0 | Evaluate `native-elementor` editability, SHA-256 `contentHash`, and `fallback-debt-v1` limits |
+| `publish_page` | `page_id`, `content_hash` | L1 | Publish page only with a fresh `allow` `EditabilityReport` for exact `pageId` + `contentHash` |
+| `set_homepage` | `page_id`, `content_hash` | L1 | Assign `page_on_front` only with a fresh `allow` `EditabilityReport` |
+| `compose_library_page` | `page_id`, `components` | L1 | Idempotent library-first composition emitting `elementeer-composition-manifest/v1` |
+| `patch_composed_page` | `page_id`, `expected_page_content_hash`, `patch` | L1 | Granular widget/container delta patch with optimistic hash lock |
+| `validate_widget_controls` | `elements`, `installed_plugins` | L0 | Pre-write validation of `nav-menu` and `tp_*` widget controls |
+| `convert_responsive_controls` | `direction`, `controls` / `settings` | L0 | Lossless conversion between `ResponsiveLayoutControls` and Elementor settings + `__globals__` |
 
 ### Pages & Content
 
@@ -118,18 +130,18 @@ All Elementeer MCP tools follow the pattern `elementeer_<action>_<target>`:
 | `elementeer_scan_accessibility` | `page_id`, `standard` | L0 | WCAG compliance scan |
 | `elementeer_apply_accessibility_fixes` | `scan_id`, `rules` | L2 | Auto-fix auto-fixable violations |
 
-### Brand & Theme
+### Brand & Creator Light
 
 | Tool | Parameters | Governance | Description |
 |------|-----------|------------|-------------|
 | `elementeer_brand_setup` | `colors`, `typography`, `logo`, `homepage` | L1 | Configure brand in one operation |
-| `elementeer_creator_mode` | `sections`, `content`, `precision` | L1 | Compose page from template sections |
-| `elementeer_theme_builder_setup` | `templates`, `conditions` | L1 | Create Theme Builder templates |
+| `elementeer_creator_mode` | `sections`, `content`, `precision` | L1 | Compose page from local Elementor Library sections |
 
-## Advanced Tier Tools
+## Advanced Tier Tools (Upcoming Private Paid Beta — Waitlist Only)
 
-Additional tools unlocked with `@elementeer/pro`:
+> **Status:** Upcoming private paid-beta workflow layer (**waitlist only**; NOT live or purchasable yet). Adds **132** MCP tools including `wizard_theme_builder`, Change Queue, WooCommerce, AI batch translation, Amelia booking, design tokens, and Critical CSS.
 
+- Theme Builder: `wizard_theme_builder`
 - WooCommerce: `woocommerce_list_products`, `woocommerce_create_product`, `woocommerce_list_orders`, `woocommerce_update_order`
 - AI Translation: `elementeer_translate_page`, `elementeer_batch_translate`
 - Booking: `elementeer_list_amelia_services`, `elementeer_list_amelia_bookings`

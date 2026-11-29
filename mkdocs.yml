@@ -1,10 +1,10 @@
 site_name: ""
-site_description: The agent-native Elementor growth layer — connect, automate, and scale Elementor sites with AI agents
+site_description: Elementeer 2.5 — the agent-native Elementor delivery and site management layer
 site_author: elementeer.xyz
 site_url: https://docs.elementeer.xyz
-repo_url: https://github.com/elementeer/elementeer
-repo_name: elementeer
-edit_uri: edit/main/docs/
+repo_url: https://git.langevc.com/elementeer/elementeer-docs
+repo_name: elementeer-docs
+edit_uri: ""
 
 theme:
   name: material
@@ -69,14 +69,19 @@ nav:
 
   - Install:
     - Install Elementeer: install/index.md
+    - Free Soft-Launch Quickstart: install/quickstart-free.md
     - WordPress Plugin: install/plugin.md
     - MCP Server: install/mcp.md
     - CLI Setup: install/cli.md
+    - Known Issues & Limitations: install/known-issues.md
+    - Restore & Rollback: install/restore-rollback.md
+    - Support Intake: install/support.md
     - Troubleshooting: install/troubleshooting.md
 
   - Use Elementeer:
     - Overview: use/index.md
     - Quickstart: use/quickstart.md
+    - Advanced Waitlist: use/advanced-waitlist.md
     - Core Concepts:
       - Architecture Overview: use/concepts-architecture.md
       - API Keys & Capabilities: use/concepts-api-keys.md
@@ -111,6 +116,8 @@ nav:
 
   - Publish & Extend:
     - Overview: publish/index.md
+    - Free Soft-Launch Operations: publish/free-soft-launch.md
+    - Soft-Launch Evidence: publish/free-soft-launch-evidence.md
     - Build an Addon: publish/addon-development.md
     - Register Capabilities: publish/capabilities.md
     - Addon Catalog: publish/addon-catalog.md

@@ -6,7 +6,7 @@ Elementeer's components are licensed under different terms, reflecting their rol
 
 **GNU General Public License v2.0 (GPL-2.0)**
 
-The core WordPress plugin is licensed under GPL-2.0, consistent with WordPress's own license. This applies to all code in the elementeer repository at [github.com/elementeer/elementeer](https://github.com/elementeer/elementeer).
+The core WordPress plugin is licensed under GPL-2.0-or-later, consistent with WordPress's own license. Canonical source lives at [git.langevc.com/elementeer/elementeer](https://git.langevc.com/elementeer/elementeer) and is mirrored read-only at [github.com/elementeer/elementeer](https://github.com/elementeer/elementeer).
 
 GPL-2.0 grants you the right to:
 
@@ -25,7 +25,7 @@ WordPress plugins that interact with WordPress core APIs are generally considere
 
 **Apache License 2.0**
 
-The `@elementeer/mcp` npm package is licensed under Apache-2.0. This applies to all code in the [github.com/elementeer/elementeer-mcp](https://github.com/elementeer/elementeer-mcp) repository.
+The `@elementeer/mcp` npm package is licensed under Apache-2.0. Canonical source lives at [git.langevc.com/elementeer/elementeer-mcp](https://git.langevc.com/elementeer/elementeer-mcp) and is mirrored read-only at [github.com/elementeer/elementeer-mcp](https://github.com/elementeer/elementeer-mcp).
 
 Apache-2.0 grants you the right to:
 
@@ -44,16 +44,14 @@ With the requirements to:
 
 The MCP server is a standalone Node.js application that communicates with WordPress via HTTP. It is not a derivative work of WordPress and can be licensed independently. Apache-2.0 provides strong patent protection and is widely adopted in the Node.js ecosystem.
 
-## Elementeer Pro Addon
+## Elementeer Pro Addon (Advanced — Upcoming Private Paid Beta)
 
 **Proprietary License**
 
-The `@elementeer/pro` WordPress addon is proprietary. Terms are provided at purchase and included with the addon distribution.
-
-The Pro addon:
+The `@elementeer/pro` WordPress addon (`elementeer-pro`) is proprietary and is currently an **upcoming private paid beta (waitlist only — not live or purchasable yet)**. License terms will apply when the paid beta opens:
 - May not be redistributed
 - May not be modified or reverse-engineered
-- Requires a valid license key per WordPress site
+- Requires an active entitlement when commercial licensing opens
 
 ## Elementeer Documentation
 
@@ -88,9 +86,9 @@ Component licenses are included in their respective distribution files and repos
 
 ## Summary
 
-| Component | License | Source Available |
-|-----------|---------|-----------------|
-| MCP Server (`@elementeer/mcp`) | Apache-2.0 | Yes — [GitHub](https://github.com/elementeer/elementeer-mcp) |
-| WordPress Plugin (core) | GPL-2.0 | Yes — [GitHub](https://github.com/elementeer/elementeer) |
-| @elementeer/pro | Proprietary | No |
-| Documentation | CC BY 4.0 | Yes — This site |
+| Component | License | Canonical Forgejo / Public Mirror |
+|-----------|---------|-----------------------------------|
+| MCP Server (`@elementeer/mcp` `2.5.0`) | Apache-2.0 | `git.langevc.com/elementeer/elementeer-mcp` / [GitHub Mirror](https://github.com/elementeer/elementeer-mcp) |
+| WordPress Plugin (`elementeer` `2.5.1`) | GPL-2.0-or-later | `git.langevc.com/elementeer/elementeer` / [GitHub Mirror](https://github.com/elementeer/elementeer) |
+| `@elementeer/pro` (`2.2.0`) | Proprietary | Private (Upcoming paid beta — waitlist only) |
+| Documentation | CC BY 4.0 | `git.langevc.com/elementeer/elementeer-docs` / [GitHub Mirror](https://github.com/elementeer/elementeer-docs) |

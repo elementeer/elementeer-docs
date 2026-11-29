@@ -1,86 +1,46 @@
 # Architecture
 
-Elementeer is a layered system that connects AI agents to Elementor-powered WordPress sites through a structured chain of protocols, servers, and APIs. Every layer has a specific job and validates its inputs independently.
+Elementeer 2.5 is a layered system that connects AI agents to Elementor-powered WordPress sites through typed MCP contracts, site-local capability checks, and native Elementor delivery gates.
 
 ## System Layers
 
 ```mermaid
 graph TD
-    A[AI Agent<br>Claude / Cursor / OpenCode] -->|MCP Protocol<br>stdio transport| B[MCP Server<br>Node.js / TypeScript]
+    A[AI Agent<br>Claude / Cursor / OpenCode / Antigravity / Codex] -->|MCP Protocol<br>stdio transport| B[MCP Server 2.5.0<br>Node.js 22+ / TypeScript]
     B -->|Zod Schema<br>Validation| C[JSON-RPC Layer]
-    C -->|Authenticated<br>REST API| D[WordPress Plugin<br>PHP 8.0+]
-    D -->|Elementor API| E[Elementor<br>Widgets / Templates / Kits]
-    D -->|WordPress API| F[WordPress Core<br>Posts / Pages / Media]
-    D -->|Plugin APIs| G[Integrations<br>WooCommerce / Voxel / LMS]
+    C -->|Authenticated REST API<br>Site-Local Key| D[WordPress Plugin 2.5.1<br>PHP 8.0+]
+    D -->|Elementor API| E[Elementor 3.28+<br>Widgets / Local Library / Kits]
+    D -->|WordPress API| F[WordPress 6.0+<br>Posts / Pages / Media]
+    D -->|Companion Bridge| G[Elementeer Bridge 0.4.0<br>Playwright Render Evidence]
 ```
 
 ### Layer 1: AI Agent
+The agent (Claude Desktop, Cursor, OpenCode, Antigravity, Codex CLI) communicates via the **Model Context Protocol** over stdio transport using structured JSON-RPC requests.
 
-The agent (Claude, Cursor, OpenCode, Antigravity, Codex CLI) communicates via the **Model Context Protocol** over stdio transport. Agents send structured JSON-RPC requests and receive typed responses. No direct HTTP or database access — all operations go through the MCP server.
+### Layer 2: MCP Server (`@elementeer/mcp` `2.5.0`)
+The `@elementeer/mcp` package (`Node.js >=22`):
 
-### Layer 2: MCP Server (Node.js / TypeScript)
+- Registers tools by product tier (`153` Free across `42` registrars, `132` Advanced [private paid beta, waitlist only; `285` combined], `1` Studio-future seed [deferred; `286` total])
+- Validates tool inputs with Zod schemas before sending HTTP requests
+- Authenticates requests using site-local API keys from `~/.elementeer/config.json` or `ELEMENTEER_API_KEY`
+- Supports local multi-site switching (`list_sites`, `switch_site`) without cloud coupling
 
-The `@elementeer/mcp` npm package is the protocol translator. It:
+### Layer 3: WordPress REST API (`elementeer` `2.5.1`)
+The WordPress Core plugin exposes `/wp-json/elementeer/v1/` and enforces:
 
-- Parses MCP tool invocations from the agent
-- Validates all inputs using Zod schemas — every parameter is type-checked before it reaches WordPress
-- Authenticates requests with API keys
-- Translates tool calls into REST API requests
-- Formats responses back into MCP-compatible structures
+- Site-local API key verification against **66 canonical plugin capabilities across 23 groups**
+- Governance tier rules (`L0`–`L3`) and pre-write structural validation
+- Native Elementor document integrity (`native-elementor` default mode)
 
-The MCP server is stateless. It maintains no persistent connection to WordPress — each tool invocation is an independent REST API call.
+### Layer 4: Elementeer Bridge (`0.4.0`)
+Elementeer Bridge provides runtime inspection and Playwright viewport screenshot verification (`request_screenshot`) so delivery is verified in a real browser rather than relying on API write status alone.
 
-### Layer 3: REST API (PHP)
+## Tool Distribution (Derived from Source)
 
-The Elementeer WordPress plugin exposes a structured REST API under the `/wp-json/elementeer/v1/` namespace. Every endpoint:
+| Tier | Status in 2.5 | Registered MCP Tools | Scope |
+|------|---------------|---------------------|-------|
+| **Free** | **Live (Soft Launch)** | **153** | Native page/section/widget delivery, editability/publish gates, library composition, local Elementor Library CRUD, delta sessions, site assessment, brand setup, SEO, navigation, media, performance, diagnostics, and module wizards |
+| **Advanced** | **Upcoming Private Paid Beta (Waitlist Only)** | **132** (`285` combined) | Theme Builder automation, Change Queue, WooCommerce CRUD, Amelia CRUD, AI batch translation, design tokens, critique/adaptation, and Critical CSS |
+| **Studio** | **Deferred (Not Available)** | **1** future seed (`286` total) | Cross-site cloud library, control plane, and policy orchestration (`suggest_pipeline_path` seed only; unavailable in 2.5) |
 
-- Validates the API key against the capability system
-- Enforces governance tier rules (L0–L3) before executing operations
-- Runs in the WordPress context with full access to Elementor's internal APIs
-- Returns typed, documented responses
-
-### Layer 4: WordPress & Elementor
-
-The plugin operates within the WordPress environment, using Elementor's PHP API for template operations, kit management, global styles, and widget manipulation. Integration addons (WooCommerce, Voxel, LMS systems) extend this layer with domain-specific endpoints.
-
-## Key Architectural Properties
-
-### Validation at Every Boundary
-
-Inputs are validated three times:
-1. **Zod schemas** in the MCP server catch type errors before any network call
-2. **Capability checks** in the REST API ensure the API key is authorized
-3. **Governance rules** (L0–L3) determine whether an operation executes immediately or requires approval
-
-### Stateless Design
-
-The MCP server holds no session state. Every request is independent. This means:
-- No connection pools to manage
-- No sticky sessions required
-- Horizontal scaling is trivial
-- MCP server restarts don't affect running operations
-
-### Two-Layer Authentication
-
-1. **API Key Authentication:** The MCP server presents a WordPress API key with every request. Keys are scoped to specific capabilities — a key that can list templates may not be able to delete them.
-2. **Governance Authorization:** Even with a valid key, operations at L2 and L3 trigger approval workflows. The site owner controls which operations can execute automatically and which require human review.
-
-## Tool Distribution
-
-| Tier | Tools | Scope |
-|------|-------|-------|
-| **Free** | 128+ | Template CRUD, site assessment, global styles, SEO, navigation, media, brand setup, creator mode, theme builder, performance |
-| **Advanced** | 170+ | WooCommerce, AI translation, Amelia booking, Snapshots, Design tokens, Change queue, Critical CSS |
-| **Studio** (future) | 250+ | Multi-site orchestration, Control plane, Batch operations, Custom policy engine |
-
-The Free tier covers all 8 integration families: Elementor core, WordPress CRUD, Template management, Media operations, SEO tooling, Navigation management, Performance tuning, and Accessibility.
-
-## The MCP Protocol
-
-Elementeer uses the [Model Context Protocol](https://modelcontextprotocol.io) — an open protocol standardizing how AI agents interact with external tools and data sources. The protocol defines:
-
-- **Tool listing:** Agents discover available tools at connection time
-- **Tool invocation:** Agents call tools with typed parameters and get typed responses
-- **Tool schemas:** Every tool has a JSON Schema definition that agents use to construct valid invocations
-
-This means any MCP-compatible agent can use Elementeer without custom integration code. The protocol handles discovery, validation, and response formatting.
+The exact counts are generated reproducibly by `scripts/derive-mcp-surface-counts.py` into [`derived-surface-counts.json`](../reference/derived-surface-counts.json).

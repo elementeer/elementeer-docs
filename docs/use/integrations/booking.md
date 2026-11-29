@@ -177,7 +177,6 @@ Elementeer's booking integrations follow a common pattern:
 3. **Unified Interface** — the agent uses consistent patterns regardless of which plugin is active
 4. **Plugin-Native Writes** — all write operations go through the booking plugin's native API, respecting hooks and validation
 
-!!! info "Pro tier features"
+!!! info "Advanced Tier Feature (Upcoming Private Paid Beta — Waitlist Only)"
     Advanced booking operations — creating appointments, managing employee schedules,
-    and running detailed reports — require the `@elementeer/pro` addon with the
-    `booking:write` capability.
+    and running detailed reports — belong to the upcoming **Advanced** tier (`@elementeer/pro`, waitlist only — not live or purchasable yet) with the `booking:write` capability.
