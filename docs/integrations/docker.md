@@ -27,7 +27,7 @@ The testing environment ships with:
 | PHP | 8.2 | Reference tested baseline (`8.0+` required) |
 | MySQL | 8.0 | Persistent storage via Docker volume |
 | Elementor | 3.28+ | Free version pre-installed |
-| Elementeer Plugin | `2.5.1` | Pinned Elementeer 2.5 Core release (canonical Forgejo / GitHub mirror) |
+| Elementeer Plugin | `2.5.2` | Pinned Elementeer 2.5 Core release (canonical Forgejo / GitHub mirror) |
 | WP-CLI | Latest | For scripting and automation |
 
 ## Accessing the Environment
@@ -111,7 +111,7 @@ Connect your agent to the Docker environment for safe experimentation:
       "command": "npx",
       "args": [
         "-y",
-        "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz",
+        "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz",
         "elementeer-mcp",
         "--site",
         "test"

@@ -1,6 +1,6 @@
 # API Keys & Capabilities
 
-API keys are the primary authentication mechanism between the Elementeer MCP server (`@elementeer/mcp` `2.5.0`) and your WordPress site (`elementeer` `2.5.1`). Every key is **site-local** (generated inside your WordPress admin) and scoped to a set of capabilities.
+API keys are the primary authentication mechanism between the Elementeer MCP server (`@elementeer/mcp` `2.5.1`) and your WordPress site (`elementeer` `2.5.2`). Every key is **site-local** (generated inside your WordPress admin) and scoped to a set of capabilities.
 
 ## Site-Local Key Structure
 

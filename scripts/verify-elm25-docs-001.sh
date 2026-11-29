@@ -93,8 +93,8 @@ core_groups = counts["capabilities"]["core_plugin"]["capability_groups_count"]
 
 errors: list[str] = []
 
-if mcp_pkg_ver != "2.5.0":
-    errors.append(f"derived-surface-counts.json package_version={mcp_pkg_ver}, expected 2.5.0")
+if mcp_pkg_ver != "2.5.1":
+    errors.append(f"derived-surface-counts.json package_version={mcp_pkg_ver}, expected 2.5.1")
 if (free_count, free_plus_adv_count, total_count, free_registrars) != (153, 285, 286, 42):
     errors.append(
         f"Unexpected derived tool counts: free={free_count}, free+adv={free_plus_adv_count}, "
@@ -213,7 +213,7 @@ for rel, needles in count_checks.items():
 
 # 5. Verify Forgejo canonical + GitHub mirror wording & pinned versions in install/roadmap
 install_idx = check_file("docs/install/index.md")
-for needle in ["git.langevc.com/elementeer", "read-only", "2.5.1", "2.5.0", "2.2.0", "0.4.0", "1.0.0", "1.1.3"]:
+for needle in ["git.langevc.com/elementeer", "read-only", "2.5.2", "2.5.1", "2.2.0", "0.4.0", "1.0.0", "1.1.3"]:
     if needle.lower() not in install_idx.lower():
         errors.append(f"docs/install/index.md missing pinned/mirror truth: {needle}")
 

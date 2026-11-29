@@ -1,20 +1,20 @@
 # WordPress Plugin Installation
 
-The Elementeer Core WordPress plugin (`2.5.1`) adds a secure REST API layer (`/wp-json/elementeer/v1/`) for agent-to-site communication. It requires Elementor `3.28+` (Free or Pro), WordPress `6.0+`, and PHP `8.0+`.
+The Elementeer Core WordPress plugin (`2.5.2`) adds a secure REST API layer (`/wp-json/elementeer/v1/`) for agent-to-site communication. It requires Elementor `3.28+` (Free or Pro), WordPress `6.0+`, and PHP `8.0+`.
 
 ## Install from Release Archive
 
 Canonical releases are tagged on Forgejo (`git.langevc.com/elementeer/elementeer`) and mirrored to the read-only GitHub distribution mirrors (`github.com/elementeer/elementeer`).
 
-1. Visit the [GitHub mirror releases page](https://github.com/elementeer/elementeer/releases/tag/v2.5.1) (or [Forgejo canonical releases](https://git.langevc.com/elementeer/elementeer/releases))
-2. Download `elementeer.2.5.1.zip` from the pinned `v2.5.1` release (Elementeer 2.5 baseline)
+1. Visit the [GitHub mirror releases page](https://github.com/elementeer/elementeer/releases/tag/v2.5.2) (or [Forgejo canonical releases](https://git.langevc.com/elementeer/elementeer/releases))
+2. Download `elementeer.2.5.2.zip` from the pinned `v2.5.2` release (Elementeer 2.5 baseline)
 3. In your WordPress admin, go to **Plugins → Add New → Upload Plugin**
 4. Choose the ZIP file and click **Install Now**
 5. Click **Activate**
 
 ```bash
-# Alternative: download pinned v2.5.1 release via command line
-wget https://github.com/elementeer/elementeer/releases/download/v2.5.1/elementeer.2.5.1.zip
+# Alternative: download pinned v2.5.2 release via command line
+wget https://github.com/elementeer/elementeer/releases/download/v2.5.2/elementeer.2.5.2.zip
 ```
 
 ## Install from Source
@@ -77,7 +77,7 @@ Elementeer 2.5 uses site-local API key authentication generated directly inside 
 
 ## Plugin Updates & Rollback
 
-When updating Elementeer Core, pin compatible versions across Core (`2.5.1`) and `@elementeer/mcp` (`2.5.0`). See [Restore & Rollback](restore-rollback.md) if you need to downgrade to a prior release.
+When updating Elementeer Core, pin compatible versions across Core (`2.5.2`) and `@elementeer/mcp` (`2.5.1`). See [Restore & Rollback](restore-rollback.md) if you need to downgrade to a prior release.
 
 ## Plugin Status
 

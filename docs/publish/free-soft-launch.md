@@ -1,6 +1,6 @@
 # Free Soft-Launch Operations & Weekly Review Runbook
 
-This runbook governs controlled cohort operations, telemetry consent, weekly blocker reviews, and rollback readiness for the **Elementeer 2.5 Free soft launch** (`elementeer` `2.5.1`, `@elementeer/mcp` `2.5.0`, `standalone-free`).
+This runbook governs controlled cohort operations, telemetry consent, weekly blocker reviews, and rollback readiness for the **Elementeer 2.5 Free soft launch** (`elementeer` `2.5.2`, `@elementeer/mcp` `2.5.1`, `standalone-free`).
 
 ## Controlled Cohort Operations
 
@@ -42,7 +42,7 @@ Run a weekly operational review every Monday during the Free soft launch coverin
 
 Per `skillweave-launch`, every soft-launch state maintains a documented, human-triggered rollback plan (never auto-executed):
 
-- **Artifact Pin:** Pin operators back to verified `elementeer` `2.5.1` (`c257df8b038d4c315c9e6ce57a8354f899f3175f9b82bd4e89306c3cf52cd70b`) and `@elementeer/mcp` `2.5.0` (`49dae8b655cf108c473cbeacaa90280997070385885bb9c10488a30b248d276d`).
+- **Artifact Pin:** Pin operators back to verified `elementeer` `2.5.2` (`2e3f5a7abe490e2b9f7c74dd0fc1b63696f771f186004e363bb3dc20dcff53e3`) and `@elementeer/mcp` `2.5.1` (`4a8d87b3559ce229ad75f19e733fa209efe48111602321d6f374e7ba3d2fd2aa`).
 - **Docs / Config Revert:** `git revert <launch-commit-sha>` on `elementeer-docs` `release/elementeer-2.5` (estimated downtime: `~30s`).
 - **Site-Level Recovery:** Follow [Restore & Rollback Guide](../install/restore-rollback.md) for delta session rollback, Core snapshots, WordPress revisions, and immediate API key revocation.
 - **Trigger Conditions:** Cohort completion below 3 clients, telemetry PII/consent contract violation, or critical install/handshake regression affecting `standalone-free`.

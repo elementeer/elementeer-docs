@@ -19,7 +19,7 @@ OpenCode discovers MCP servers through its configuration. Add Elementeer to your
       "command": "npx",
       "args": [
         "-y",
-        "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz",
+        "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz",
         "elementeer-mcp"
       ],
       "env": {
@@ -64,7 +64,7 @@ Start OpenCode and check that Elementeer tools are available:
 List all available MCP tools.
 ```
 
-You should see Elementeer's **153 Free tools** in the tool list (`@elementeer/mcp` `2.5.0`). Verify connectivity:
+You should see Elementeer's **153 Free tools** in the tool list (`@elementeer/mcp` `2.5.1`). Verify connectivity:
 
 ```
 Run elementeer_mcp_health to check my WordPress site connection.
@@ -109,7 +109,7 @@ Reference different sites via the OpenCode MCP config:
       "command": "npx",
       "args": [
         "-y",
-        "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz",
+        "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz",
         "elementeer-mcp",
         "--site",
         "production"
@@ -123,7 +123,7 @@ Reference different sites via the OpenCode MCP config:
       "command": "npx",
       "args": [
         "-y",
-        "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz",
+        "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz",
         "elementeer-mcp",
         "--site",
         "staging"

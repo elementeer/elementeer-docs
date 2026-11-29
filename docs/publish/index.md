@@ -24,7 +24,7 @@ For the deferred **Studio** tier (not currently available in Elementeer 2.5), or
 ## Extension Architecture
 
 ```
-Elementeer Core Plugin (2.5.1)
+Elementeer Core Plugin (2.5.2)
     │
     ├── Core REST API (elementeer/v1)
     │

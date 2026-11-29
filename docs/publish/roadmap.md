@@ -4,9 +4,9 @@ Elementeer's development roadmap from the **Elementeer 2.5** Free soft-launch ba
 
 ## Current Baseline: Elementeer 2.5 (Free Soft Launch)
 
-Elementeer 2.5 establishes native, reusable, editor-friendly Elementor delivery as a unified contract across Core (`2.5.1`), MCP (`2.5.0`), Bridge (`0.4.0`), Specs (`1.0.0`), and Voxel (`1.1.3`):
+Elementeer 2.5 establishes native, reusable, editor-friendly Elementor delivery as a unified contract across Core (`2.5.2`), MCP (`2.5.1`), Bridge (`0.4.0`), Specs (`1.0.0`), and Voxel (`1.1.3`):
 
-- **153 Free MCP tools** (`42` Free registrars) in `@elementeer/mcp` `2.5.0` (**285** Free+Advanced; **286 total** registered tools including 1 Studio-future seed)
+- **153 Free MCP tools** (`42` Free registrars) in `@elementeer/mcp` `2.5.1` (**285** Free+Advanced; **286 total** registered tools including 1 Studio-future seed)
 - **22 MCP capability domains** (`capability.yaml`), **27 shared MCP domain key capabilities**, and **66 WordPress plugin capabilities across 23 groups**
 - **Native-first delivery (`native-elementor`):** Editability and publish gates (`evaluate_page_editability`, `publish_page`, `set_homepage`), library-first composition & granular delta patching (`compose_library_page`, `patch_composed_page`), typed responsive/widget control validation (`validate_widget_controls`, `convert_responsive_controls`), and Bridge Playwright visual/editor verification (`0.4.0`)
 - **Site-local API keys & L0–L3 governance:** Keys generated and scoped directly in WordPress (**Settings → Elementeer → API Keys**)
@@ -47,8 +47,8 @@ Studio is the planned future cross-site, cloud-library, and delivery orchestrati
 
 | Component | Pinned Version | Status | Canonical Forgejo / Read-Only GitHub Mirror |
 |-----------|---------------|--------|--------------------------------------------|
-| **Elementeer Core Plugin** | `2.5.1` | Current (Free soft launch) | `git.langevc.com/elementeer/elementeer` / `github.com/elementeer/elementeer` |
-| **Elementeer MCP Server** | `2.5.0` | Current (Free soft launch) | `git.langevc.com/elementeer/elementeer-mcp` / `github.com/elementeer/elementeer-mcp` |
+| **Elementeer Core Plugin** | `2.5.2` | Current (Free soft launch) | `git.langevc.com/elementeer/elementeer` / `github.com/elementeer/elementeer` |
+| **Elementeer MCP Server** | `2.5.1` | Current (Free soft launch) | `git.langevc.com/elementeer/elementeer-mcp` / `github.com/elementeer/elementeer-mcp` |
 | **Elementeer Bridge** | `0.4.0` | Current (Companion runtime) | `git.langevc.com/elementeer/elementeer-bridge` / `github.com/elementeer/elementeer-bridge` |
 | **Elementeer Specs** | `1.0.0` | Current (Cross-product contracts) | `git.langevc.com/elementeer/elementeer-specs` / `github.com/elementeer/elementeer-specs` |
 | **Voxel Addon** | `1.1.3` | Current (WordPress `6.5+`) | `git.langevc.com/elementeer/elementeer-addon-voxel` |

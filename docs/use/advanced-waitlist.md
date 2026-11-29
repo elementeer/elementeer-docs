@@ -5,7 +5,7 @@
 Elementeer **Advanced** (`elementeer-pro` `2.2.0`) is the upcoming workflow layer on top of Elementeer 2.5 Free. Commercial checkout, billing, license issuance, and entitlement enforcement are **not live** during the Elementeer 2.5 Free soft launch.
 
 !!! info "Free requires zero registration or waitlist"
-    Elementeer 2.5 **Free** (`elementeer` `2.5.1` + `@elementeer/mcp` `2.5.0`, **153 MCP tools**) is live now with **zero registration, zero account, and zero waitlist**. You only need a WordPress site and a site-local API key generated under **Settings → Elementeer → API Keys**. See the [Free Soft-Launch Quickstart](../install/quickstart-free.md).
+    Elementeer 2.5 **Free** (`elementeer` `2.5.2` + `@elementeer/mcp` `2.5.1`, **153 MCP tools**) is live now with **zero registration, zero account, and zero waitlist**. You only need a WordPress site and a site-local API key generated under **Settings → Elementeer → API Keys**. See the [Free Soft-Launch Quickstart](../install/quickstart-free.md).
 
 ## What Advanced Will Add (When Private Beta Opens)
 

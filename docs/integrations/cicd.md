@@ -23,7 +23,7 @@ jobs:
 
       - name: Health Check
         run: |
-          npx -y --package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz elementeer-mcp health --json
+          npx -y --package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz elementeer-mcp health --json
         env:
           ELEMENTEER_SITE_URL: ${{ secrets.WP_URL }}
           ELEMENTEER_API_KEY: ${{ secrets.ELEMENTEER_KEY }}
@@ -43,7 +43,7 @@ jobs:
     steps:
       - name: Flush Elementor CSS Cache
         run: |
-          npx -y --package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz elementeer-mcp flush-cache
+          npx -y --package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz elementeer-mcp flush-cache
         env:
           ELEMENTEER_SITE_URL: ${{ secrets.WP_URL }}
           ELEMENTEER_API_KEY: ${{ secrets.ELEMENTEER_KEY }}
@@ -63,7 +63,7 @@ jobs:
     steps:
       - name: Run Site Assessment
         run: |
-          npx -y --package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz elementeer-mcp assess --json > assessment.json
+          npx -y --package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz elementeer-mcp assess --json > assessment.json
           SCORE=$(jq '.score' assessment.json)
           echo "Site assessment score: $SCORE"
           if [ "$SCORE" -lt 70 ]; then
@@ -89,7 +89,7 @@ jobs:
     steps:
       - name: Scan Accessibility
         run: |
-          npx -y --package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz elementeer-mcp scan-accessibility --page-id ${{ vars.HOMEPAGE_ID }} --json > a11y.json
+          npx -y --package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz elementeer-mcp scan-accessibility --page-id ${{ vars.HOMEPAGE_ID }} --json > a11y.json
           CRITICAL=$(jq '.violations.critical | length' a11y.json)
           if [ "$CRITICAL" -gt 0 ]; then
             echo "::error::$CRITICAL critical accessibility issues found"
@@ -117,7 +117,7 @@ health_check:
   stage: verify
   image: node:20
   script:
-    - npx -y --package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz elementeer-mcp health --json
+    - npx -y --package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz elementeer-mcp health --json
   variables:
     ELEMENTEER_SITE_URL: $ELEMENTEER_SITE_URL
     ELEMENTEER_API_KEY: $ELEMENTEER_API_KEY
@@ -126,7 +126,7 @@ cache_flush:
   stage: optimize
   image: node:20
   script:
-    - npx -y --package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz elementeer-mcp flush-cache
+    - npx -y --package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz elementeer-mcp flush-cache
   variables:
     ELEMENTEER_SITE_URL: $ELEMENTEER_SITE_URL
     ELEMENTEER_API_KEY: $ELEMENTEER_API_KEY
@@ -143,8 +143,8 @@ pipelines:
           image: node:20
           script:
             - ./deploy.sh
-            - npx -y --package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz elementeer-mcp health --json
-            - npx -y --package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz elementeer-mcp flush-cache
+            - npx -y --package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz elementeer-mcp health --json
+            - npx -y --package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz elementeer-mcp flush-cache
 ```
 
 ## Scheduled Maintenance
@@ -162,13 +162,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Run Assessment
-        run: npx -y --package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz elementeer-mcp assess --json > weekly-assessment.json
+        run: npx -y --package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz elementeer-mcp assess --json > weekly-assessment.json
         env:
           ELEMENTEER_SITE_URL: ${{ secrets.WP_URL }}
           ELEMENTEER_API_KEY: ${{ secrets.ELEMENTEER_KEY }}
 
       - name: Flush Cache
-        run: npx -y --package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz elementeer-mcp flush-cache
+        run: npx -y --package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz elementeer-mcp flush-cache
         env:
           ELEMENTEER_SITE_URL: ${{ secrets.WP_URL }}
           ELEMENTEER_API_KEY: ${{ secrets.ELEMENTEER_KEY }}
@@ -213,7 +213,7 @@ jobs:
     steps:
       - name: Health Check ${{ matrix.site }}
         run: |
-          npx -y --package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz elementeer-mcp --site ${{ matrix.site }} health --json
+          npx -y --package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz elementeer-mcp --site ${{ matrix.site }} health --json
         env:
           ELEMENTEER_SITE_URL: ${{ secrets[format('{0}_URL', matrix.site)] }}
           ELEMENTEER_API_KEY: ${{ secrets[format('{0}_KEY', matrix.site)] }}
@@ -225,4 +225,4 @@ jobs:
 - **Set pipeline keys to Read-Only** when only running assessments and health checks
 - **Store keys in secrets** — never hardcode API keys in workflow files
 - **Fail fast** — use health checks early in the pipeline to catch connectivity issues
-- **Version pin** — pin directly to the GitHub Release tarball URL (e.g. `https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz`) for reproducible pipelines
+- **Version pin** — pin directly to the GitHub Release tarball URL (e.g. `https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz`) for reproducible pipelines
