@@ -37,7 +37,7 @@ You should see your WordPress version (`6.0+`), Elementor version (`3.28+`), and
 Requires **Node.js 22+**. `@elementeer/mcp` is distributed via GitHub & Forgejo Releases (not public `npmjs.org`):
 
 ```bash
-npm install -g https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz
+npm install -g https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.1/elementeer-mcp-v2.5.1.tgz
 ```
 
 Verify the installation:
@@ -85,7 +85,7 @@ Choose your agent:
           "command": "npx",
           "args": [
             "-y",
-            "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz",
+            "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.1/elementeer-mcp-v2.5.1.tgz",
             "elementeer-mcp"
           ],
           "env": {
@@ -106,7 +106,7 @@ Choose your agent:
           "command": "npx",
           "args": [
             "-y",
-            "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz",
+            "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.1/elementeer-mcp-v2.5.1.tgz",
             "elementeer-mcp"
           ],
           "env": {
@@ -127,7 +127,7 @@ Choose your agent:
           "command": "npx",
           "args": [
             "-y",
-            "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz",
+            "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.1/elementeer-mcp-v2.5.1.tgz",
             "elementeer-mcp"
           ],
           "env": {

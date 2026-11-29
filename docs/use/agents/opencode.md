@@ -19,7 +19,7 @@ OpenCode discovers MCP servers through its configuration. Add Elementeer to your
       "command": "npx",
       "args": [
         "-y",
-        "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz",
+        "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.1/elementeer-mcp-v2.5.1.tgz",
         "elementeer-mcp"
       ],
       "env": {
@@ -109,7 +109,7 @@ Reference different sites via the OpenCode MCP config:
       "command": "npx",
       "args": [
         "-y",
-        "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz",
+        "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.1/elementeer-mcp-v2.5.1.tgz",
         "elementeer-mcp",
         "--site",
         "production"
@@ -123,7 +123,7 @@ Reference different sites via the OpenCode MCP config:
       "command": "npx",
       "args": [
         "-y",
-        "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz",
+        "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.1/elementeer-mcp-v2.5.1.tgz",
         "elementeer-mcp",
         "--site",
         "staging"

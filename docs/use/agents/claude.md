@@ -36,7 +36,7 @@ Add the Elementeer MCP server configuration:
       "command": "npx",
       "args": [
         "-y",
-        "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz",
+        "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.1/elementeer-mcp-v2.5.1.tgz",
         "elementeer-mcp"
       ],
       "env": {
@@ -58,7 +58,7 @@ If you have multiple sites, reference your config file instead:
       "command": "npx",
       "args": [
         "-y",
-        "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz",
+        "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.1/elementeer-mcp-v2.5.1.tgz",
         "elementeer-mcp",
         "--config",
         "/Users/yourname/.elementeer/config.json"
