@@ -1,95 +1,72 @@
 # MCP Tool Reference
 
-Every Elementeer MCP tool, its parameters, required capability, governance level, and response shape.
+Summary of the Elementeer 2.5 MCP tool surface (`@elementeer/mcp` `2.4.3`), derived directly from `elementeer-mcp/mcp-server/src/tools/index.ts` and recorded in [`derived-surface-counts.json`](derived-surface-counts.json).
 
-## Tool Listing
+## Derived Tool Counts by Tier
 
-| Tool | Capability | Gov | Description |
-|------|-----------|-----|-------------|
-| `elementeer_mcp_health` | `site:read` | L0 | Connectivity test, site + API key status |
-| `elementeer_assess_site` | `site:assess` | L0 | 10-category site assessment |
-| `elementeer_get_site_context` | `site:read` | L0 | Full site context (WP, Elementor, plugins) |
-| `elementeer_list_templates` | `templates:read` | L0 | List templates with filters |
-| `elementeer_get_template` | `templates:read` | L0 | Single template with content |
-| `elementeer_create_template` | `templates:write` | L1 | Create new template |
-| `elementeer_update_template` | `templates:write` | L1 | Update template metadata |
-| `elementeer_delete_template` | `templates:delete` | L2 | Delete template |
-| `elementeer_duplicate_template` | `templates:write` | L1 | Clone existing template |
-| `elementeer_import_template` | `templates:import` | L1 | Import from library or JSON |
-| `elementeer_export_template` | `templates:read` | L0 | Export as JSON |
-| `elementeer_bulk_templates` | `templates:write` | L2 | Bulk operations |
-| `elementeer_list_pages` | `pages:read` | L0 | List pages with builder info |
-| `elementeer_get_page` | `pages:read` | L0 | Single page data |
-| `elementeer_create_page` | `pages:write` | L1 | Create new page |
-| `elementeer_update_page` | `pages:write` | L1 | Update page content + meta |
-| `elementeer_delete_page` | `pages:delete` | L2 | Delete page |
-| `elementeer_get_global_styles` | `global_styles:read` | L0 | Read Kit styles |
-| `elementeer_update_global_colors` | `global_styles:write` | L1 | Update Kit colors |
-| `elementeer_update_global_typography` | `global_styles:write` | L1 | Update Kit typography |
-| `elementeer_update_global_css` | `global_styles:write` | L1 | Inject custom CSS |
-| `elementeer_list_menus` | `navigation:read` | L0 | List all menus |
-| `elementeer_get_menu` | `navigation:read` | L0 | Menu with items + hierarchy |
-| `elementeer_create_menu` | `navigation:write` | L1 | Create menu |
-| `elementeer_delete_menu` | `navigation:write` | L2 | Delete menu |
-| `elementeer_list_menu_locations` | `navigation:read` | L0 | Theme locations |
-| `elementeer_assign_menu_location` | `navigation:write` | L1 | Assign menu to location |
-| `elementeer_add_menu_item` | `navigation:write` | L1 | Add menu item |
-| `elementeer_update_menu_item` | `navigation:write` | L1 | Update menu item |
-| `elementeer_delete_menu_item` | `navigation:write` | L2 | Remove menu item |
-| `elementeer_list_media` | `media:read` | L0 | List media files |
-| `elementeer_get_media` | `media:read` | L0 | Media details |
-| `elementeer_upload_media` | `media:upload` | L1 | Upload file |
-| `elementeer_update_media` | `media:upload` | L1 | Update metadata |
-| `elementeer_delete_media` | `media:delete` | L2 | Delete media |
-| `elementeer_search_stock_images` | `media:read` | L0 | Search CC images |
-| `elementeer_sideload_image` | `media:upload` | L1 | Import stock image |
-| `elementeer_detect_seo_plugin` | `seo:read` | L0 | Detect SEO plugin |
-| `elementeer_analyze_seo` | `seo:read` | L0 | SEO analysis |
-| `elementeer_read_seo_meta` | `seo:read` | L0 | Read page meta |
-| `elementeer_update_seo_meta` | `seo:write` | L1 | Update page meta |
-| `elementeer_analyze_readability` | `seo:read` | L0 | Readability report |
-| `elementeer_flush_elementor_cache` | `performance:flush` | L1 | Flush CSS cache |
-| `elementeer_cache_status` | `performance:report` | L0 | Cache status |
-| `elementeer_analyze_performance` | `performance:report` | L0 | Performance report |
-| `elementeer_analyze_images` | `performance:report` | L0 | Image audit |
-| `elementeer_cleanup_database` | `performance:flush` | L2 | DB cleanup |
-| `elementeer_scan_accessibility` | `accessibility:scan` | L0 | WCAG scan |
-| `elementeer_apply_accessibility_fixes` | `accessibility:fix` | L2 | Auto-fix violations |
-| `elementeer_brand_setup` | Multiple | L1 | Configure brand |
-| `elementeer_creator_mode` | `templates:write` | L1 | Compose page |
-| `elementeer_theme_builder_setup` | `templates:write` | L1 | Theme Builder setup |
-| `elementeer_detect_woocommerce` | `site:read` | L0 | Detect WooCommerce |
-| `elementeer_detect_voxel` | `site:read` | L0 | Detect Voxel |
-| `elementeer_detect_booking_systems` | `site:read` | L0 | Detect bookings |
-| `elementeer_detect_lms` | `site:read` | L0 | Detect LMS |
-| `elementeer_detect_charity` | `site:read` | L0 | Detect charity |
-| `elementeer_detect_translation` | `site:read` | L0 | Detect translation |
+| Tier | Status in Elementeer 2.5 | Registered MCP Tools | Notes |
+|------|--------------------------|---------------------|-------|
+| **Free** | **Live (Soft Launch)** | **153** | Registered via `FREE_TOOL_REGISTRARS` (`42` registrars) |
+| **Advanced** | **Upcoming Private Paid Beta (Waitlist Only)** | **132** | Registered via `ADVANCED_TOOL_REGISTRARS` (`32` registrars; `285` Free+Advanced; not live/purchasable yet) |
+| **Studio Future** | **Deferred (Not Available)** | **1** | `suggest_pipeline_path` (`STUDIO_FUTURE_TOOL_REGISTRARS`; out of scope for 2.5) |
+| **Total Registered** | — | **286** | Exact unique runtime tool count in `registerAllTools` |
 
-## Advanced Tier Tools
+---
 
-| Tool | Tier | Capability | Gov | Description |
-|------|------|-----------|-----|-------------|
-| `woocommerce_list_products` | Pro | `woocommerce:read` | L0 | List products |
-| `woocommerce_create_product` | Pro | `woocommerce:write` | L1 | Create product |
-| `woocommerce_update_product` | Pro | `woocommerce:write` | L1 | Update product |
-| `woocommerce_delete_product` | Pro | `woocommerce:write` | L2 | Delete product |
-| `woocommerce_list_orders` | Pro | `woocommerce:read` | L0 | List orders |
-| `woocommerce_get_order` | Pro | `woocommerce:read` | L0 | Order details |
-| `woocommerce_update_order` | Pro | `woocommerce:write` | L1 | Update order |
-| `woocommerce_list_categories` | Pro | `woocommerce:read` | L0 | Product categories |
-| `woocommerce_get_settings` | Pro | `woocommerce:settings` | L0 | Store settings |
-| `woocommerce_update_settings` | Pro | `woocommerce:settings` | L3 | Update settings |
-| `elementeer_translate_page` | Pro | `translation:write` | L1 | Translate page |
-| `elementeer_batch_translate` | Pro | `translation:batch` | L2 | Batch translate |
-| `elementeer_list_amelia_services` | Pro | `booking:read` | L0 | Amelia services |
-| `elementeer_list_amelia_bookings` | Pro | `booking:read` | L0 | Amelia bookings |
-| `elementeer_list_snapshots` | Pro | `snapshots:read` | L0 | List snapshots |
-| `elementeer_restore_snapshot` | Pro | `snapshots:restore` | L2 | Restore snapshot |
-| `elementeer_diff_snapshots` | Pro | `snapshots:read` | L0 | Compare snapshots |
-| `elementeer_export_design_tokens` | Pro | `design_tokens:export` | L0 | Export tokens |
-| `elementeer_import_design_tokens` | Pro | `design_tokens:export` | L1 | Import tokens |
-| `elementeer_list_queued_changes` | Pro | `change_queue:read` | L0 | List queue |
-| `elementeer_approve_change` | Pro | `change_queue:approve` | L1 | Approve |
-| `elementeer_reject_change` | Pro | `change_queue:reject` | L1 | Reject |
-| `elementeer_generate_critical_css` | Pro | `critical_css:generate` | L1 | Gen Critical CSS |
-| `elementeer_generate_image` | Pro | `image_gen:create` | L1 | Generate image |
+## Core Free Tier Tools (153 Registered across 42 Registrars)
+
+### Front-Door Wizards & Site Intelligence
+- `route_intent_wizard`, `plan_stack_bootstrap`, `wizard_new_site_lite`, `wizard_stack_bootstrap`, `wizard_relaunch_lite`, `wizard_optimization_lite`, `wizard_extension_lite`, `run_free_wizard_preset`, `run_free_guided_transition`
+- `assess_site`, `set_site_context`, `get_site_context`, `get_recommendations`, `explain_recommendation`
+- `get_site_info`, `verify_tool_registration`, `list_sites`, `switch_site`, `get_site_fingerprint`, `get_destination_capabilities`, `validate_elementor_write`
+- Module diagnostic wizards (`wizards.ts`): `wizard_acf`, `wizard_comments`, `wizard_multi`, `wizard_plugin`, `wizard_export`, `wizard_health`, `wizard_forms`, `wizard_ally`, `wizard_lms`, `wizard_charity`
+
+### Native Page Delivery, Editability Gates & Library Composition
+- **Editability & publish gates (`editability.ts`):**
+  - `evaluate_page_editability` — Evaluate a page against `native-elementor` editability, deterministic SHA-256 `contentHash`, and `fallback-debt-v1` limits; records hash-bound `elementeer-editability/v1` report
+  - `publish_page` — Publish an Elementor page (fails closed unless a fresh `allow` `EditabilityReport` exists for the exact `pageId` and current `contentHash`)
+  - `set_homepage` — Assign WordPress `page_on_front` (fails closed when `page_id > 0` unless a fresh `allow` `EditabilityReport` exists for the exact `pageId` and `contentHash`)
+- **Library-first composition & responsive controls (`library-composition.ts`):**
+  - `compose_library_page` — Idempotent page composer that upserts Elementor Library templates by `componentKey` + `componentVersion` + `structureHash`, validates `nav-menu` and `tp_*` controls, and emits `elementeer-composition-manifest/v1`
+  - `patch_composed_page` — Granular delta patch on a single widget/container with `expected_page_content_hash` optimistic locking
+  - `validate_widget_controls` — Pre-write schema validation for `nav-menu` and `tp_*` widget controls against installed plugin versions
+  - `convert_responsive_controls` — Lossless conversion between canonical `ResponsiveLayoutControls` (`desktop`/`tablet`/`mobile`) and Elementor settings + `__globals__` tokens
+- **Page & delta operations:** `list_elementor_pages`, `get_page_data`, `describe_widget_type`, `update_page_data`, `compose_page_from_templates`, `save_page_section_as_template`, `save_full_page_as_template`, `diff_pages`
+- **Delta session & surgical editing (`delta.ts`):** `patch_widget`, `apply_content_map`, `session_begin`, plus session inspection/commit/rollback tools
+- **Bridge render evidence (`render.ts`):** `request_screenshot`
+- **Content & Creator Light:** `creator_mode`, `create_page`, `create_post`, `update_post_meta`, `delete_post`, `list_taxonomies`, `create_term`, `update_term`, `delete_term`, `list_post_types`, `get_template_data`, `update_template_data`, `extract_sections`
+
+### Local Elementor Library & Brand Setup
+- `list_templates`, `get_template`, `create_template`, `update_template`, `delete_template`, `rename_template`, `duplicate_template`, `bulk_rename`, `list_by_type`, `set_category`, `set_tags`, `audit_library`
+- `get_global_styles`, `set_global_colors`, `set_global_typography`, `set_site_logo`, `wizard_brand_setup`
+
+### Navigation, Media, SEO, Performance & Forms
+- Menus (`9` tools): `list_menus`, `create_menu`, `delete_menu`, `list_menu_items`, `create_menu_item`, `update_menu_item`, `delete_menu_item`, `list_menu_locations`, `assign_menu_location`
+- Media (`4` tools): `list_media`, `get_media`, `update_media`, `delete_media`
+- Settings & SEO (`4` tools): `get_site_settings`, `update_site_settings`, `get_seo_meta`, `update_seo_meta`
+- Performance (`6` Free tools): `flush_elementor_cache`, `get_performance_report`, `clean_database`, plus cache/asset diagnostics
+- Forms (`3` Free tools): `create_form_light`, `list_form_templates`, `create_form`
+
+### Ecosystem Integrations (Free Surface)
+- Addon detection & Free adapters: `list_active_addons` plus Free inspection/widget inventory across Essential Addons, Ultimate Addons, Crocoblock, PowerPack, Happy Addons, ElementsKit, Premium Addons, and The Plus Addons
+- Domain integrations: Voxel (`voxel.ts`), Accessibility / Ally (`ally.ts`), Booking detection (`booking.ts`), LMS (`lms.ts`), Charity (`charity.ts`), and Translation coverage (`translation.ts`)
+
+---
+
+## Advanced Tier Tools (132 Registered — Upcoming Private Paid Beta, Waitlist Only)
+
+> **Status:** Upcoming private paid-beta workflow layer (**waitlist only**; NOT live or purchasable yet).
+
+- **Scenario & Theme Builder Workflows:** `route_advanced_scenario`, `advanced_creator_mode`, `wizard_theme_builder`, `get_advanced_recommendations`, `plan_advanced_upgrade_path`
+- **Brand Adaptation, Tokens & Output Critique:** `extract_design_tokens`, `plan_brand_adaptation`, `plan_rebuild_strategy`, `critique_rebuild_strategy`, `critique_elementor_output`
+- **Governed Change Queue & Environments:** `queue_change`, `list_change_queue`, `review_change`, `apply_change`, `list_environments`, `switch_environment`, `promote_environment`, `refresh_staging`, `cleanup_drafts`, `get_environment_status`, plus template versioning and workflow staging
+- **Curated Library & Deeper Media:** `list_premium_library_assets`, `inspect_premium_library_asset`, `plan_premium_library_usage`, `import_premium_library_asset`, `search_stock_images`, `sideload_stock_image`, `generate_ai_image`, `audit_unused_media`
+- **E-Commerce, Booking, Translation & Addon Optimization:** WooCommerce full CRUD (`13` tools), Amelia booking CRUD (`10` tools), AI batch translation, Critical CSS generation, mass import/export, and addon configuration optimization
+
+---
+
+## Studio Future Seed (1 Registered — Deferred, Not Available)
+
+> **Status:** Deferred future cross-site/cloud orchestration layer (**NOT currently available**).
+
+- `suggest_pipeline_path` — internal orchestration seed only; no Studio cloud control plane is available in Elementeer 2.5.

@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docs.elementeer.xyz/schemas/elementeer-activation-events-v1.schema.json",
+  "title": "ElementeerFreeActivationEvent",
+  "description": "Privacy-minimal consented activation event contract for the Elementeer 2.5 Free soft launch. Explicitly forbids credentials, API keys, URLs, emails, or site/page content.",
+  "x-elementeer-contract": {
+    "contractId": "elementeer-activation-events-v1",
+    "version": "elementeer-activation-events/v1",
+    "producer": "Elementeer 2.5 Free activation telemetry opt-in emitter and cohort proof runner",
+    "consumer": "Elementeer 2.5 Free soft-launch cohort analytics and weekly blocker review",
+    "compatibility": "strict additive-only policy; unknown fields and non-consented emissions are rejected",
+    "subjectKind": "telemetry-event"
+  },
+  "x-elementeer-privacy": {
+    "consentRequired": true,
+    "forbiddenPayloadTypes": [
+      "credentials",
+      "api_keys",
+      "urls",
+      "emails",
+      "page_content",
+      "ip_addresses"
+    ]
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "eventId",
+    "eventName",
+    "clientType",
+    "tier",
+    "consentGranted",
+    "stackVersion",
+    "durationMs",
+    "timestamp"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "elementeer-activation-events/v1"
+    },
+    "eventId": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128,
+      "pattern": "^[a-zA-Z0-9._:-]+$",
+      "description": "Opaque event identifier containing zero PII, URLs, or credentials."
+    },
+    "eventName": {
+      "type": "string",
+      "enum": [
+        "install_verified",
+        "client_connected",
+        "site_assessed",
+        "native_page_completed"
+      ]
+    },
+    "clientType": {
+      "type": "string",
+      "enum": [
+        "claude-code",
+        "cursor",
+        "antigravity",
+        "codex",
+        "opencode"
+      ]
+    },
+    "tier": {
+      "const": "free"
+    },
+    "consentGranted": {
+      "const": true,
+      "description": "Must be explicitly true; unconsented activation telemetry is never emitted."
+    },
+    "stackVersion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "core",
+        "mcp",
+        "wordpress",
+        "elementor"
+      ],
+      "properties": {
+        "core": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "mcp": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "wordpress": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+(\\.[0-9]+)?$"
+        },
+        "elementor": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+(\\.[0-9]+)?$"
+        }
+      }
+    },
+    "durationMs": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3600000
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

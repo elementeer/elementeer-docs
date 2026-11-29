@@ -1,58 +1,47 @@
 # Freemium Philosophy
 
-Elementeer's freemium model is designed around one principle: the free tier should deliver real, complete, production-grade value. It's not a demo. It's not time-limited. It's a full toolkit that you can use on unlimited sites, forever.
+Elementeer 2.5's freemium model is built on one principle: the **Free** tier delivers real, complete, production-grade native Elementor value. It is not a demo or trial—it is a full toolkit for unlimited sites using your local Elementor Library and site-local API keys.
 
-## What "Free" Means Here
+## What "Free" Means in Elementeer 2.5
 
-- **128 tools.** Not 5 tools with a "upgrade for more" prompt. Full template management, site assessment, global styles, SEO across four plugins, navigation, media, performance, brand setup, Creator Mode, Theme Builder — all free.
-- **Unlimited sites.** Install the plugin on one site or a hundred. No site limits. No usage caps.
-- **No trial period.** Free doesn't expire. You can build a business on the free tier.
-- **8 integration families.** Elementor core, WordPress CRUD, templates, media, SEO, navigation, performance, accessibility — all fully available in the free tier.
-- **Community integrations.** WooCommerce detection, Voxel listing CRUD, booking system detection, LMS detection, charity plugin detection — all free.
+- **153 registered MCP tools.** Full local Elementor Library CRUD, native page/section/widget delivery (`native-elementor`), editability/publish gates (`evaluate_page_editability`, `publish_page`, `set_homepage`), library-first composition & responsive validation (`compose_library_page`, `patch_composed_page`, `validate_widget_controls`, `convert_responsive_controls`), delta widget patching, site assessment, global styles, SEO, navigation, media, performance, brand setup, Creator Light (`creator_mode`), and 10 module diagnostic wizards.
+- **Unlimited sites.** Install on one site or a hundred—no site limits, no trial periods, no central billing gate.
+- **Site-local API keys.** Keys are generated inside each WordPress site under **Settings → Elementeer → API Keys**.
+- **Ecosystem adapters.** Free inspection and integration support across Elementor addons, Voxel, booking detection, LMS, charity, accessibility, and translation coverage.
 
 ## Why We Give Away So Much
 
 ### Adoption Drives Everything
-
-Elementeer succeeds when Elementor site operators can work faster and more efficiently. The more sites running Elementeer, the stronger the ecosystem. Limiting the free tier would limit adoption — which limits the value for everyone.
+Elementeer succeeds when Elementor operators ship editable, native pages faster. Limiting the core protocol layer would break agent workflows.
 
 ### The Protocol Layer Must Be Ubiquitous
-
-The MCP protocol works because agents know what tools to expect. If only paying customers had access to core tools, agents couldn't reliably build workflows. Universal tool availability makes the protocol predictable.
+Agents rely on predictable, typed tool surfaces (`Zod`-validated MCP contracts). Universal Free availability makes those workflows dependable.
 
 ### Developers Need a Stable Foundation
+Addon developers need core template, page, and capability primitives on every Elementeer site.
 
-Addon developers need Free-tier features available on every site. If template management were a paid feature, addon developers couldn't build tools that depend on it. The Free tier is the development platform.
+## What Advanced Will Unlock (Upcoming Private Paid Beta — Waitlist Only)
 
-## What Advanced Unlocks
+> **Status:** **Upcoming private paid beta (waitlist only — NOT live or purchasable yet).**
 
-The Advanced tier (`@elementeer/pro`) unlocks operational power tools for teams and agencies:
+The **Advanced** workflow layer (`elementeer-pro` `2.1.10`, **132 additional MCP tools**) is designed for deeper agency and operational scale:
 
-| Free | Advanced |
-|------|----------|
-| Full template management | WooCommerce product/order management |
-| Site assessment & reporting | AI batch translation |
-| Global styles & brand setup | Unlimited snapshots with diffs |
-| Creator Mode & Theme Builder | Booking system management |
-| Navigation & media management | Design token export |
-| SEO across 4 plugins | Change queue with approval workflow |
-| Performance reports | Critical CSS generation |
-| Accessibility scanning | AI image generation |
+| Free (Live Soft Launch) | Advanced (Private Paid Beta — Waitlist Only) |
+|-------------------------|---------------------------------------------|
+| Native page delivery & local Elementor Library CRUD | WooCommerce product, order & store settings CRUD |
+| Site assessment & prioritized recommendations | AI batch translation (WPML / Polylang) |
+| Global styles & Brand Setup Wizard | Change Queue with approval workflows & multi-env staging |
+| Creator Light (`creator_mode`) & delta sessions | Theme Builder Wizard (`wizard_theme_builder`) & `advanced_creator_mode` |
+| Navigation & WordPress media management | Stock image sideloading & AI image generation |
+| SEO & Performance reports / cache flush | Critical CSS generation & design token extraction / critique |
+| Local snapshots (up to 10/post) | Curated Elementeer Library import & addon optimization |
 
-The boundary is clear: **Free gives you site management. Advanced gives you operational scale.** You don't pay for the ability to manage templates; you pay for the ability to manage WooCommerce, translate content at scale, and orchestrate advanced operations across teams.
+## What Studio Means (Deferred — Not Available)
+
+The **Studio** tier (cross-site orchestration, cloud template library, centralized policy control plane) is **deferred** and **not currently available** in Elementeer 2.5.
 
 ## What We Won't Do
 
-- **No bait-and-switch.** Free features won't move behind the paywall.
-- **No data collection.** We don't monetize site data.
-- **No forced upgrades.** Nothing in the Free tier requires an Advanced subscription.
-- **No usage-based pricing.** Advanced is a flat fee per site, not consumption-based.
-
-## The Honest Trade
-
-We believe in being direct about how this works:
-
-1. The Free tier is genuinely useful on its own. Use it forever if it meets your needs.
-2. If you need WooCommerce integration, AI translation, booking management, or operational tooling at scale, the Advanced tier is available.
-3. Advanced tier revenue funds the development and maintenance of the Free tier.
-4. Everyone benefits from a stable, well-maintained protocol layer regardless of whether they pay.
+- **No bait-and-switch.** Core Free native delivery stays Free.
+- **No silent data collection.** Elementeer runs on your WordPress server and local MCP client.
+- **No premature billing promises.** Advanced enters paid beta only when commercial licensing, entitlement, and upgrade gates are ready.

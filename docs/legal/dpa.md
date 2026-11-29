@@ -6,7 +6,7 @@ This Data Processing Agreement applies to the processing of personal data throug
 
 - The Elementeer WordPress plugin (data processor)
 - The Elementeer MCP server (data transmitter)
-- The Elementeer Pro addon, when using third-party AI services
+- The Elementeer Pro addon (`@elementeer/pro`, upcoming private paid beta — waitlist only), when using third-party AI services
 
 ## Definitions
 

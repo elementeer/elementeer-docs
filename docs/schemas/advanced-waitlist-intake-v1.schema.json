@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://docs.elementeer.xyz/schemas/advanced-waitlist-intake-v1.schema.json",
+  "title": "ElementeerAdvancedWaitlistIntake",
+  "description": "Privacy-minimal waitlist intake contract for the upcoming Elementeer Advanced private paid beta. Elementeer Free requires zero registration or waitlist.",
+  "x-elementeer-contract": {
+    "contractId": "advanced-waitlist-intake-v1",
+    "version": "elementeer-advanced-waitlist-intake/v1",
+    "producer": "Elementeer Advanced beta waitlist intake surface",
+    "consumer": "Elementeer product onboarding triage for future private paid beta invitations",
+    "compatibility": "additive-only; Free tier usage must never require waitlist submission",
+    "subjectKind": "waitlist-intake"
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "role",
+    "intendedWorkflow",
+    "teamSizeBand",
+    "consentGranted",
+    "submittedAt"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "elementeer-advanced-waitlist-intake/v1"
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "agency",
+        "freelancer",
+        "in-house",
+        "plugin-developer",
+        "other"
+      ]
+    },
+    "intendedWorkflow": {
+      "type": "string",
+      "enum": [
+        "theme-builder",
+        "woocommerce",
+        "change-queue",
+        "brand-adaptation",
+        "multi-env",
+        "curated-library",
+        "other"
+      ]
+    },
+    "teamSizeBand": {
+      "type": "string",
+      "enum": [
+        "solo",
+        "2-5",
+        "6-20",
+        "21+"
+      ]
+    },
+    "consentGranted": {
+      "const": true
+    },
+    "submittedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

@@ -19,23 +19,23 @@ The Conversion Bridge API lets external systems convert their formats into Eleme
 
 ### Custom Policies
 
-For Studio tier deployments, you can define organizational policies that govern what agents can and cannot do across your entire site portfolio.
+For the deferred **Studio** tier (not currently available in Elementeer 2.5), organizational policies are planned for cross-site portfolio governance.
 
 ## Extension Architecture
 
 ```
-Elementeer WordPress Plugin
+Elementeer Core Plugin (2.4.1)
     │
     ├── Core REST API (elementeer/v1)
     │
     ├── Extension Registry
     │   ├── Addon Loader
-    │   ├── Capability Registry
+    │   ├── Capability Registry (66 capabilities / 23 groups)
     │   └── Tool Discovery
     │
     └── Addons
-        ├── @elementeer/pro (Advanced tier features)
-        ├── @elementeer/voxel (Voxel integration)
+        ├── elementeer-pro (2.1.10 — Advanced private paid beta, waitlist only)
+        ├── elementeer-addon-voxel (1.1.3 — Voxel integration)
         └── Your Custom Addon
 ```
 
@@ -43,13 +43,13 @@ Elementeer WordPress Plugin
 
 1. **[Build an Addon](addon-development.md)** — Register with Elementeer, create tools, and expose capabilities
 2. **[Register Capabilities](capabilities.md)** — Define permission scopes that control tool access
-3. **[Browse the Addon Catalog](addon-catalog.md)** — See available addons and what they provide
-4. **[Use the Bridge API](bridge-api.md)** — Convert external formats to Elementor JSON
-5. **[Roadmap](roadmap.md)** — See what's planned for future releases
+3. **[Browse the Addon Catalog](addon-catalog.md)** — See available addons and compatibility
+4. **[Use the Bridge API](bridge-api.md)** — Convert external formats and capture render evidence
+5. **[Roadmap](roadmap.md)** — See Elementeer 2.5 status and upcoming phases
 
 ## Developer Resources
 
-- **License:** Elementeer MCP server is Apache-2.0. The WordPress plugin is GPL-2.0. Addons can use any compatible license.
-- **Repository:** [github.com/elementeer/elementeer-mcp](https://github.com/elementeer/elementeer-mcp)
-- **Plugin Source:** [github.com/elementeer/elementeer](https://github.com/elementeer/elementeer)
-- **Issues:** [GitHub Issues](https://github.com/elementeer/elementeer-mcp/issues)
+- **License:** Elementeer MCP server is Apache-2.0. The Core WordPress plugin is GPL-2.0-or-later.
+- **Canonical Forgejo:** [git.langevc.com/elementeer](https://git.langevc.com/elementeer)
+- **Read-Only GitHub Mirrors:** [github.com/elementeer/elementeer-mcp](https://github.com/elementeer/elementeer-mcp) & [github.com/elementeer/elementeer](https://github.com/elementeer/elementeer)
+- **Public Issues:** [GitHub Mirror Issues](https://github.com/elementeer/elementeer-mcp/issues)

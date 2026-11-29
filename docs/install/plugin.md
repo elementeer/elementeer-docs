@@ -1,28 +1,33 @@
 # WordPress Plugin Installation
 
-The Elementeer plugin for WordPress is a standard plugin that adds a secure REST API layer for agent-to-site communication. It requires Elementor (Free or Pro) and PHP 8.0+.
+The Elementeer Core WordPress plugin (`2.4.1`) adds a secure REST API layer (`/wp-json/elementeer/v1/`) for agent-to-site communication. It requires Elementor `3.28+` (Free or Pro), WordPress `6.0+`, and PHP `8.0+`.
 
-## Install from GitHub Releases
+## Install from Release Archive
 
-This is the recommended method for production sites. Each release includes a signed ZIP file.
+Canonical releases are tagged on Forgejo (`git.langevc.com/elementeer/elementeer`) and mirrored to the read-only GitHub distribution mirrors (`github.com/elementeer/elementeer`).
 
-1. Visit the [GitHub Releases page](https://github.com/elementeer/elementeer-mcp/releases)
-2. Download the latest `elementeer-plugin.zip` from the v2.2.x release
+1. Visit the [GitHub mirror releases page](https://github.com/elementeer/elementeer/releases) (or [Forgejo canonical releases](https://git.langevc.com/elementeer/elementeer/releases))
+2. Download `elementeer-plugin.zip` from the pinned `v2.4.1` release (Elementeer 2.5 baseline)
 3. In your WordPress admin, go to **Plugins → Add New → Upload Plugin**
 4. Choose the ZIP file and click **Install Now**
 5. Click **Activate**
 
 ```bash
-# Alternative: download via command line
-wget https://github.com/elementeer/elementeer-mcp/releases/latest/download/elementeer-plugin.zip
+# Alternative: download pinned v2.4.1 release via command line
+wget https://github.com/elementeer/elementeer/releases/download/v2.4.1/elementeer-plugin.zip
 ```
 
 ## Install from Source
 
-For development or if you prefer to build from source, clone the repository directly:
+For development or if you prefer to build from source, clone from the canonical Forgejo repository (or the read-only GitHub distribution mirror):
 
 ```bash
+# Canonical Forgejo source
+git clone https://git.langevc.com/elementeer/elementeer.git /wp-content/plugins/elementeer
+
+# Or read-only GitHub distribution mirror
 git clone https://github.com/elementeer/elementeer.git /wp-content/plugins/elementeer
+
 cd /wp-content/plugins/elementeer
 composer install
 ```
@@ -50,18 +55,18 @@ If you receive a `404` response, check that:
 - Pretty permalinks are enabled (**Settings → Permalinks → Post name**)
 - No security plugin is blocking the `/wp-json/elementeer/` namespace
 
-## Generate Your First API Key
+## Generate Your First Site-Local API Key
 
-Elementeer uses API key authentication for all agent-to-site communication. Generate your first key:
+Elementeer 2.5 uses site-local API key authentication generated directly inside each WordPress site (there is no central account control plane):
 
 1. Go to **Settings → Elementeer** in WordPress admin
 2. Click the **API Keys** tab
 3. Click **Add New Key**
 4. Give it a descriptive name (e.g., "Claude Desktop" or "CI Pipeline")
-5. Select the capabilities this key should have. For your first key, start with the recommended presets:
-    - **Read-Only** — site assessment, template listing, diagnostics
-    - **Standard** — template management, page editing, global styles
-    - **Admin** — full access including plugin management and user operations
+5. Select the capabilities this key should have. For your first key, start with minimal read scopes:
+    - **Read-Only** — `site-audit:read`, `content-structure:read`, `library-operations:read`
+    - **Standard** — adds `content-structure:write`, `library-operations:write`, `design-system:write`, `media-operations:write`, `seo-operations:write`, `performance-operations:write`
+    - **Admin / Wildcard (`*`)** — local development only
 6. Click **Generate Key**
 7. Copy the key immediately — it will not be shown again
 
@@ -70,14 +75,10 @@ Elementeer uses API key authentication for all agent-to-site communication. Gene
     create additional keys with the specific capabilities your workflows need. See
     [API Keys & Capabilities](../use/concepts-api-keys.md) for scoping guidance.
 
-## Plugin Auto-Update
+## Plugin Updates & Rollback
 
-The plugin checks for updates by default. You can manage this under **Settings → Elementeer → General**:
-
-- **Stable channel** (default) — receives only tagged releases
-- **Beta channel** — receives release candidates for early testing
-- **Off** — disables automatic update checks
+When updating Elementeer Core, pin compatible versions across Core (`2.4.1`) and `@elementeer/mcp` (`2.4.3`). See [Restore & Rollback](restore-rollback.md) if you need to downgrade to a prior release.
 
 ## Plugin Status
 
-The Elementeer admin page shows your plugin version, the connection status of any MCP servers that have checked in, recent operation logs, and your active API keys. Use this dashboard to monitor agent activity on your site.
+The Elementeer admin page shows your plugin version, active capabilities, recent operation logs, and your site-local API keys. Use this dashboard to monitor agent activity and revoke keys immediately if needed.

@@ -1,6 +1,6 @@
 # Media Management
 
-Elementeer gives AI agents full control over the WordPress media library — upload images, sideload stock photos, manage metadata, audit unused files, and (on Advanced tier) generate images with AI.
+Elementeer gives AI agents control over the WordPress media library — list, inspect, and update media metadata in **Free**, and (in the upcoming **Advanced** private paid beta — waitlist only) sideload stock images, audit unused media, and generate images with AI.
 
 ## Uploading Media
 
@@ -31,7 +31,9 @@ The agent calls `elementeer_upload_media` with the file URL. Supported input typ
     WordPress's built-in media handling — images get thumbnails generated at all
     registered sizes.
 
-## Stock Image Sideload
+## Stock Image Sideload (Advanced Tier — Waitlist Only)
+
+> **Status:** `search_stock_images` and `sideload_stock_image` are part of the upcoming **Advanced** private paid beta (waitlist only — not live or purchasable yet).
 
 Elementeer integrates with Openverse to find and import Creative Commons-licensed stock photography:
 
@@ -100,9 +102,9 @@ The audit reports:
 - **Oversized files:** Images exceeding recommended dimensions for web use
 - **Format recommendations:** Suggestions to convert PNG to WebP, optimize JPEGs
 
-## AI Image Generation (Advanced Tier)
+## AI Image Generation (Advanced Tier — Waitlist Only)
 
-On the Advanced tier, Elementeer integrates with AI image generation:
+In the upcoming **Advanced** tier (private paid beta — waitlist only; not live or purchasable yet), Elementeer integrates with AI image generation:
 
 ```
 Generate a hero background image: abstract geometric pattern in brand colors, 1920x1080.
