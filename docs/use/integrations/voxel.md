@@ -102,7 +102,7 @@ Add a new category "Coffee Shops" to the Business Type taxonomy.
 
 ## Pro Tier: Full Marketplace Operations (Advanced — Waitlist Only)
 
-When the **Advanced** tier (`@elementeer/pro` `2.1.10`, upcoming private paid beta — waitlist only) launches, it unlocks:
+When the **Advanced** tier (`@elementeer/pro` `2.2.0`, upcoming private paid beta — waitlist only) launches, it unlocks:
 
 ### Order Management
 

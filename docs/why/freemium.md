@@ -24,7 +24,7 @@ Addon developers need core template, page, and capability primitives on every El
 
 > **Status:** **Upcoming private paid beta (waitlist only — NOT live or purchasable yet).**
 
-The **Advanced** workflow layer (`elementeer-pro` `2.1.10`, **132 additional MCP tools**) is designed for deeper agency and operational scale:
+The **Advanced** workflow layer (`elementeer-pro` `2.2.0`, **132 additional MCP tools**) is designed for deeper agency and operational scale:
 
 | Free (Live Soft Launch) | Advanced (Private Paid Beta — Waitlist Only) |
 |-------------------------|---------------------------------------------|

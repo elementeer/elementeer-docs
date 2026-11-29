@@ -297,7 +297,7 @@ PYEOF
 echo "==> [GTM-K2] Running verify-elm25-docs-001.sh and strict MkDocs build"
 if [ "$RED_FIXTURE" -eq 1 ]; then
   # Copy derived-surface-counts check against TARGET_ROOT + strict mkdocs build
-  python3 "$REPO_ROOT/scripts/derive-mcp-surface-counts.py" --mcp-root /Users/andrelange/Documents/repositories/forgejo/elementeer/.worktrees/elementeer-mcp/elm25-mcp-review --check --out "$TARGET_ROOT/docs/reference/derived-surface-counts.json"
+  python3 "$REPO_ROOT/scripts/derive-mcp-surface-counts.py" --mcp-root "${ELEMENTEER_MCP_ROOT:-/Users/andrelange/Documents/repositories/forgejo/elementeer/.worktrees/elementeer-mcp/elm25-rel2-main}" --check --out "$TARGET_ROOT/docs/reference/derived-surface-counts.json"
   mkdocs build --strict -f "$TARGET_ROOT/mkdocs.yml" -d "$TMP_SITE"
 else
   PYTHONDONTWRITEBYTECODE=1 bash -eo pipefail "$REPO_ROOT/scripts/verify-elm25-docs-001.sh"

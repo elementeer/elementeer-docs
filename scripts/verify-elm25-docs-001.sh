@@ -42,11 +42,23 @@ fi
 
 echo "==> Checking derived MCP surface counts artifact"
 MCP_ROOT_ARGS=()
+RELEASE_MCP_ROOT="/Users/andrelange/Documents/repositories/forgejo/elementeer/.worktrees/elementeer-mcp/elm25-rel2-main"
 REVIEWED_MCP_ROOT="/Users/andrelange/Documents/repositories/forgejo/elementeer/.worktrees/elementeer-mcp/elm25-mcp-review"
-if [ -d "$REVIEWED_MCP_ROOT" ]; then
+if [ -n "${ELEMENTEER_MCP_ROOT:-}" ] && [ -d "${ELEMENTEER_MCP_ROOT}" ]; then
+  MCP_ROOT_ARGS=(--mcp-root "$ELEMENTEER_MCP_ROOT")
+elif [ -d "$RELEASE_MCP_ROOT" ]; then
+  MCP_ROOT_ARGS=(--mcp-root "$RELEASE_MCP_ROOT")
+elif [ -d "$REVIEWED_MCP_ROOT" ]; then
   MCP_ROOT_ARGS=(--mcp-root "$REVIEWED_MCP_ROOT")
 fi
-if python3 "$REPO_ROOT/scripts/derive-mcp-surface-counts.py" "${MCP_ROOT_ARGS[@]}" --check --out "$TARGET_ROOT/docs/reference/derived-surface-counts.json"; then
+CORE_ROOT_ARGS=()
+RELEASE_CORE_ROOT="/Users/andrelange/Documents/repositories/forgejo/elementeer/.worktrees/elementeer/elm25-rel2-main"
+if [ -n "${ELEMENTEER_CORE_ROOT:-}" ] && [ -d "${ELEMENTEER_CORE_ROOT}" ]; then
+  CORE_ROOT_ARGS=(--core-root "$ELEMENTEER_CORE_ROOT")
+elif [ -d "$RELEASE_CORE_ROOT" ]; then
+  CORE_ROOT_ARGS=(--core-root "$RELEASE_CORE_ROOT")
+fi
+if python3 "$REPO_ROOT/scripts/derive-mcp-surface-counts.py" "${MCP_ROOT_ARGS[@]}" "${CORE_ROOT_ARGS[@]}" --check --out "$TARGET_ROOT/docs/reference/derived-surface-counts.json"; then
   :
 else
   echo "ERROR: derived-surface-counts.json check failed" >&2
@@ -81,8 +93,8 @@ core_groups = counts["capabilities"]["core_plugin"]["capability_groups_count"]
 
 errors: list[str] = []
 
-if mcp_pkg_ver != "2.4.3":
-    errors.append(f"derived-surface-counts.json package_version={mcp_pkg_ver}, expected 2.4.3")
+if mcp_pkg_ver != "2.5.0":
+    errors.append(f"derived-surface-counts.json package_version={mcp_pkg_ver}, expected 2.5.0")
 if (free_count, free_plus_adv_count, total_count, free_registrars) != (153, 285, 286, 42):
     errors.append(
         f"Unexpected derived tool counts: free={free_count}, free+adv={free_plus_adv_count}, "
@@ -122,11 +134,18 @@ for md in all_md_files:
             errors.append("docs/changelog.md must distinguish Elementeer 2.5 Current Baseline and Historical Releases (Pre-2.5)")
         scan_text = text.split("## Historical Releases (Pre-2.5)")[0]
 
-    # Forbid 2.2 as current/active version (allow WCAG 2.2 accessibility standard)
+    # Forbid 2.2 as current/active Elementeer version (allow WCAG 2.2 and Elementeer Pro 2.2.0)
     for line_no, line in enumerate(scan_text.splitlines(), 1):
-        line_no_wcag = re.sub(r"WCAG\s+2\.0,\s*2\.1,\s*2\.2|WCAG\s+2\.2|wcag22aa", "", line, flags=re.I)
-        if re.search(r"\b(?:v?2\.2(?:\.\d+|x)?)\b", line_no_wcag):
+        line_clean = re.sub(r"WCAG\s+2\.0,\s*2\.1,\s*2\.2|WCAG\s+2\.2|wcag22aa", "", line, flags=re.I)
+        line_clean = re.sub(r"(?:@?elementeer[/-]pro|Pro(?:\s+Addon)?|Advanced(?:\s+`?\([^)]*\)`?|\s+tier)?)[^\n]{0,40}?\bv?2\.2\.0\b", "", line_clean, flags=re.I)
+        line_clean = re.sub(r"\bv?2\.2\.0\b[^\n]{0,40}?(?:elementeer[/-]pro|@elementeer/pro|Pro\b|private\s+beta|waitlist)", "", line_clean, flags=re.I)
+        if re.search(r"\b(?:v?2\.2(?:\.\d+|x)?)\b", line_clean):
             errors.append(f"{rel}:{line_no}: Forbidden active 2.2 version claim: {line.strip()}")
+
+    # Forbid stale pre-Wave-1 pinned versions and broken archive name in active docs
+    for line_no, line in enumerate(scan_text.splitlines(), 1):
+        if re.search(r"\b(?:2\.4\.1|2\.4\.3|2\.1\.10|0\.3\.2)\b|elementeer-plugin\.zip", line):
+            errors.append(f"{rel}:{line_no}: Stale pre-release version/artifact reference: {line.strip()}")
 
     # Forbid false Studio availability
     if re.search(r"Studio\s+(?:is|tier\s+is)\s+(?:available\s+now|live\b)", text, re.I):
@@ -194,7 +213,7 @@ for rel, needles in count_checks.items():
 
 # 5. Verify Forgejo canonical + GitHub mirror wording & pinned versions in install/roadmap
 install_idx = check_file("docs/install/index.md")
-for needle in ["git.langevc.com/elementeer", "read-only", "2.4.1", "2.4.3", "2.1.10", "0.3.2", "1.1.3"]:
+for needle in ["git.langevc.com/elementeer", "read-only", "2.5.1", "2.5.0", "2.2.0", "0.4.0", "1.0.0", "1.1.3"]:
     if needle.lower() not in install_idx.lower():
         errors.append(f"docs/install/index.md missing pinned/mirror truth: {needle}")
 

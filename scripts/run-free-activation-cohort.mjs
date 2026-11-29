@@ -39,9 +39,9 @@ const DEFAULT_LAUNCH_DIR =
 const ROUTER_PHP = path.join(DOCS_ROOT, 'scripts', 'lib', 'wp-free-ephemeral-router.php');
 
 const CORE_DIR =
-  process.env.ELEMENTEER_CORE_DIR || path.join(WORKTREES_ROOT, 'elementeer', 'elm25-core-pro-review');
+  process.env.ELEMENTEER_CORE_DIR || path.join(WORKTREES_ROOT, 'elementeer', 'elm25-rel2-main');
 const MCP_DIR =
-  process.env.ELEMENTEER_MCP_DIR || path.join(WORKTREES_ROOT, 'elementeer-mcp', 'elm25-mcp-review');
+  process.env.ELEMENTEER_MCP_DIR || path.join(WORKTREES_ROOT, 'elementeer-mcp', 'elm25-rel2-main');
 
 const CLIENTS = [
   { clientType: 'claude-code', configRelPath: '.mcp.json', label: 'Claude Code' },

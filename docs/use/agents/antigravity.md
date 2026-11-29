@@ -17,7 +17,11 @@ Antigravity connects to MCP servers through its configuration system. Add Elemen
   "mcpServers": {
     "elementeer": {
       "command": "npx",
-      "args": ["-y", "@elementeer/mcp"],
+      "args": [
+        "-y",
+        "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz",
+        "elementeer-mcp"
+      ],
       "env": {
         "ELEMENTEER_SITE_URL": "https://your-site.com",
         "ELEMENTEER_API_KEY": "elem_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"

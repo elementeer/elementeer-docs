@@ -1,6 +1,6 @@
 # Addon Catalog
 
-Available Elementeer addons and ecosystem extensions in the **Elementeer 2.5** stack. Addons install as WordPress plugins alongside Elementeer Core (`2.4.1`).
+Available Elementeer addons and ecosystem extensions in the **Elementeer 2.5** stack. Addons install as WordPress plugins alongside Elementeer Core (`2.5.1`).
 
 ## Official Addons
 
@@ -8,7 +8,7 @@ Available Elementeer addons and ecosystem extensions in the **Elementeer 2.5** s
 
 The **Advanced** workflow layer (**132 additional MCP tools** including WooCommerce CRUD, AI batch translation, Amelia booking CRUD, Change Queue, environment staging, design tokens, and `wizard_theme_builder`).
 
-- **Version:** `2.1.10`
+- **Version:** `2.2.0` (`elementeer-pro`)
 - **Status:** **Upcoming Private Paid Beta (Waitlist Only — NOT live or purchasable yet)**
 - **License:** Proprietary
 - **Canonical Source:** `git.langevc.com/elementeer/elementeer-pro` (private)
@@ -26,10 +26,10 @@ Capabilities registered in Core/Voxel (`Capabilities.php`): `voxel:read`, `voxel
 
 ## Compatibility Matrix (Elementeer 2.5)
 
-| Component / Addon | Elementeer Core `2.4.1` | `@elementeer/mcp` `2.4.3` | Elementor `3.28+` | PHP `8.0+` | Node.js `22+` |
+| Component / Addon | Elementeer Core `2.5.1` | `@elementeer/mcp` `2.5.0` | Elementor `3.28+` | PHP `8.0+` | Node.js `22+` |
 |-------------------|-------------------------|---------------------------|-------------------|------------|---------------|
 | `elementeer-addon-voxel` (`1.1.3`) | ✓ (`WP 6.5+`) | ✓ | ✓ | ✓ | ✓ |
-| `@elementeer/pro` (`2.1.10`, private beta) | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `@elementeer/pro` (`2.2.0`, private beta) | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ## Community Addons
 

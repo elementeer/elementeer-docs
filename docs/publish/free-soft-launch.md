@@ -1,11 +1,11 @@
 # Free Soft-Launch Operations & Weekly Review Runbook
 
-This runbook governs controlled cohort operations, telemetry consent, weekly blocker reviews, and rollback readiness for the **Elementeer 2.5 Free soft launch** (`elementeer` `2.4.1`, `@elementeer/mcp` `2.4.3`, `standalone-free`).
+This runbook governs controlled cohort operations, telemetry consent, weekly blocker reviews, and rollback readiness for the **Elementeer 2.5 Free soft launch** (`elementeer` `2.5.1`, `@elementeer/mcp` `2.5.0`, `standalone-free`).
 
 ## Controlled Cohort Operations
 
 - **Scope:** Public Free tier only (**153 MCP tools** across **42 registrars**, local Elementor Library, site-local API keys, zero registration or waitlist).
-- **Non-live tiers:** **Advanced** (`elementeer-pro` `2.1.10`) remains an **upcoming private paid beta (waitlist only — not live or purchasable yet)**. **Studio** remains **deferred and not currently available**.
+- **Non-live tiers:** **Advanced** (`elementeer-pro` `2.2.0`) remains an **upcoming private paid beta (waitlist only — not live or purchasable yet)**. **Studio** remains **deferred and not currently available**.
 - **Supported cohort clients:** `claude-code`, `cursor`, `antigravity`, `codex`, and `opencode`.
 - **Cohort proof bar (`GTM-K1`):** At least 3 distinct supported MCP clients must pass all 4 activation milestones end-to-end against an isolated `standalone-free` WordPress + Elementeer Core runtime with Elementeer Pro disabled:
   1. `install_verified` — immutable `P10` Core ZIP & MCP tarball digests verified and client configuration valid
@@ -42,7 +42,7 @@ Run a weekly operational review every Monday during the Free soft launch coverin
 
 Per `skillweave-launch`, every soft-launch state maintains a documented, human-triggered rollback plan (never auto-executed):
 
-- **Artifact Pin:** Pin operators back to verified `elementeer` `2.4.1` (`38ab84d09ef82666eb4ab9e0133c89a65434a375ad754c681d18270869f44359`) and `@elementeer/mcp` `2.4.3` (`1c47248131b6b415895062c0b6b7b57154b170851a80122d8c5a64ab28dd33b9`).
+- **Artifact Pin:** Pin operators back to verified `elementeer` `2.5.1` (`c257df8b038d4c315c9e6ce57a8354f899f3175f9b82bd4e89306c3cf52cd70b`) and `@elementeer/mcp` `2.5.0` (`49dae8b655cf108c473cbeacaa90280997070385885bb9c10488a30b248d276d`).
 - **Docs / Config Revert:** `git revert <launch-commit-sha>` on `elementeer-docs` `release/elementeer-2.5` (estimated downtime: `~30s`).
 - **Site-Level Recovery:** Follow [Restore & Rollback Guide](../install/restore-rollback.md) for delta session rollback, Core snapshots, WordPress revisions, and immediate API key revocation.
 - **Trigger Conditions:** Cohort completion below 3 clients, telemetry PII/consent contract violation, or critical install/handshake regression affecting `standalone-free`.

@@ -17,7 +17,11 @@ OpenCode discovers MCP servers through its configuration. Add Elementeer to your
   "mcpServers": {
     "elementeer": {
       "command": "npx",
-      "args": ["-y", "@elementeer/mcp"],
+      "args": [
+        "-y",
+        "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz",
+        "elementeer-mcp"
+      ],
       "env": {
         "ELEMENTEER_SITE_URL": "https://your-site.com",
         "ELEMENTEER_API_KEY": "elem_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
@@ -60,7 +64,7 @@ Start OpenCode and check that Elementeer tools are available:
 List all available MCP tools.
 ```
 
-You should see Elementeer's **153 Free tools** in the tool list (`@elementeer/mcp` `2.4.3`). Verify connectivity:
+You should see Elementeer's **153 Free tools** in the tool list (`@elementeer/mcp` `2.5.0`). Verify connectivity:
 
 ```
 Run elementeer_mcp_health to check my WordPress site connection.
@@ -103,7 +107,13 @@ Reference different sites via the OpenCode MCP config:
   "mcpServers": {
     "elementeer-production": {
       "command": "npx",
-      "args": ["-y", "@elementeer/mcp", "--site", "production"],
+      "args": [
+        "-y",
+        "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz",
+        "elementeer-mcp",
+        "--site",
+        "production"
+      ],
       "env": {
         "ELEMENTEER_SITE_URL": "https://production.example.com",
         "ELEMENTEER_API_KEY": "elem_prod_xxxxxxxxxx"
@@ -111,7 +121,13 @@ Reference different sites via the OpenCode MCP config:
     },
     "elementeer-staging": {
       "command": "npx",
-      "args": ["-y", "@elementeer/mcp", "--site", "staging"],
+      "args": [
+        "-y",
+        "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz",
+        "elementeer-mcp",
+        "--site",
+        "staging"
+      ],
       "env": {
         "ELEMENTEER_SITE_URL": "https://staging.example.com",
         "ELEMENTEER_API_KEY": "elem_stage_xxxxxxxxxx"

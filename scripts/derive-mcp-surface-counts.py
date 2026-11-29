@@ -29,13 +29,21 @@ def resolve_repo_root(arg_value: str | None, env_var: str, sibling_name: str, se
         docs_root.parent.parent.parent / sibling_name,
     ]
     if sibling_name == "elementeer-mcp":
-        # Prefer the Elementeer 2.5 reviewed MCP worktree when present alongside canonical worktrees
+        # Prefer the Elementeer 2.5 released/reviewed MCP worktrees when present alongside canonical worktrees
         candidates.insert(
             0,
-            docs_root.parent.parent / "elementeer-mcp" / "elm25-mcp-review",
+            docs_root.parent.parent / "elementeer-mcp" / "elm25-rel2-main",
         )
         candidates.insert(
             1,
+            docs_root.parent.parent.parent / ".worktrees" / "elementeer-mcp" / "elm25-rel2-main",
+        )
+        candidates.insert(
+            2,
+            docs_root.parent.parent / "elementeer-mcp" / "elm25-mcp-review",
+        )
+        candidates.insert(
+            3,
             docs_root.parent.parent.parent / ".worktrees" / "elementeer-mcp" / "elm25-mcp-review",
         )
     for cand in candidates:

@@ -24,7 +24,7 @@ For the deferred **Studio** tier (not currently available in Elementeer 2.5), or
 ## Extension Architecture
 
 ```
-Elementeer Core Plugin (2.4.1)
+Elementeer Core Plugin (2.5.1)
     │
     ├── Core REST API (elementeer/v1)
     │
@@ -34,7 +34,7 @@ Elementeer Core Plugin (2.4.1)
     │   └── Tool Discovery
     │
     └── Addons
-        ├── elementeer-pro (2.1.10 — Advanced private paid beta, waitlist only)
+        ├── elementeer-pro (2.2.0 — Advanced private paid beta, waitlist only)
         ├── elementeer-addon-voxel (1.1.3 — Voxel integration)
         └── Your Custom Addon
 ```

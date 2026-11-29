@@ -88,7 +88,7 @@ For AI agent connections (Claude Desktop, Cursor, OpenCode), the agents handle t
 
 ## npm Installation Failures
 
-**Symptom:** `npm install -g @elementeer/mcp` fails with permission errors.
+**Symptom:** `npm install -g https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz` fails with permission errors.
 
 **Fix:**
 
@@ -97,16 +97,16 @@ For AI agent connections (Claude Desktop, Cursor, OpenCode), the agents handle t
 mkdir ~/.npm-global
 npm config set prefix '~/.npm-global'
 export PATH=~/.npm-global/bin:$PATH
-npm install -g @elementeer/mcp
+npm install -g https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz
 
 # Add to your shell profile
 echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.zshrc
 ```
 
-Alternatively, use npx instead of global installation:
+Alternatively, use npx with the release tarball instead of global installation:
 
 ```bash
-npx @elementeer/mcp health
+npx -y --package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz elementeer-mcp health
 ```
 
 ## Debug Mode

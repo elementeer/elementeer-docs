@@ -42,7 +42,7 @@ Free is a complete, production-capable toolkit for native Elementor delivery on 
 ## Advanced Tier (Upcoming Private Paid Beta — Waitlist Only)
 
 !!! info "Not Live or Purchasable Yet"
-    **Advanced** (`elementeer-pro` `2.1.10`) is an **upcoming private paid-beta workflow layer (waitlist only)**.
+    **Advanced** (`elementeer-pro` `2.2.0`) is an **upcoming private paid-beta workflow layer (waitlist only)**.
     Commercial licensing, checkout, billing, and entitlement gates are not open for public purchase during the Elementeer 2.5 Free soft launch. Join the waitlist via [Support Intake](../install/support.md).
 
 When launched into private paid beta, Advanced adds **132 additional MCP tools** (`285` combined with Free):

@@ -11,7 +11,7 @@ When an AI agent uses Elementeer's delta editing tools (`session_begin` → `pat
 2. Re-open the page in Elementor or verify via `get_page_data` that the original element tree is restored.
 
 ### Option B: Elementor Core Snapshots (Up to 10 Per Post in Free)
-Elementeer Core (`2.4.1`) retains up to **10 recent snapshots per post/page** in the WordPress database before L1/L2 writes:
+Elementeer Core (`2.5.1`) retains up to **10 recent snapshots per post/page** in the WordPress database before L1/L2 writes:
 
 1. In WordPress admin, inspect the page's revision/snapshot history or query the Core REST endpoint (`/wp-json/elementeer/v1/snapshots`) with an authenticated key.
 2. Restore the target snapshot and immediately flush Elementor CSS cache (`flush_elementor_cache`).
@@ -44,21 +44,21 @@ If a plugin update causes issues on your WordPress site:
 Via WP-CLI:
 
 ```bash
-wp plugin install https://github.com/elementeer/elementeer/releases/download/v2.4.1/elementeer-plugin.zip --force --activate
+wp plugin install https://github.com/elementeer/elementeer/releases/download/v2.5.1/elementeer.2.5.1.zip --force --activate
 ```
 
 ---
 
 ## 3. Roll Back the MCP Server (`@elementeer/mcp`)
 
-Pin or downgrade `@elementeer/mcp` to a specific known-good release (pinned 2.5 baseline: `2.4.3`):
+Pin or downgrade `@elementeer/mcp` to a specific known-good release tarball (pinned 2.5 baseline: `2.5.0`):
 
 ```bash
-# Global install pinned to 2.4.3
-npm install -g @elementeer/mcp@2.4.3
+# Global install pinned to 2.5.0
+npm install -g https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz
 
 # Or run pinned version via npx
-npx -y @elementeer/mcp@2.4.3 --version
+npx -y --package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz elementeer-mcp --version
 ```
 
 Verify your local `~/.elementeer/config.json` remains intact (`elementeer-mcp sites`).

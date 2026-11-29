@@ -19,7 +19,7 @@ Always verify after significant writes:
 - **Responsive viewports:** Check desktop, tablet, and mobile layouts (`1440px`, `768px`, `375px`) for overflow, wrapping, and spacing.
 - **Theme Builder shell & backgrounds:** Confirm page layout templates, theme/page/root backgrounds, and sticky/mobile menu behaviors render as expected.
 - **Elementor editor-open smoke:** Open the target page in the Elementor editor and confirm it loads without recovery or migration warnings.
-- **Render evidence:** When using Elementeer Bridge (`0.3.2`), capture Playwright viewport screenshots (`request_screenshot`) to verify visual output.
+- **Render evidence:** When using Elementeer Bridge (`0.4.0`), capture Playwright viewport screenshots (`request_screenshot`) to verify visual output.
 
 ### 3. Responsive & Control-Surface Validation
 The Elementor widget contract exposes typed responsive values for typography, spacing, sizing, alignment, white-space, and style controls.
@@ -42,7 +42,7 @@ The Elementor widget contract exposes typed responsive values for typography, sp
 In Elementeer 2.5, API keys are generated and stored locally inside each WordPress site under **Settings → Elementeer → API Keys**. There is no central cloud account portal or centrally issued API key service in the Free soft launch.
 
 ### Advanced Tier: Upcoming Private Paid Beta (Waitlist Only)
-- The **Advanced** tier (`elementeer-pro` `2.1.10`) is an **upcoming private paid-beta workflow layer (waitlist only)** and is **not live or purchasable yet**.
+- The **Advanced** tier (`elementeer-pro` `2.2.0`) is an **upcoming private paid-beta workflow layer (waitlist only)** and is **not live or purchasable yet**.
 - Commercial license issuance, checkout, billing, and entitlement enforcement gates are not open for public purchase during the Elementeer 2.5 Free soft launch.
 
 ### Studio Tier: Deferred (Not Available)

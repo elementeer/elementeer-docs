@@ -88,7 +88,7 @@ Component licenses are included in their respective distribution files and repos
 
 | Component | License | Canonical Forgejo / Public Mirror |
 |-----------|---------|-----------------------------------|
-| MCP Server (`@elementeer/mcp` `2.4.3`) | Apache-2.0 | `git.langevc.com/elementeer/elementeer-mcp` / [GitHub Mirror](https://github.com/elementeer/elementeer-mcp) |
-| WordPress Plugin (`elementeer` `2.4.1`) | GPL-2.0-or-later | `git.langevc.com/elementeer/elementeer` / [GitHub Mirror](https://github.com/elementeer/elementeer) |
-| `@elementeer/pro` (`2.1.10`) | Proprietary | Private (Upcoming paid beta — waitlist only) |
+| MCP Server (`@elementeer/mcp` `2.5.0`) | Apache-2.0 | `git.langevc.com/elementeer/elementeer-mcp` / [GitHub Mirror](https://github.com/elementeer/elementeer-mcp) |
+| WordPress Plugin (`elementeer` `2.5.1`) | GPL-2.0-or-later | `git.langevc.com/elementeer/elementeer` / [GitHub Mirror](https://github.com/elementeer/elementeer) |
+| `@elementeer/pro` (`2.2.0`) | Proprietary | Private (Upcoming paid beta — waitlist only) |
 | Documentation | CC BY 4.0 | `git.langevc.com/elementeer/elementeer-docs` / [GitHub Mirror](https://github.com/elementeer/elementeer-docs) |

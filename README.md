@@ -10,7 +10,7 @@ Public, user-facing documentation for **Elementeer 2.5** — built with [MkDocs 
 
 ## Product Truth (Elementeer 2.5)
 
-- **Current Baseline:** **Elementeer 2.5** (Core `2.4.1`, MCP `@elementeer/mcp` `2.4.3`, Pro `2.1.10` [private beta], Bridge `0.3.2`, Voxel `1.1.3`)
+- **Current Baseline:** **Elementeer 2.5** (Core `2.5.1`, MCP `@elementeer/mcp` `2.5.0`, Pro `2.2.0` [private beta], Bridge `0.4.0`, Specs `1.0.0`, Voxel `1.1.3`)
 - **Free:** Live soft launch for native Elementor page/section/widget delivery, local Elementor Library operations, and site-local API keys (`153` registered MCP tools across `42` Free registrars; `285` Free+Advanced; `286` total registered).
 - **Advanced:** Upcoming private paid-beta workflow layer (**waitlist only** — NOT live or purchasable yet; `132` additional MCP tools).
 - **Studio:** Deferred future cross-site/cloud/delivery orchestration layer (**NOT currently available**; `1` future seed tool).

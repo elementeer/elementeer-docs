@@ -109,7 +109,7 @@ elementeer-mcp health --json | jq '.api_key.capabilities'
 
 **Symptom:** The agent reports "unsupported protocol version" or the MCP server exits immediately.
 
-**Fix:** Update both the MCP server (`@elementeer/mcp` `2.4.3`) and the agent to compatible versions. Elementeer 2.5 supports the current MCP protocol specification (`Node.js >=22`).
+**Fix:** Update both the MCP server (`@elementeer/mcp` `2.5.0`) and the agent to compatible versions. Elementeer 2.5 supports the current MCP protocol specification (`Node.js >=22`).
 
 ## Debug Mode
 
@@ -138,4 +138,4 @@ If issues persist:
 - Review [Known Issues & Limitations](../install/known-issues.md) and [Restore & Rollback](../install/restore-rollback.md)
 - Check [Support Intake](../install/support.md) or [GitHub Mirror Issues](https://github.com/elementeer/elementeer-mcp/issues) for known problems
 - Review the [Installation Troubleshooting](../install/troubleshooting.md) for plugin and server issues
-- Ensure you're running the pinned Elementeer 2.5 plugin (`2.4.1`) and MCP server (`2.4.3`) versions
+- Ensure you're running the pinned Elementeer 2.5 plugin (`2.5.1`) and MCP server (`2.5.0`) versions

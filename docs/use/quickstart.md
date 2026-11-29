@@ -1,10 +1,10 @@
 # Quickstart
 
-Get Elementeer 2.5 running in five minutes. You'll install the WordPress plugin (`2.4.1`), generate a site-local API key, configure `@elementeer/mcp` (`2.4.3`), and run your first site assessment and native page check.
+Get Elementeer 2.5 running in five minutes. You'll install the WordPress plugin (`2.5.1`), generate a site-local API key, configure `@elementeer/mcp` (`2.5.0`), and run your first site assessment and native page check.
 
-## 1. Install the WordPress Plugin (`2.4.1`)
+## 1. Install the WordPress Plugin (`2.5.1`)
 
-Download `elementeer-plugin.zip` (`v2.4.1`) from the [GitHub mirror releases](https://github.com/elementeer/elementeer/releases) (or [Forgejo canonical releases](https://git.langevc.com/elementeer/elementeer/releases)), upload it via **Plugins → Add New → Upload Plugin**, and activate it.
+Download [`elementeer.2.5.1.zip`](https://github.com/elementeer/elementeer/releases/download/v2.5.1/elementeer.2.5.1.zip) (`v2.5.1`) from the [GitHub mirror releases](https://github.com/elementeer/elementeer/releases/tag/v2.5.1) (or [Forgejo canonical releases](https://git.langevc.com/elementeer/elementeer/releases)), upload it via **Plugins → Add New → Upload Plugin**, and activate it.
 
 ```bash
 # Or clone from canonical Forgejo (or read-only GitHub mirror)
@@ -32,12 +32,12 @@ You should see your WordPress version (`6.0+`), Elementor version (`3.28+`), and
 6. Click **Generate Key**
 7. **Copy the key immediately** — it won't be shown again
 
-## 3. Install the MCP Server (`2.4.3`)
+## 3. Install the MCP Server (`2.5.0`)
 
-Requires **Node.js 22+**.
+Requires **Node.js 22+**. `@elementeer/mcp` is distributed via GitHub & Forgejo Releases (not public `npmjs.org`):
 
 ```bash
-npm install -g @elementeer/mcp@2.4.3
+npm install -g https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz
 ```
 
 Verify the installation:
@@ -83,7 +83,11 @@ Choose your agent:
       "mcpServers": {
         "elementeer": {
           "command": "npx",
-          "args": ["-y", "@elementeer/mcp@2.4.3"],
+          "args": [
+            "-y",
+            "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz",
+            "elementeer-mcp"
+          ],
           "env": {
             "ELEMENTEER_SITE_URL": "https://your-site.com",
             "ELEMENTEER_API_KEY": "elem_your_key_here"
@@ -100,7 +104,11 @@ Choose your agent:
       "mcpServers": {
         "elementeer": {
           "command": "npx",
-          "args": ["-y", "@elementeer/mcp@2.4.3"],
+          "args": [
+            "-y",
+            "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz",
+            "elementeer-mcp"
+          ],
           "env": {
             "ELEMENTEER_SITE_URL": "https://your-site.com",
             "ELEMENTEER_API_KEY": "elem_your_key_here"
@@ -117,7 +125,11 @@ Choose your agent:
       "mcpServers": {
         "elementeer": {
           "command": "npx",
-          "args": ["-y", "@elementeer/mcp@2.4.3"],
+          "args": [
+            "-y",
+            "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz",
+            "elementeer-mcp"
+          ],
           "env": {
             "ELEMENTEER_SITE_URL": "https://your-site.com",
             "ELEMENTEER_API_KEY": "elem_your_key_here"

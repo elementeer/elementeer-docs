@@ -4,11 +4,11 @@ Elementeer's development roadmap from the **Elementeer 2.5** Free soft-launch ba
 
 ## Current Baseline: Elementeer 2.5 (Free Soft Launch)
 
-Elementeer 2.5 establishes native, reusable, editor-friendly Elementor delivery as a unified contract across Core (`2.4.1`), MCP (`2.4.3`), Bridge (`0.3.2`), and Voxel (`1.1.3`):
+Elementeer 2.5 establishes native, reusable, editor-friendly Elementor delivery as a unified contract across Core (`2.5.1`), MCP (`2.5.0`), Bridge (`0.4.0`), Specs (`1.0.0`), and Voxel (`1.1.3`):
 
-- **153 Free MCP tools** (`42` Free registrars) in `@elementeer/mcp` `2.4.3` (**285** Free+Advanced; **286 total** registered tools including 1 Studio-future seed)
+- **153 Free MCP tools** (`42` Free registrars) in `@elementeer/mcp` `2.5.0` (**285** Free+Advanced; **286 total** registered tools including 1 Studio-future seed)
 - **22 MCP capability domains** (`capability.yaml`), **27 shared MCP domain key capabilities**, and **66 WordPress plugin capabilities across 23 groups**
-- **Native-first delivery (`native-elementor`):** Editability and publish gates (`evaluate_page_editability`, `publish_page`, `set_homepage`), library-first composition & granular delta patching (`compose_library_page`, `patch_composed_page`), typed responsive/widget control validation (`validate_widget_controls`, `convert_responsive_controls`), and Bridge Playwright visual/editor verification (`0.3.2`)
+- **Native-first delivery (`native-elementor`):** Editability and publish gates (`evaluate_page_editability`, `publish_page`, `set_homepage`), library-first composition & granular delta patching (`compose_library_page`, `patch_composed_page`), typed responsive/widget control validation (`validate_widget_controls`, `convert_responsive_controls`), and Bridge Playwright visual/editor verification (`0.4.0`)
 - **Site-local API keys & L0–L3 governance:** Keys generated and scoped directly in WordPress (**Settings → Elementeer → API Keys**)
 - **5 supported MCP clients:** Claude Desktop, Cursor, OpenCode, Antigravity, and Codex CLI
 - **Soft-launch operational readiness:** Compatibility matrix, [Known Issues & Limitations](../install/known-issues.md), [Restore & Rollback Guide](../install/restore-rollback.md), and [Support Intake](../install/support.md)
@@ -19,7 +19,7 @@ Elementeer 2.5 establishes native, reusable, editor-friendly Elementor delivery 
 
 **Status:** **Waitlist only — NOT live or purchasable yet.**
 
-The **Advanced** workflow layer (`elementeer-pro` `2.1.10`, **132 additional MCP tools**) will enter private paid beta only after commercial runtime gates are complete:
+The **Advanced** workflow layer (`elementeer-pro` `2.2.0`, **132 additional MCP tools**) will enter private paid beta only after commercial runtime gates are complete:
 
 - Server-side entitlement enforcement, license issuance/activation/revocation, checkout, and subscription lifecycle
 - Secure Pro artifact and update distribution with Free fallback/downgrade behavior
@@ -47,11 +47,12 @@ Studio is the planned future cross-site, cloud-library, and delivery orchestrati
 
 | Component | Pinned Version | Status | Canonical Forgejo / Read-Only GitHub Mirror |
 |-----------|---------------|--------|--------------------------------------------|
-| **Elementeer Core Plugin** | `2.4.1` | Current (Free soft launch) | `git.langevc.com/elementeer/elementeer` / `github.com/elementeer/elementeer` |
-| **Elementeer MCP Server** | `2.4.3` | Current (Free soft launch) | `git.langevc.com/elementeer/elementeer-mcp` / `github.com/elementeer/elementeer-mcp` |
-| **Elementeer Bridge** | `0.3.2` | Current (Companion runtime) | `git.langevc.com/elementeer/elementeer-bridge` / `github.com/elementeer/elementeer-bridge` |
+| **Elementeer Core Plugin** | `2.5.1` | Current (Free soft launch) | `git.langevc.com/elementeer/elementeer` / `github.com/elementeer/elementeer` |
+| **Elementeer MCP Server** | `2.5.0` | Current (Free soft launch) | `git.langevc.com/elementeer/elementeer-mcp` / `github.com/elementeer/elementeer-mcp` |
+| **Elementeer Bridge** | `0.4.0` | Current (Companion runtime) | `git.langevc.com/elementeer/elementeer-bridge` / `github.com/elementeer/elementeer-bridge` |
+| **Elementeer Specs** | `1.0.0` | Current (Cross-product contracts) | `git.langevc.com/elementeer/elementeer-specs` / `github.com/elementeer/elementeer-specs` |
 | **Voxel Addon** | `1.1.3` | Current (WordPress `6.5+`) | `git.langevc.com/elementeer/elementeer-addon-voxel` |
-| **Elementeer Pro Addon** | `2.1.10` | Upcoming private paid beta (waitlist only) | `git.langevc.com/elementeer/elementeer-pro` (private) |
+| **Elementeer Pro Addon** | `2.2.0` | Upcoming private paid beta (waitlist only) | `git.langevc.com/elementeer/elementeer-pro` (private) |
 
 ## Feedback & Issue Tracking
 
