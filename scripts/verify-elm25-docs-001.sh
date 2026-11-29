@@ -93,8 +93,8 @@ core_groups = counts["capabilities"]["core_plugin"]["capability_groups_count"]
 
 errors: list[str] = []
 
-if mcp_pkg_ver != "2.5.0":
-    errors.append(f"derived-surface-counts.json package_version={mcp_pkg_ver}, expected 2.5.0")
+if mcp_pkg_ver != "2.5.1":
+    errors.append(f"derived-surface-counts.json package_version={mcp_pkg_ver}, expected 2.5.1")
 if (free_count, free_plus_adv_count, total_count, free_registrars) != (153, 285, 286, 42):
     errors.append(
         f"Unexpected derived tool counts: free={free_count}, free+adv={free_plus_adv_count}, "
@@ -146,6 +146,13 @@ for md in all_md_files:
     for line_no, line in enumerate(scan_text.splitlines(), 1):
         if re.search(r"\b(?:2\.4\.1|2\.4\.3|2\.1\.10|0\.3\.2)\b|elementeer-plugin\.zip", line):
             errors.append(f"{rel}:{line_no}: Stale pre-release version/artifact reference: {line.strip()}")
+        if re.search(
+            r"elementeer-mcp-v2\.5\.2|elementeer-mcp/releases/(?:download|tag)/v2\.5\.2|"
+            r"elementeer-mcp-v2\.5\.0|elementeer-mcp/releases/(?:download|tag)/v2\.5\.0|"
+            r"elementeer/releases/(?:download|tag)/v2\.5\.1|releases/download/v2\.5\.1/elementeer\.2\.5\.1\.zip",
+            line,
+        ):
+            errors.append(f"{rel}:{line_no}: Invalid or stale release URL/artifact reference: {line.strip()}")
 
     # Forbid false Studio availability
     if re.search(r"Studio\s+(?:is|tier\s+is)\s+(?:available\s+now|live\b)", text, re.I):
@@ -213,7 +220,7 @@ for rel, needles in count_checks.items():
 
 # 5. Verify Forgejo canonical + GitHub mirror wording & pinned versions in install/roadmap
 install_idx = check_file("docs/install/index.md")
-for needle in ["git.langevc.com/elementeer", "read-only", "2.5.1", "2.5.0", "2.2.0", "0.4.0", "1.0.0", "1.1.3"]:
+for needle in ["git.langevc.com/elementeer", "read-only", "2.5.2", "2.5.1", "2.2.0", "0.4.0", "1.0.0", "1.1.3"]:
     if needle.lower() not in install_idx.lower():
         errors.append(f"docs/install/index.md missing pinned/mirror truth: {needle}")
 

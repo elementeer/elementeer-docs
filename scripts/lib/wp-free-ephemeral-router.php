@@ -27,7 +27,7 @@ if ($coreDir === '' || !is_dir($coreDir)) {
     exit(1);
 }
 
-$coreVersion = '2.5.1';
+$coreVersion = '2.5.2';
 if (is_file($coreDir . '/elementeer.php')) {
     $head = (string) file_get_contents($coreDir . '/elementeer.php', false, null, 0, 2048);
     if (preg_match("/define\(\s*'ELEMENTEER_VERSION'\s*,\s*'([^']+)'/", $head, $m)) {

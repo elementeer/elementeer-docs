@@ -8,34 +8,34 @@ Verify downloaded artifacts against the immutable Elementeer 2.5 release ledger 
 
 | Component | Pinned Version | Artifact Filename | Size (bytes) | SHA-256 Digest |
 |-----------|----------------|-------------------|--------------|----------------|
-| **Elementeer Core Plugin** | `2.5.1` | [`elementeer.2.5.1.zip`](https://github.com/elementeer/elementeer/releases/download/v2.5.1/elementeer.2.5.1.zip) | `185945` | `c257df8b038d4c315c9e6ce57a8354f899f3175f9b82bd4e89306c3cf52cd70b` |
-| **Elementeer MCP Server** | `2.5.0` | [`elementeer-mcp-v2.5.0.tgz`](https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz) | `455824` | `49dae8b655cf108c473cbeacaa90280997070385885bb9c10488a30b248d276d` |
+| **Elementeer Core Plugin** | `2.5.2` | [`elementeer.2.5.2.zip`](https://github.com/elementeer/elementeer/releases/download/v2.5.2/elementeer.2.5.2.zip) | `186362` | `2e3f5a7abe490e2b9f7c74dd0fc1b63696f771f186004e363bb3dc20dcff53e3` |
+| **Elementeer MCP Server** | `2.5.1` | [`elementeer-mcp-v2.5.1.tgz`](https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.1/elementeer-mcp-v2.5.1.tgz) | `457182` | `4a8d87b3559ce229ad75f19e733fa209efe48111602321d6f374e7ba3d2fd2aa` |
 
 ```bash
 # Download and verify SHA-256 checksums locally
-curl -fsSLO https://github.com/elementeer/elementeer/releases/download/v2.5.1/elementeer.2.5.1.zip
-shasum -a 256 elementeer.2.5.1.zip
-# c257df8b038d4c315c9e6ce57a8354f899f3175f9b82bd4e89306c3cf52cd70b
+curl -fsSLO https://github.com/elementeer/elementeer/releases/download/v2.5.2/elementeer.2.5.2.zip
+shasum -a 256 elementeer.2.5.2.zip
+# 2e3f5a7abe490e2b9f7c74dd0fc1b63696f771f186004e363bb3dc20dcff53e3
 
-curl -fsSLO https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz
-shasum -a 256 elementeer-mcp-v2.5.0.tgz
-# 49dae8b655cf108c473cbeacaa90280997070385885bb9c10488a30b248d276d
+curl -fsSLO https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.1/elementeer-mcp-v2.5.1.tgz
+shasum -a 256 elementeer-mcp-v2.5.1.tgz
+# 4a8d87b3559ce229ad75f19e733fa209efe48111602321d6f374e7ba3d2fd2aa
 ```
 
-## Step 1: Install Core Plugin (`2.5.1`) & Generate a Site-Local API Key
+## Step 1: Install Core Plugin (`2.5.2`) & Generate a Site-Local API Key
 
-1. Upload and activate `elementeer.2.5.1.zip` in **WordPress Admin → Plugins → Add New → Upload Plugin** (requires WordPress `6.0+`, Elementor `3.28+`, PHP `8.0+`).
+1. Upload and activate `elementeer.2.5.2.zip` in **WordPress Admin → Plugins → Add New → Upload Plugin** (requires WordPress `6.0+`, Elementor `3.28+`, PHP `8.0+`).
 2. Open **Settings → Elementeer → API Keys** inside WordPress.
 3. Click **Add New Key**, choose the required capabilities (for native page delivery: `site-audit:read`, `content-structure:read`, `content-structure:write`, `library-operations:read`, `library-operations:write`, `design-system:read`, `design-system:write`), and copy the generated `ek_` / `elem_` key immediately.
 
 No Elementeer account, central portal, or Elementor Pro license is required for Free standalone activation (`standalone-free`).
 
-## Step 2: Install `@elementeer/mcp` (`2.5.0`) & Configure `standalone-free`
+## Step 2: Install `@elementeer/mcp` (`2.5.1`) & Configure `standalone-free`
 
 Requires **Node.js 22+**. `@elementeer/mcp` is distributed via GitHub & Forgejo Releases (not public `npmjs.org`):
 
 ```bash
-npm install -g https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.0/elementeer-mcp-v2.5.0.tgz
+npm install -g https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.1/elementeer-mcp-v2.5.1.tgz
 elementeer-mcp --version
 ```
 
