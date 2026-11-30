@@ -142,9 +142,18 @@ for md in all_md_files:
         if re.search(r"\b(?:v?2\.2(?:\.\d+|x)?)\b", line_clean):
             errors.append(f"{rel}:{line_no}: Forbidden active 2.2 version claim: {line.strip()}")
 
-    # Forbid stale pinned versions and broken archive names in active docs. The
-    # external soft-launch evidence is an immutable historical execution record.
-    historical_release_evidence = rel == "docs/publish/free-soft-launch-evidence.md"
+    # Forbid stale pinned versions and broken archive names in active docs. Only
+    # sections 2-3 of the cohort evidence are immutable MCP 2.5.1 history.
+    historical_release_lines: set[int] = set()
+    if rel == "docs/publish/free-soft-launch-evidence.md":
+        in_historical_section = False
+        for historical_line_no, historical_line in enumerate(scan_text.splitlines(), 1):
+            if historical_line.startswith("## 2. Historical"):
+                in_historical_section = True
+            elif historical_line.startswith("## 4. Completed"):
+                in_historical_section = False
+            if in_historical_section:
+                historical_release_lines.add(historical_line_no)
     for line_no, line in enumerate(scan_text.splitlines(), 1):
         if re.search(r"\b(?:2\.4\.1|2\.4\.3|2\.1\.10|0\.3\.2)\b|elementeer-plugin\.zip", line):
             errors.append(f"{rel}:{line_no}: Stale pre-release version/artifact reference: {line.strip()}")
@@ -152,7 +161,7 @@ for md in all_md_files:
             r"elementeer-mcp-v2\.5\.[01]|elementeer-mcp/releases/(?:download|tag)/v2\.5\.[01]",
             line,
         )
-        if (stale_mcp_release and not historical_release_evidence) or re.search(
+        if (stale_mcp_release and line_no not in historical_release_lines) or re.search(
             r"elementeer/releases/(?:download|tag)/v2\.5\.1|releases/download/v2\.5\.1/elementeer\.2\.5\.1\.zip",
             line,
         ):
