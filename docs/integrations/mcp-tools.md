@@ -1,6 +1,6 @@
 # MCP Tools
 
-Elementeer 2.5 exposes its operational surface through MCP tools (`@elementeer/mcp` `2.5.1`) — typed, validated, documented operations that AI agents can invoke. This page summarizes core tools available in the **Free** soft-launch tier (**153** registered tools across **42** Free registrars; see [`derived-surface-counts.json`](../reference/derived-surface-counts.json)).
+Elementeer 2.5 exposes its operational surface through MCP tools (`@elementeer/mcp` `2.5.2`) — typed, validated, documented operations that AI agents can invoke. This page summarizes core tools available in the **Free** soft-launch tier (**153** registered tools across **42** Free registrars; see [`derived-surface-counts.json`](../reference/derived-surface-counts.json)).
 
 ## Tool Naming Convention
 

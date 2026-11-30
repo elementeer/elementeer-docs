@@ -1,6 +1,6 @@
 # Claude Desktop Setup
 
-Connect Elementeer 2.5 to Claude Desktop via the Model Context Protocol. Claude gets full access to Elementeer's **153 Free tools** through a local MCP server (`@elementeer/mcp` `2.5.1`).
+Connect Elementeer 2.5 to Claude Desktop via the Model Context Protocol. Claude gets full access to Elementeer's **153 Free tools** through a local MCP server (`@elementeer/mcp` `2.5.2`).
 
 ## Prerequisites
 
@@ -36,7 +36,7 @@ Add the Elementeer MCP server configuration:
       "command": "npx",
       "args": [
         "-y",
-        "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.1/elementeer-mcp-v2.5.1.tgz",
+        "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz",
         "elementeer-mcp"
       ],
       "env": {
@@ -58,7 +58,7 @@ If you have multiple sites, reference your config file instead:
       "command": "npx",
       "args": [
         "-y",
-        "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.1/elementeer-mcp-v2.5.1.tgz",
+        "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz",
         "elementeer-mcp",
         "--config",
         "/Users/yourname/.elementeer/config.json"

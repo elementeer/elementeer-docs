@@ -13,7 +13,7 @@ Elementeer connects AI agents to Elementor through the Model Context Protocol (M
 
     ---
 
-    Install the WordPress plugin (`2.5.2`) and MCP server (`2.5.1`), generate a site-local API key, and run your first assessment.
+    Install the WordPress plugin (`2.5.2`) and MCP server (`2.5.2`), generate a site-local API key, and run your first assessment.
 
     [:octicons-arrow-right-24: Quickstart](use/quickstart.md)
 
@@ -75,13 +75,13 @@ Elementeer connects AI agents to Elementor through the Model Context Protocol (M
 
 ```mermaid
 graph LR
-    A[AI Agent<br>Claude / Cursor / OpenCode] -->|MCP Protocol| B[Elementeer MCP Server 2.5.1<br>Node.js 22+ / TypeScript]
+    A[AI Agent<br>Claude / Cursor / OpenCode] -->|MCP Protocol| B[Elementeer MCP Server 2.5.2<br>Node.js 22+ / TypeScript]
     B -->|REST API + Site-Local Key| C[WordPress Plugin 2.5.2<br>PHP 8.0+]
     C -->|Elementor API| D[Elementor 3.28+<br>+ Local Library]
     C -->|WordPress API| E[WordPress 6.0+<br>Plugins & Themes]
 ```
 
-1. **Install** the WordPress plugin (`2.5.2`) on your site and `@elementeer/mcp` (`2.5.1`) on your machine.
+1. **Install** the WordPress plugin (`2.5.2`) on your site and `@elementeer/mcp` (`2.5.2`) on your machine.
 2. **Generate** a site-local API key under **Settings → Elementeer → API Keys**.
 3. **Connect** your AI agent via MCP and verify native editability and render output.
 4. **Ship safely** — review [Known Issues & Limitations](install/known-issues.md) and [Restore & Rollback](install/restore-rollback.md).

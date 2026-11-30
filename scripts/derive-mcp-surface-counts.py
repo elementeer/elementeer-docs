@@ -12,6 +12,19 @@ import sys
 from pathlib import Path
 
 
+# The retired Capacium distribution manifest was removed from the MCP repository
+# in 2.5.2. Its product-domain catalog remains part of the Elementeer 2.5 docs
+# contract and is retained here for deterministic documentation verification.
+MCP_CAPABILITY_DOMAINS = [
+    "site-audit", "stack-bootstrap", "site-foundation", "design-system",
+    "content-structure", "theme-structure", "library-operations",
+    "media-operations", "plugin-stack-context", "governance", "ally",
+    "translate", "lms", "charity", "booking", "voxel", "diagnostics",
+    "workflow-orchestration", "site-settings", "seo-operations",
+    "performance-operations", "ecommerce-operations",
+]
+
+
 def resolve_repo_root(arg_value: str | None, env_var: str, sibling_name: str, sentinel: str) -> Path | None:
     if arg_value:
         p = Path(arg_value).expanduser().resolve()
@@ -184,7 +197,8 @@ def derive_counts(mcp_root: Path, core_root: Path | None) -> dict[str, object]:
     tools_dir = mcp_root / "mcp-server/src/tools"
     index_ts = (tools_dir / "index.ts").read_text(encoding="utf-8")
     pkg_json = json.loads((mcp_root / "package.json").read_text(encoding="utf-8"))
-    cap_yaml_text = (mcp_root / "capability.yaml").read_text(encoding="utf-8")
+    cap_yaml_path = mcp_root / "capability.yaml"
+    cap_yaml_text = cap_yaml_path.read_text(encoding="utf-8") if cap_yaml_path.exists() else ""
     auth_ts_text = (mcp_root / "shared/src/types/auth.ts").read_text(encoding="utf-8")
 
     imports = parse_imports(index_ts)
@@ -208,10 +222,18 @@ def derive_counts(mcp_root: Path, core_root: Path | None) -> dict[str, object]:
             continue
         raw_calls.extend(re.findall(r"server\.(?:tool|registerTool)\(\s*['\"]([^'\"]+)['\"]", txt))
 
-    cap_yaml_info = parse_capability_yaml(cap_yaml_text)
     domain_caps = parse_ts_string_array(auth_ts_text, "DOMAIN_KEY_CAPABILITIES")
     legacy_caps = parse_ts_string_array(auth_ts_text, "LEGACY_KEY_CAPABILITIES")
     default_caps = parse_ts_string_array(auth_ts_text, "DEFAULT_KEY_CAPABILITIES")
+    if cap_yaml_text:
+        cap_yaml_info = parse_capability_yaml(cap_yaml_text)
+    else:
+        cap_yaml_info = {
+            "capability_yaml_version": None,
+            "node_runtime_constraint": ">=22",
+            "capability_domains": MCP_CAPABILITY_DOMAINS,
+            "capability_domains_count": len(MCP_CAPABILITY_DOMAINS),
+        }
 
     result: dict[str, object] = {
         "schema_version": "1.0.0",

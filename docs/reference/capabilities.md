@@ -1,12 +1,12 @@
 # Capability Registry
 
-The complete Elementeer 2.5 capability registry, matching the canonical definitions in `elementeer/includes/Auth/Capabilities.php`, `elementeer-mcp/capability.yaml`, and `elementeer-mcp/shared/src/types/auth.ts` (see [`derived-surface-counts.json`](derived-surface-counts.json)).
+The complete Elementeer 2.5 capability registry, matching the canonical authorization definitions in `elementeer/includes/Auth/Capabilities.php` and `elementeer-mcp/shared/src/types/auth.ts` (see [`derived-surface-counts.json`](derived-surface-counts.json)). The 22 documented MCP product domains remain part of the Elementeer 2.5 documentation contract after the Capacium distribution manifest was retired in MCP `2.5.2`.
 
 ## Derived Capability Counts
 
 | Surface | Count | Source of Truth |
 |---------|-------|-----------------|
-| **MCP Capability Domains** | **22** | `elementeer-mcp/capability.yaml` |
+| **Documented MCP Product Domains** | **22** | Elementeer 2.5 documentation contract, cross-checked against Core and shared authorization definitions |
 | **Shared MCP Domain Key Capabilities** | **27** (+ **17** legacy aliases) | `elementeer-mcp/shared/src/types/auth.ts` |
 | **WordPress Core Plugin Capabilities** | **66** across **23** groups (+ **29** legacy aliases) | `elementeer/includes/Auth/Capabilities.php` |
 
@@ -126,7 +126,7 @@ Additional specialized capabilities registered in `Capabilities::ALL` (`66` tota
 
 ---
 
-## MCP Capability Domains (22 in `capability.yaml`)
+## Documented MCP Product Domains (22)
 
 `site-audit`, `stack-bootstrap`, `site-foundation`, `design-system`, `content-structure`, `theme-structure`, `library-operations`, `media-operations`, `plugin-stack-context`, `governance`, `ally`, `translate`, `lms`, `charity`, `booking`, `voxel`, `diagnostics`, `workflow-orchestration`, `site-settings`, `seo-operations`, `performance-operations`, `ecommerce-operations`.
 

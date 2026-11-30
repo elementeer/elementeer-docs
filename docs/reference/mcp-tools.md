@@ -1,6 +1,6 @@
 # MCP Tool Reference
 
-Summary of the Elementeer 2.5 MCP tool surface (`@elementeer/mcp` `2.5.1`), derived directly from `elementeer-mcp/mcp-server/src/tools/index.ts` and recorded in [`derived-surface-counts.json`](derived-surface-counts.json).
+Summary of the Elementeer 2.5 MCP tool surface (`@elementeer/mcp` `2.5.2`), derived directly from `elementeer-mcp/mcp-server/src/tools/index.ts` and recorded in [`derived-surface-counts.json`](derived-surface-counts.json).
 
 ## Derived Tool Counts by Tier
 

@@ -3,8 +3,8 @@
   "product_baseline": "Elementeer 2.5",
   "source_repos": {
     "elementeer_mcp": {
-      "package_version": "2.5.1",
-      "capability_yaml_version": "2.5.1",
+      "package_version": "2.5.2",
+      "capability_yaml_version": null,
       "node_runtime_constraint": ">=22"
     }
   },

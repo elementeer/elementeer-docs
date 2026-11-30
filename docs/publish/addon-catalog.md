@@ -26,7 +26,7 @@ Capabilities registered in Core/Voxel (`Capabilities.php`): `voxel:read`, `voxel
 
 ## Compatibility Matrix (Elementeer 2.5)
 
-| Component / Addon | Elementeer Core `2.5.2` | `@elementeer/mcp` `2.5.1` | Elementor `3.28+` | PHP `8.0+` | Node.js `22+` |
+| Component / Addon | Elementeer Core `2.5.2` | `@elementeer/mcp` `2.5.2` | Elementor `3.28+` | PHP `8.0+` | Node.js `22+` |
 |-------------------|-------------------------|---------------------------|-------------------|------------|---------------|
 | `elementeer-addon-voxel` (`1.1.3`) | ✓ (`WP 6.5+`) | ✓ | ✓ | ✓ | ✓ |
 | `@elementeer/pro` (`2.2.0`, private beta) | ✓ | ✓ | ✓ | ✓ | ✓ |

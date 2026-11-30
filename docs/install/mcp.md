@@ -1,16 +1,16 @@
 # MCP Server Installation
 
-The Elementeer MCP Server (`@elementeer/mcp` `2.5.1`) is a Node.js (`>=22`) package that runs locally on your machine or in a CI/CD environment. It implements the Model Context Protocol and translates agent commands into authenticated REST API calls to your WordPress site.
+The Elementeer MCP Server (`@elementeer/mcp` `2.5.2`) is a Node.js (`>=22`) package that runs locally on your machine or in a CI/CD environment. It implements the Model Context Protocol and translates agent commands into authenticated REST API calls to your WordPress site.
 
 !!! note "Distributed via GitHub & Forgejo Releases"
-    `@elementeer/mcp` is published as an installable npm release tarball on [GitHub Releases](https://github.com/elementeer/elementeer-mcp/releases/tag/v2.5.1) and [Forgejo Releases](https://git.langevc.com/elementeer/elementeer-mcp/releases) (not on the public `npmjs.org` registry). Install directly from the release tarball URL below.
+    `@elementeer/mcp` is published as an installable npm release tarball on [GitHub Releases](https://github.com/elementeer/elementeer-mcp/releases/tag/v2.5.2) and [Forgejo Releases](https://git.langevc.com/elementeer/elementeer-mcp/releases) (not on the public `npmjs.org` registry). Install directly from the release tarball URL below.
 
 ## Global Installation
 
 Install the pinned MCP server tarball globally with `npm`:
 
 ```bash
-npm install -g https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.1/elementeer-mcp-v2.5.1.tgz
+npm install -g https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz
 ```
 
 Verify the installation:
@@ -31,7 +31,7 @@ elementeer-mcp sites
 If you prefer not to install globally, run via `npx` using the release tarball URL:
 
 ```bash
-npx -y --package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.1/elementeer-mcp-v2.5.1.tgz elementeer-mcp --version
+npx -y --package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz elementeer-mcp --version
 ```
 
 This is useful for CI/CD pipelines and ephemeral environments where you want a pinned package version without a global install. If `@elementeer/mcp` is already installed globally, you can also run `elementeer-mcp` directly.

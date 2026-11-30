@@ -77,7 +77,7 @@ Elementeer 2.5 uses site-local API key authentication generated directly inside 
 
 ## Plugin Updates & Rollback
 
-When updating Elementeer Core, pin compatible versions across Core (`2.5.2`) and `@elementeer/mcp` (`2.5.1`). See [Restore & Rollback](restore-rollback.md) if you need to downgrade to a prior release.
+When updating Elementeer Core, pin compatible versions across Core (`2.5.2`) and `@elementeer/mcp` (`2.5.2`). See [Restore & Rollback](restore-rollback.md) if you need to downgrade to a prior release.
 
 ## Plugin Status
 

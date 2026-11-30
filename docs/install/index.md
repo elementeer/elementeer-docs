@@ -16,7 +16,7 @@ Elementeer 2.5 is the current soft-launch baseline for Free native page, section
 | Component | Pinned Version | Status / Availability | Canonical Source (Forgejo) | Public Read-Only Mirror (GitHub) |
 |-----------|---------------|----------------------|----------------------------|----------------------------------|
 | **Elementeer Core Plugin** (`elementeer`) | `2.5.2` | **Free** — live soft launch | `git.langevc.com/elementeer/elementeer` | `github.com/elementeer/elementeer` |
-| **Elementeer MCP Server** (`@elementeer/mcp`) | `2.5.1` | **Free** — live soft launch (GitHub & Forgejo Release tarball) | `git.langevc.com/elementeer/elementeer-mcp` | `github.com/elementeer/elementeer-mcp` |
+| **Elementeer MCP Server** (`@elementeer/mcp`) | `2.5.2` | **Free** — live soft launch (GitHub & Forgejo Release tarball) | `git.langevc.com/elementeer/elementeer-mcp` | `github.com/elementeer/elementeer-mcp` |
 | **Elementeer Pro Addon** (`@elementeer/pro`) | `2.2.0` | **Advanced** — upcoming private paid beta (waitlist only; not purchasable) | `git.langevc.com/elementeer/elementeer-pro` (private) | Private |
 | **Elementeer Bridge** (`elementeer-bridge`) | `0.4.0` | Companion runtime & Playwright acceptance bridge | `git.langevc.com/elementeer/elementeer-bridge` | `github.com/elementeer/elementeer-bridge` |
 | **Elementeer Specs** (`elementeer-specs`) | `1.0.0` | Cross-product JSON schemas, capability IDs, and contract fixtures | `git.langevc.com/elementeer/elementeer-specs` | `github.com/elementeer/elementeer-specs` |
@@ -27,7 +27,7 @@ Elementeer 2.5 is the current soft-launch baseline for Free native page, section
 - **WordPress:** `6.0+` (`6.5+` for Voxel addon; tested reference baseline: `6.7`)
 - **Elementor:** `3.28+` (Free or Pro; Elementor Pro required for Theme Builder templates)
 - **PHP:** `8.0+` (tested reference baseline: `8.2`)
-- **Node.js:** `22+` (`>=22` per `elementeer-mcp/capability.yaml`)
+- **Node.js:** `22+` (`>=22` per `elementeer-mcp/package.json`)
 - **MCP Client:** Any Model Context Protocol client (Claude Desktop, Cursor, OpenCode, Antigravity, Codex CLI)
 
 !!! info "Elementor Pro not required for Free core"
@@ -68,7 +68,7 @@ Embedded installations inherit Elementeer's REST API without requiring end users
 
 1. Install the **WordPress plugin** (`2.5.2`) first — the MCP server needs a live WordPress site to connect to
 2. Generate a **site-local API key** under **Settings → Elementeer → API Keys**
-3. Install the **MCP server** (`@elementeer/mcp` `2.5.1`) and configure it with your site URL and key
+3. Install the **MCP server** (`@elementeer/mcp` `2.5.2`) and configure it with your site URL and key
 4. Configure your **AI agent** to use the Elementeer MCP server
 5. Review [Known Issues & Limitations](known-issues.md) and [Restore & Rollback](restore-rollback.md) before production edits
 

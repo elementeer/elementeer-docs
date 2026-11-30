@@ -51,14 +51,14 @@ wp plugin install https://github.com/elementeer/elementeer/releases/download/v2.
 
 ## 3. Roll Back the MCP Server (`@elementeer/mcp`)
 
-Pin or downgrade `@elementeer/mcp` to a specific known-good release tarball (pinned 2.5 baseline: `2.5.1`):
+Pin or downgrade `@elementeer/mcp` to a specific known-good release tarball (pinned 2.5 baseline: `2.5.2`):
 
 ```bash
-# Global install pinned to 2.5.1
-npm install -g https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.1/elementeer-mcp-v2.5.1.tgz
+# Global install pinned to 2.5.2
+npm install -g https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz
 
 # Or run pinned version via npx
-npx -y --package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.1/elementeer-mcp-v2.5.1.tgz elementeer-mcp --version
+npx -y --package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz elementeer-mcp --version
 ```
 
 Verify your local `~/.elementeer/config.json` remains intact (`elementeer-mcp sites`).

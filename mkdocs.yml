@@ -137,7 +137,6 @@ nav:
     - REST API: integrations/rest-api.md
     - CI/CD: integrations/cicd.md
     - Docker: integrations/docker.md
-    - Capacium Registry: integrations/capacium.md
 
   - Legal:
     - Privacy: legal/privacy.md

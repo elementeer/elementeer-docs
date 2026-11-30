@@ -19,7 +19,7 @@ Codex CLI discovers MCP servers through its configuration file. Add Elementeer t
       "command": "npx",
       "args": [
         "-y",
-        "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.1/elementeer-mcp-v2.5.1.tgz",
+        "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz",
         "elementeer-mcp"
       ],
       "env": {
