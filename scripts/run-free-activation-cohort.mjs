@@ -360,7 +360,7 @@ async function runClientActivation({
       stderr: 'pipe',
     });
     mcpClient = new Client(
-      { name: `cohort-${clientDef.clientType}`, version: '2.5.1' },
+      { name: `cohort-${clientDef.clientType}`, version: '2.5.2' },
       { capabilities: {} },
     );
     await mcpClient.connect(transport);

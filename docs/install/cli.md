@@ -73,14 +73,14 @@ Elementeer CLI is designed for pipeline use. Example GitHub Actions step:
 ```yaml
 - name: Site Health Check
   run: |
-    npx -y --package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.1/elementeer-mcp-v2.5.1.tgz elementeer-mcp health --json
+    npx -y --package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz elementeer-mcp health --json
   env:
     ELEMENTEER_SITE_URL: ${{ secrets.WP_URL }}
     ELEMENTEER_API_KEY: ${{ secrets.ELEMENTEER_KEY }}
 
 - name: Flush Elementor Cache After Deploy
   run: |
-    npx -y --package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.1/elementeer-mcp-v2.5.1.tgz elementeer-mcp flush-cache
+    npx -y --package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz elementeer-mcp flush-cache
   env:
     ELEMENTEER_SITE_URL: ${{ secrets.WP_URL }}
     ELEMENTEER_API_KEY: ${{ secrets.ELEMENTEER_KEY }}

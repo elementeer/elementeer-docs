@@ -1,6 +1,6 @@
 # API Keys & Capabilities
 
-API keys are the primary authentication mechanism between the Elementeer MCP server (`@elementeer/mcp` `2.5.1`) and your WordPress site (`elementeer` `2.5.2`). Every key is **site-local** (generated inside your WordPress admin) and scoped to a set of capabilities.
+API keys are the primary authentication mechanism between the Elementeer MCP server (`@elementeer/mcp` `2.5.2`) and your WordPress site (`elementeer` `2.5.2`). Every key is **site-local** (generated inside your WordPress admin) and scoped to a set of capabilities.
 
 ## Site-Local Key Structure
 
@@ -14,9 +14,9 @@ Keys are displayed only once upon creation. Store them securely in `~/.elementee
 
 ## Capability System (Derived Counts)
 
-Elementeer's capability surface is organized cleanly across the MCP manifest and the WordPress Core plugin:
+Elementeer's capability surface is organized across the MCP contract and the WordPress Core plugin:
 
-- **22 MCP capability domains** in `elementeer-mcp/capability.yaml`
+- **22 documented MCP capability domains** in the Elementeer 2.5 product contract
 - **27 shared MCP domain key capabilities** in `elementeer-mcp/shared/src/types/auth.ts` (plus **17** legacy key aliases)
 - **66 canonical WordPress plugin capabilities across 23 groups** in `elementeer/includes/Auth/Capabilities.php` (plus **29** transitional legacy aliases)
 

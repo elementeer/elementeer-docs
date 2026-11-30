@@ -22,7 +22,7 @@ To resolve issues quickly, include the following environment metadata in every b
 
 1. **Pinned component versions:**
    - Elementeer Core Plugin (`elementeer`): e.g. `2.5.2`
-   - Elementeer MCP Server (`@elementeer/mcp`): e.g. `2.5.1`
+   - Elementeer MCP Server (`@elementeer/mcp`): e.g. `2.5.2`
    - Elementeer Bridge (if used): e.g. `0.4.0`
    - Elementeer Specs (if referenced): e.g. `1.0.0`
    - Elementeer Addon Voxel (if used): e.g. `1.1.3`

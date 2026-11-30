@@ -5,7 +5,7 @@ Elementeer 2.5 uses an open-core model. The protocol and WordPress Core plugin a
 ## What's Open Source (Free)
 
 ### MCP Server — Apache 2.0
-The `@elementeer/mcp` npm package (`2.5.1`) is licensed under Apache 2.0:
+The `@elementeer/mcp` npm package (`2.5.2`) is licensed under Apache 2.0:
 
 ```bash
 # Canonical Forgejo source
@@ -41,7 +41,7 @@ The **Studio** tier (cross-site cloud library, control plane, and policy engine)
 
 | Component | License | Canonical Forgejo / Public Mirror |
 |-----------|---------|-----------------------------------|
-| MCP Server (`@elementeer/mcp` `2.5.1`) | Apache 2.0 | `git.langevc.com/elementeer/elementeer-mcp` / [github.com/elementeer/elementeer-mcp](https://github.com/elementeer/elementeer-mcp) |
+| MCP Server (`@elementeer/mcp` `2.5.2`) | Apache 2.0 | `git.langevc.com/elementeer/elementeer-mcp` / [github.com/elementeer/elementeer-mcp](https://github.com/elementeer/elementeer-mcp) |
 | WordPress Plugin (`elementeer` `2.5.2`) | GPL | `git.langevc.com/elementeer/elementeer` / [github.com/elementeer/elementeer](https://github.com/elementeer/elementeer) |
 | Elementeer Bridge (`0.4.0`) | Apache 2.0 | `git.langevc.com/elementeer/elementeer-bridge` / [github.com/elementeer/elementeer-bridge](https://github.com/elementeer/elementeer-bridge) |
 | Elementeer Specs (`1.0.0`) | Contracts / Schemas | `git.langevc.com/elementeer/elementeer-specs` / [github.com/elementeer/elementeer-specs](https://github.com/elementeer/elementeer-specs) |

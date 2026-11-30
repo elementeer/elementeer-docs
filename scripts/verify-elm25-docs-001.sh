@@ -42,7 +42,7 @@ fi
 
 echo "==> Checking derived MCP surface counts artifact"
 MCP_ROOT_ARGS=()
-RELEASE_MCP_ROOT="/Users/andrelange/Documents/repositories/forgejo/elementeer/.worktrees/elementeer-mcp/elm25-rel2-main"
+RELEASE_MCP_ROOT="/Users/andrelange/Documents/repositories/forgejo/elementeer/.worktrees/elementeer-mcp/elm25-rel252-main"
 REVIEWED_MCP_ROOT="/Users/andrelange/Documents/repositories/forgejo/elementeer/.worktrees/elementeer-mcp/elm25-mcp-review"
 if [ -n "${ELEMENTEER_MCP_ROOT:-}" ] && [ -d "${ELEMENTEER_MCP_ROOT}" ]; then
   MCP_ROOT_ARGS=(--mcp-root "$ELEMENTEER_MCP_ROOT")
@@ -93,8 +93,8 @@ core_groups = counts["capabilities"]["core_plugin"]["capability_groups_count"]
 
 errors: list[str] = []
 
-if mcp_pkg_ver != "2.5.1":
-    errors.append(f"derived-surface-counts.json package_version={mcp_pkg_ver}, expected 2.5.1")
+if mcp_pkg_ver != "2.5.2":
+    errors.append(f"derived-surface-counts.json package_version={mcp_pkg_ver}, expected 2.5.2")
 if (free_count, free_plus_adv_count, total_count, free_registrars) != (153, 285, 286, 42):
     errors.append(
         f"Unexpected derived tool counts: free={free_count}, free+adv={free_plus_adv_count}, "
@@ -142,13 +142,26 @@ for md in all_md_files:
         if re.search(r"\b(?:v?2\.2(?:\.\d+|x)?)\b", line_clean):
             errors.append(f"{rel}:{line_no}: Forbidden active 2.2 version claim: {line.strip()}")
 
-    # Forbid stale pre-Wave-1 pinned versions and broken archive name in active docs
+    # Forbid stale pinned versions and broken archive names in active docs. Only
+    # sections 2-3 of the cohort evidence are immutable MCP 2.5.1 history.
+    historical_release_lines: set[int] = set()
+    if rel == "docs/publish/free-soft-launch-evidence.md":
+        in_historical_section = False
+        for historical_line_no, historical_line in enumerate(scan_text.splitlines(), 1):
+            if historical_line.startswith("## 2. Historical"):
+                in_historical_section = True
+            elif historical_line.startswith("## 4. Completed"):
+                in_historical_section = False
+            if in_historical_section:
+                historical_release_lines.add(historical_line_no)
     for line_no, line in enumerate(scan_text.splitlines(), 1):
         if re.search(r"\b(?:2\.4\.1|2\.4\.3|2\.1\.10|0\.3\.2)\b|elementeer-plugin\.zip", line):
             errors.append(f"{rel}:{line_no}: Stale pre-release version/artifact reference: {line.strip()}")
-        if re.search(
-            r"elementeer-mcp-v2\.5\.2|elementeer-mcp/releases/(?:download|tag)/v2\.5\.2|"
-            r"elementeer-mcp-v2\.5\.0|elementeer-mcp/releases/(?:download|tag)/v2\.5\.0|"
+        stale_mcp_release = re.search(
+            r"elementeer-mcp-v2\.5\.[01]|elementeer-mcp/releases/(?:download|tag)/v2\.5\.[01]",
+            line,
+        )
+        if (stale_mcp_release and line_no not in historical_release_lines) or re.search(
             r"elementeer/releases/(?:download|tag)/v2\.5\.1|releases/download/v2\.5\.1/elementeer\.2\.5\.1\.zip",
             line,
         ):
@@ -220,7 +233,7 @@ for rel, needles in count_checks.items():
 
 # 5. Verify Forgejo canonical + GitHub mirror wording & pinned versions in install/roadmap
 install_idx = check_file("docs/install/index.md")
-for needle in ["git.langevc.com/elementeer", "read-only", "2.5.2", "2.5.1", "2.2.0", "0.4.0", "1.0.0", "1.1.3"]:
+for needle in ["git.langevc.com/elementeer", "read-only", "2.5.2", "2.2.0", "0.4.0", "1.0.0", "1.1.3"]:
     if needle.lower() not in install_idx.lower():
         errors.append(f"docs/install/index.md missing pinned/mirror truth: {needle}")
 

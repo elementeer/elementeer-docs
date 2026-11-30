@@ -24,7 +24,7 @@ An Elementeer feature that configures Elementor Kit colors, typography, logo, an
 ## C
 
 ### Capability
-A named permission (e.g., `content-structure:write`, `library-operations:read`) that controls whether a site-local API key can invoke specific operations. Elementeer defines **66 canonical WordPress plugin capabilities across 23 groups** (`22` MCP capability domains in `capability.yaml`; `27` shared domain key capabilities in `@elementeer/shared`).
+A named permission (e.g., `content-structure:write`, `library-operations:read`) that controls whether a site-local API key can invoke specific operations. Elementeer defines **66 canonical WordPress plugin capabilities across 23 groups** (`22` documented MCP capability domains; `27` shared domain key capabilities in `@elementeer/shared`).
 
 ### Change Queue
 An **Advanced** tier feature (upcoming private paid beta — waitlist only) that provides a review panel for L2 and L3 governance operations. Site owners approve or reject queued changes.

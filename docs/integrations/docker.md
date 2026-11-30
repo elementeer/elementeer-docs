@@ -111,7 +111,7 @@ Connect your agent to the Docker environment for safe experimentation:
       "command": "npx",
       "args": [
         "-y",
-        "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.1/elementeer-mcp-v2.5.1.tgz",
+        "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz",
         "elementeer-mcp",
         "--site",
         "test"

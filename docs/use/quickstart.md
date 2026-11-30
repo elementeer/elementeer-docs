@@ -1,6 +1,6 @@
 # Quickstart
 
-Get Elementeer 2.5 running in five minutes. You'll install the WordPress plugin (`2.5.2`), generate a site-local API key, configure `@elementeer/mcp` (`2.5.1`), and run your first site assessment and native page check.
+Get Elementeer 2.5 running in five minutes. You'll install the WordPress plugin (`2.5.2`), generate a site-local API key, configure `@elementeer/mcp` (`2.5.2`), and run your first site assessment and native page check.
 
 ## 1. Install the WordPress Plugin (`2.5.2`)
 
@@ -32,12 +32,12 @@ You should see your WordPress version (`6.0+`), Elementor version (`3.28+`), and
 6. Click **Generate Key**
 7. **Copy the key immediately** — it won't be shown again
 
-## 3. Install the MCP Server (`2.5.1`)
+## 3. Install the MCP Server (`2.5.2`)
 
 Requires **Node.js 22+**. `@elementeer/mcp` is distributed via GitHub & Forgejo Releases (not public `npmjs.org`):
 
 ```bash
-npm install -g https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.1/elementeer-mcp-v2.5.1.tgz
+npm install -g https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz
 ```
 
 Verify the installation:
@@ -85,7 +85,7 @@ Choose your agent:
           "command": "npx",
           "args": [
             "-y",
-            "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.1/elementeer-mcp-v2.5.1.tgz",
+            "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz",
             "elementeer-mcp"
           ],
           "env": {
@@ -106,7 +106,7 @@ Choose your agent:
           "command": "npx",
           "args": [
             "-y",
-            "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.1/elementeer-mcp-v2.5.1.tgz",
+            "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz",
             "elementeer-mcp"
           ],
           "env": {
@@ -127,7 +127,7 @@ Choose your agent:
           "command": "npx",
           "args": [
             "-y",
-            "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.1/elementeer-mcp-v2.5.1.tgz",
+            "--package=https://github.com/elementeer/elementeer-mcp/releases/download/v2.5.2/elementeer-mcp-v2.5.2.tgz",
             "elementeer-mcp"
           ],
           "env": {

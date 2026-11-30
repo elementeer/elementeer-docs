@@ -11,7 +11,7 @@ Elementeer is open-core — the MCP server (`@elementeer/mcp`, Apache-2.0) and W
 
 Found an issue in Elementeer 2.5? Follow the [Support Intake](install/support.md) checklist and open an issue on the public GitHub mirror:
 
-- Elementeer Core / MCP / Bridge / Specs versions (`2.5.2` / `2.5.1` / `0.4.0` / `1.0.0`)
+- Elementeer Core / MCP / Bridge / Specs versions (`2.5.2` / `2.5.2` / `0.4.0` / `1.0.0`)
 - WordPress (`6.0+`), Elementor (`3.28+`), PHP (`8.0+`), and Node.js (`22+`) versions
 - Steps to reproduce, sanitized tool output, and expected vs. actual behavior
 

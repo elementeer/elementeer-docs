@@ -6,7 +6,7 @@ Elementeer 2.5 is a layered system that connects AI agents to Elementor-powered 
 
 ```mermaid
 graph TD
-    A[AI Agent<br>Claude / Cursor / OpenCode / Antigravity / Codex] -->|MCP Protocol<br>stdio transport| B[MCP Server 2.5.1<br>Node.js 22+ / TypeScript]
+    A[AI Agent<br>Claude / Cursor / OpenCode / Antigravity / Codex] -->|MCP Protocol<br>stdio transport| B[MCP Server 2.5.2<br>Node.js 22+ / TypeScript]
     B -->|Zod Schema<br>Validation| C[JSON-RPC Layer]
     C -->|Authenticated REST API<br>Site-Local Key| D[WordPress Plugin 2.5.2<br>PHP 8.0+]
     D -->|Elementor API| E[Elementor 3.28+<br>Widgets / Local Library / Kits]
@@ -17,7 +17,7 @@ graph TD
 ### Layer 1: AI Agent
 The agent (Claude Desktop, Cursor, OpenCode, Antigravity, Codex CLI) communicates via the **Model Context Protocol** over stdio transport using structured JSON-RPC requests.
 
-### Layer 2: MCP Server (`@elementeer/mcp` `2.5.1`)
+### Layer 2: MCP Server (`@elementeer/mcp` `2.5.2`)
 The `@elementeer/mcp` package (`Node.js >=22`):
 
 - Registers tools by product tier (`153` Free across `42` registrars, `132` Advanced [private paid beta, waitlist only; `285` combined], `1` Studio-future seed [deferred; `286` total])
